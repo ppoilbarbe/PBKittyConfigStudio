@@ -1,0 +1,983 @@
+# French translations for PBKittyConfigStudio.
+# Copyright (C) 2026 Marcel Spock
+# This file is distributed under the same license as the PBKittyConfigStudio
+# project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PBKittyConfigStudio\n"
+"Report-Msgid-Bugs-To: mrspock@cardolan.net\n"
+"POT-Creation-Date: 2001-01-01 00:00+0000\n"
+"PO-Revision-Date: 2026-08-19 15:28+0200\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: fr\n"
+"Language-Team: fr <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+msgid "language_name"
+msgstr "Français"
+
+msgid "About PBKittyConfigStudio"
+msgstr "À propos de PBKittyConfigStudio"
+
+msgid "Application version"
+msgstr "Version de l'application"
+
+msgid "A desktop GUI for configuring the kitty terminal."
+msgstr "Une interface graphique de bureau pour configurer le terminal kitty."
+
+msgid ""
+"Many thanks to Kovid Goyal and the kitty development team for the <a "
+"href=\"https://github.com/kovidgoyal/kitty\">kitty</a> terminal this app "
+"configures."
+msgstr ""
+"Un grand merci à Kovid Goyal et à l'équipe de développement de kitty pour"
+" le terminal <a href=\"https://github.com/kovidgoyal/kitty\">kitty</a> "
+"que cette application configure."
+
+msgid "License:"
+msgstr "Licence :"
+
+msgid "Python version:"
+msgstr "Version de Python :"
+
+msgid "PySide6 version:"
+msgstr "Version de PySide6 :"
+
+msgid "Reset to default"
+msgstr "Réinitialiser à la valeur par défaut"
+
+msgid "default"
+msgstr "défaut"
+
+msgid "modified"
+msgstr "modifié"
+
+msgid "PBKittyConfigStudio"
+msgstr "PBKittyConfigStudio"
+
+msgid "Search settings…"
+msgstr "Rechercher un réglage…"
+
+msgid "Ready"
+msgstr "Prêt"
+
+msgid "&File"
+msgstr "&Fichier"
+
+msgid "&Save"
+msgstr "&Enregistrer"
+
+msgid "Save &As…"
+msgstr "Enregistrer &sous…"
+
+msgid "&Reread File"
+msgstr "&Relire le fichier"
+
+msgid "Restore &Default Configuration…"
+msgstr "Restaurer la configuration par &défaut…"
+
+msgid "&Quit"
+msgstr "&Quitter"
+
+msgid "&Language"
+msgstr "&Langue"
+
+msgid "&Help"
+msgstr "&Aide"
+
+msgid "kitty &Documentation"
+msgstr "&Documentation kitty"
+
+msgid "kitty &Options Reference"
+msgstr "Référence des &options kitty"
+
+msgid "&About"
+msgstr "À &propos"
+
+msgid "Language changed"
+msgstr "Langue modifiée"
+
+msgid "Restart PBKittyConfigStudio for the new language to take effect."
+msgstr ""
+"Redémarrez PBKittyConfigStudio pour que la nouvelle langue soit prise en "
+"compte."
+
+msgid "System default"
+msgstr "Langue du système"
+
+#, python-brace-format
+msgid "{count} settings loaded"
+msgstr "{count} réglages chargés"
+
+msgid "Save As"
+msgstr "Enregistrer sous"
+
+msgid "Synchronizing…"
+msgstr "Synchronisation…"
+
+#, python-brace-format
+msgid "Save failed: {error}"
+msgstr "Échec de l'enregistrement : {error}"
+
+msgid "Save failed"
+msgstr "Échec de l'enregistrement"
+
+msgid "Config saved and reloaded"
+msgstr "Configuration enregistrée et rechargée"
+
+msgid "Config saved (reload kitty manually)"
+msgstr "Configuration enregistrée (rechargez kitty manuellement)"
+
+msgid "Restore Default Configuration"
+msgstr "Restaurer la configuration par défaut"
+
+#, python-brace-format
+msgid ""
+"This will overwrite {path} with kitty's own pristine, fully-commented "
+"example configuration, discarding every setting currently in this file. A"
+" timestamped backup is made first, but this cannot be undone from within "
+"PBKittyConfigStudio.\n"
+"\n"
+"Continue?"
+msgstr ""
+"Ceci va écraser {path} par la configuration exemple de kitty, vierge et "
+"entièrement commentée, en abandonnant tous les réglages actuellement "
+"présents dans ce fichier. Une sauvegarde horodatée est créée au "
+"préalable, mais cette action ne peut pas être annulée depuis "
+"PBKittyConfigStudio.\n"
+"\n"
+"Continuer ?"
+
+msgid "Generating default configuration…"
+msgstr "Génération de la configuration par défaut…"
+
+#, python-brace-format
+msgid "Restore failed: {error}"
+msgstr "Échec de la restauration : {error}"
+
+msgid "Restore failed"
+msgstr "Échec de la restauration"
+
+msgid "Default configuration restored"
+msgstr "Configuration par défaut restaurée"
+
+msgid "Schema not curated"
+msgstr "Schéma non curé"
+
+msgid "Enabled"
+msgstr "Activé"
+
+msgid "Disabled"
+msgstr "Désactivé"
+
+msgid "Add…"
+msgstr "Ajouter…"
+
+msgid "Edit…"
+msgstr "Modifier…"
+
+msgid "Remove"
+msgstr "Supprimer"
+
+msgid "Add line"
+msgstr "Ajouter une ligne"
+
+msgid "Edit line"
+msgstr "Modifier la ligne"
+
+msgid "One font family + feature tags per line, e.g.: Family +ss01 -calt"
+msgstr ""
+"Une famille de police + des tags de fonctionnalités par ligne, ex. : "
+"Famille +ss01 -calt"
+
+msgid "One directive per line, e.g.: underline_position 2"
+msgstr "Une directive par ligne, ex. : underline_position 2"
+
+msgid "One line per entry"
+msgstr "Une ligne par entrée"
+
+msgid "Fonts"
+msgstr "Polices"
+
+msgid "Font Family"
+msgstr "Famille de police"
+
+msgid "Bold Font"
+msgstr "Police grasse"
+
+msgid "Italic Font"
+msgstr "Police italique"
+
+msgid "Bold Italic Font"
+msgstr "Police gras italique"
+
+msgid "Font Size"
+msgstr "Taille de police"
+
+msgid "Force Ltr"
+msgstr "Forcer gauche à droite"
+
+msgid "Symbol Map"
+msgstr "Correspondance de symboles"
+
+msgid "Narrow Symbols"
+msgstr "Symboles étroits"
+
+msgid "Disable Ligatures"
+msgstr "Désactiver les ligatures"
+
+msgid "OpenType Features"
+msgstr "Fonctionnalités OpenType"
+
+msgid "Modify Font"
+msgstr "Modifier les métriques de police"
+
+msgid "Box Drawing Scale"
+msgstr "Échelle des caractères de dessin de boîte"
+
+msgid "Undercurl Style"
+msgstr "Style de soulignement ondulé"
+
+msgid "Underline Exclusion"
+msgstr "Exclusion de soulignement"
+
+msgid "Text Composition Strategy"
+msgstr "Stratégie de composition du texte"
+
+msgid "Text FG Override Threshold"
+msgstr "Seuil de forçage de la couleur de texte"
+
+msgid "Text cursor customization"
+msgstr "Personnalisation du curseur texte"
+
+msgid "Cursor Color"
+msgstr "Couleur du curseur"
+
+msgid "Cursor Text Color"
+msgstr "Couleur du texte sous le curseur"
+
+msgid "Cursor Shape"
+msgstr "Forme du curseur"
+
+msgid "Unfocused Cursor Shape"
+msgstr "Forme du curseur sans focus"
+
+msgid "Beam Thickness"
+msgstr "Épaisseur du curseur barre"
+
+msgid "Underline Thickness"
+msgstr "Épaisseur du curseur souligné"
+
+msgid "Blink Interval"
+msgstr "Intervalle de clignotement"
+
+msgid "Stop Blinking After"
+msgstr "Arrêter de clignoter après"
+
+msgid "Cursor Trail"
+msgstr "Traînée du curseur"
+
+msgid "Cursor Trail Decay"
+msgstr "Décroissance de la traînée du curseur"
+
+msgid "Cursor Trail Start Threshold"
+msgstr "Seuil de déclenchement de la traînée"
+
+msgid "Cursor Trail Color"
+msgstr "Couleur de la traînée du curseur"
+
+msgid "Scrollback"
+msgstr "Historique de défilement"
+
+msgid "Scrollback Lines"
+msgstr "Lignes d'historique"
+
+msgid "Scrollbar"
+msgstr "Barre de défilement"
+
+msgid "Scrollbar Interactive"
+msgstr "Barre de défilement interactive"
+
+msgid "Scrollbar Jump On Click"
+msgstr "Saut au clic sur la barre"
+
+msgid "Scrollbar Width"
+msgstr "Largeur de la barre de défilement"
+
+msgid "Scrollbar Hover Width"
+msgstr "Largeur au survol"
+
+msgid "Scrollbar Handle Opacity"
+msgstr "Opacité de la poignée"
+
+msgid "Scrollbar Radius"
+msgstr "Rayon de la barre de défilement"
+
+msgid "Scrollbar Gap"
+msgstr "Espacement de la barre de défilement"
+
+msgid "Scrollbar Min Handle Height"
+msgstr "Hauteur minimale de la poignée"
+
+msgid "Scrollbar Hitbox Expansion"
+msgstr "Extension de la zone cliquable"
+
+msgid "Scrollbar Track Opacity"
+msgstr "Opacité du rail"
+
+msgid "Scrollbar Track Hover Opacity"
+msgstr "Opacité du rail au survol"
+
+msgid "Scrollbar Handle Color"
+msgstr "Couleur de la poignée"
+
+msgid "Scrollbar Track Color"
+msgstr "Couleur du rail"
+
+msgid "Progress Bar"
+msgstr "Barre de progression"
+
+msgid "Scrollback Pager"
+msgstr "Pageur d'historique"
+
+msgid "Pager History Size"
+msgstr "Taille d'historique du pageur"
+
+msgid "Scrollback Fill Enlarged Window"
+msgstr "Remplir l'historique à l'agrandissement"
+
+msgid "Wheel Scroll Multiplier"
+msgstr "Multiplicateur de défilement molette"
+
+msgid "Wheel Scroll Min Lines"
+msgstr "Lignes minimales par cran de molette"
+
+msgid "Touch Scroll Multiplier"
+msgstr "Multiplicateur de défilement tactile"
+
+msgid "Pixel Scroll"
+msgstr "Défilement au pixel"
+
+msgid "Momentum Scroll"
+msgstr "Défilement avec inertie"
+
+msgid "Mouse"
+msgstr "Souris"
+
+msgid "Mouse Hide Wait"
+msgstr "Délai avant masquage de la souris"
+
+msgid "URL Color"
+msgstr "Couleur des URL"
+
+msgid "URL Underline Style"
+msgstr "Style de soulignement des URL"
+
+msgid "Open URL With"
+msgstr "Ouvrir les URL avec"
+
+msgid "URL Prefixes"
+msgstr "Préfixes d'URL"
+
+msgid "Detect Urls"
+msgstr "Détecter les URL"
+
+msgid "URL Excluded Characters"
+msgstr "Caractères exclus des URL"
+
+msgid "Show Hyperlink Targets"
+msgstr "Afficher la cible des liens"
+
+msgid "Underline Hyperlinks"
+msgstr "Souligner les liens hypertexte"
+
+msgid "Copy On Select"
+msgstr "Copier à la sélection"
+
+msgid "Clear Selection On Clipboard Loss"
+msgstr "Effacer la sélection à la perte du presse-papiers"
+
+msgid "Paste Actions"
+msgstr "Actions de collage"
+
+msgid "Strip Trailing Spaces"
+msgstr "Supprimer les espaces en fin de ligne"
+
+msgid "Select By Word Characters"
+msgstr "Caractères de sélection par mot"
+
+msgid "Select By Word Characters Forward"
+msgstr "Caractères de sélection par mot (avant)"
+
+msgid "Click Interval"
+msgstr "Intervalle entre les clics"
+
+msgid "Focus Follows Mouse"
+msgstr "Le focus suit la souris"
+
+msgid "Pointer Shape When Grabbed"
+msgstr "Forme du pointeur lors d'une capture"
+
+msgid "Default Pointer Shape"
+msgstr "Forme du pointeur par défaut"
+
+msgid "Pointer Shape When Dragging"
+msgstr "Forme du pointeur lors d'un glisser"
+
+msgid "Drag Threshold"
+msgstr "Seuil de déclenchement du glisser"
+
+msgid "Mouse actions"
+msgstr "Actions de la souris"
+
+msgid "Clear All Mouse Actions"
+msgstr "Effacer toutes les actions de la souris"
+
+msgid "Performance tuning"
+msgstr "Optimisation des performances"
+
+msgid "Repaint Delay"
+msgstr "Délai de rafraîchissement"
+
+msgid "Input Delay"
+msgstr "Délai de saisie"
+
+msgid "Sync To Monitor"
+msgstr "Synchroniser avec l'écran"
+
+msgid "Terminal bell"
+msgstr "Sonnerie du terminal"
+
+msgid "Enable Audio Bell"
+msgstr "Activer la sonnerie audio"
+
+msgid "Visual Bell Duration"
+msgstr "Durée de la sonnerie visuelle"
+
+msgid "Visual Bell Color"
+msgstr "Couleur de la sonnerie visuelle"
+
+msgid "Alert On Bell"
+msgstr "Alerter à la sonnerie"
+
+msgid "Bell Symbol On Tab"
+msgstr "Symbole de sonnerie sur l'onglet"
+
+msgid "Command On Bell"
+msgstr "Commande à la sonnerie"
+
+msgid "Macos Dock Badge On Bell"
+msgstr "Badge du dock macOS à la sonnerie"
+
+msgid "Bell Path"
+msgstr "Chemin du son de la sonnerie"
+
+msgid "Linux Bell Theme"
+msgstr "Thème sonore Linux"
+
+msgid "Window layout"
+msgstr "Disposition des fenêtres"
+
+msgid "Remember Window Size"
+msgstr "Mémoriser la taille de la fenêtre"
+
+msgid "Initial Window Width"
+msgstr "Largeur initiale de la fenêtre"
+
+msgid "Initial Window Height"
+msgstr "Hauteur initiale de la fenêtre"
+
+msgid "Remember Window Position"
+msgstr "Mémoriser la position de la fenêtre"
+
+msgid "Enabled Layouts"
+msgstr "Dispositions activées"
+
+msgid "Window Resize Step Cells"
+msgstr "Pas de redimensionnement (cellules)"
+
+msgid "Window Resize Step Lines"
+msgstr "Pas de redimensionnement (lignes)"
+
+msgid "Border Width"
+msgstr "Largeur de bordure"
+
+msgid "Draw Minimal Borders"
+msgstr "Bordures minimales"
+
+msgid "Draw Window Borders For Single Window"
+msgstr "Bordure même avec une seule fenêtre"
+
+msgid "Margin Width"
+msgstr "Largeur de marge"
+
+msgid "Single Window Margin Width"
+msgstr "Marge avec une seule fenêtre"
+
+msgid "Padding Width"
+msgstr "Largeur de remplissage"
+
+msgid "Single Window Padding Width"
+msgstr "Remplissage avec une seule fenêtre"
+
+msgid "Placement Strategy"
+msgstr "Stratégie de placement"
+
+msgid "Padding Fill Strategy"
+msgstr "Stratégie de remplissage"
+
+msgid "Active Border Color"
+msgstr "Couleur de bordure active"
+
+msgid "Inactive Border Color"
+msgstr "Couleur de bordure inactive"
+
+msgid "Bell Border Color"
+msgstr "Couleur de bordure à la sonnerie"
+
+msgid "Inactive Text Alpha"
+msgstr "Opacité du texte inactif"
+
+msgid "Hide Window Decorations"
+msgstr "Masquer la décoration de fenêtre"
+
+msgid "Window Logo Path"
+msgstr "Chemin du logo de fenêtre"
+
+msgid "Window Logo Position"
+msgstr "Position du logo de fenêtre"
+
+msgid "Window Logo Alpha"
+msgstr "Opacité du logo de fenêtre"
+
+msgid "Window Logo Scale"
+msgstr "Échelle du logo de fenêtre"
+
+msgid "Resize Debounce Time"
+msgstr "Délai anti-rebond du redimensionnement"
+
+msgid "Resize In Steps"
+msgstr "Redimensionner par paliers"
+
+msgid "Visual Window Select Characters"
+msgstr "Caractères de sélection visuelle de fenêtre"
+
+msgid "Confirm Close"
+msgstr "Confirmer la fermeture"
+
+msgid "Window Drag Tolerance"
+msgstr "Tolérance de glisser de fenêtre"
+
+msgid "Window Title Bar"
+msgstr "Barre de titre de fenêtre"
+
+msgid "Window Title Bar Min Windows"
+msgstr "Nb min. de fenêtres pour la barre de titre"
+
+msgid "Window Title Template"
+msgstr "Modèle de titre de fenêtre"
+
+msgid "Active Window Title Template"
+msgstr "Modèle de titre (fenêtre active)"
+
+msgid "Window Title Bar Active Foreground"
+msgstr "Texte de la barre de titre active"
+
+msgid "Window Title Bar Active Background"
+msgstr "Fond de la barre de titre active"
+
+msgid "Window Title Bar Inactive Foreground"
+msgstr "Texte de la barre de titre inactive"
+
+msgid "Window Title Bar Inactive Background"
+msgstr "Fond de la barre de titre inactive"
+
+msgid "Window Title Bar Align"
+msgstr "Alignement de la barre de titre"
+
+msgid "Tab bar"
+msgstr "Barre d'onglets"
+
+msgid "Tab Bar Edge"
+msgstr "Bord de la barre d'onglets"
+
+msgid "Tab Bar Margin Width"
+msgstr "Marge horizontale de la barre d'onglets"
+
+msgid "Tab Bar Margin Height"
+msgstr "Marge verticale de la barre d'onglets"
+
+msgid "Tab Bar Style"
+msgstr "Style de la barre d'onglets"
+
+msgid "Tab Bar Filter"
+msgstr "Filtre de la barre d'onglets"
+
+msgid "Tab Bar Align"
+msgstr "Alignement de la barre d'onglets"
+
+msgid "Tab Bar Show New Tab Button"
+msgstr "Afficher le bouton nouvel onglet"
+
+msgid "Minimum Tabs To Show Bar"
+msgstr "Nb minimal d'onglets pour afficher la barre"
+
+msgid "Tab Switch Strategy"
+msgstr "Stratégie de changement d'onglet"
+
+msgid "Tab Fade"
+msgstr "Fondu des onglets"
+
+msgid "Tab Separator"
+msgstr "Séparateur d'onglets"
+
+msgid "Tab Powerline Style"
+msgstr "Style powerline des onglets"
+
+msgid "Activity Symbol"
+msgstr "Symbole d'activité"
+
+msgid "Tab Title Max Length"
+msgstr "Longueur max. du titre d'onglet"
+
+msgid "Tab Title Max Lines"
+msgstr "Nb max. de lignes du titre d'onglet"
+
+msgid "Tab Title Wrap"
+msgstr "Retour à la ligne du titre d'onglet"
+
+msgid "Tab Title Template"
+msgstr "Modèle de titre d'onglet"
+
+msgid "Active Tab Title Template"
+msgstr "Modèle de titre (onglet actif)"
+
+msgid "Active Tab Foreground"
+msgstr "Texte de l'onglet actif"
+
+msgid "Active Tab Background"
+msgstr "Fond de l'onglet actif"
+
+msgid "Active Tab Font Style"
+msgstr "Style de police de l'onglet actif"
+
+msgid "Inactive Tab Foreground"
+msgstr "Texte des onglets inactifs"
+
+msgid "Inactive Tab Background"
+msgstr "Fond des onglets inactifs"
+
+msgid "Inactive Tab Font Style"
+msgstr "Style de police des onglets inactifs"
+
+msgid "Tab Bar Background"
+msgstr "Fond de la barre d'onglets"
+
+msgid "Tab Bar Margin Color"
+msgstr "Couleur de marge de la barre d'onglets"
+
+msgid "Color scheme"
+msgstr "Palette de couleurs"
+
+msgid "Foreground"
+msgstr "Premier plan"
+
+msgid "Background"
+msgstr "Arrière-plan"
+
+msgid "Background Opacity"
+msgstr "Opacité de l'arrière-plan"
+
+msgid "Background Blur"
+msgstr "Flou de l'arrière-plan"
+
+msgid "Transparent Background Colors"
+msgstr "Couleurs d'arrière-plan transparentes"
+
+msgid "Dynamic Background Opacity"
+msgstr "Opacité d'arrière-plan dynamique"
+
+msgid "Background Image"
+msgstr "Image d'arrière-plan"
+
+msgid "Background Image Layout"
+msgstr "Disposition de l'image d'arrière-plan"
+
+msgid "Background Image Linear"
+msgstr "Interpolation linéaire de l'image"
+
+msgid "Background Tint"
+msgstr "Teinte d'arrière-plan"
+
+msgid "Background Tint Gaps"
+msgstr "Teinte des espaces d'arrière-plan"
+
+msgid "Dim Opacity"
+msgstr "Opacité atténuée"
+
+msgid "Selection Foreground"
+msgstr "Texte de la sélection"
+
+msgid "Selection Background"
+msgstr "Fond de la sélection"
+
+msgid "Palette Generate"
+msgstr "Génération de palette"
+
+msgid "The color table"
+msgstr "La table de couleurs"
+
+msgid "Black"
+msgstr "Noir"
+
+msgid "Bright Black"
+msgstr "Noir vif"
+
+msgid "Red"
+msgstr "Rouge"
+
+msgid "Bright Red"
+msgstr "Rouge vif"
+
+msgid "Green"
+msgstr "Vert"
+
+msgid "Bright Green"
+msgstr "Vert vif"
+
+msgid "Yellow"
+msgstr "Jaune"
+
+msgid "Bright Yellow"
+msgstr "Jaune vif"
+
+msgid "Blue"
+msgstr "Bleu"
+
+msgid "Bright Blue"
+msgstr "Bleu vif"
+
+msgid "Magenta"
+msgstr "Magenta"
+
+msgid "Bright Magenta"
+msgstr "Magenta vif"
+
+msgid "Cyan"
+msgstr "Cyan"
+
+msgid "Bright Cyan"
+msgstr "Cyan vif"
+
+msgid "White"
+msgstr "Blanc"
+
+msgid "Bright White"
+msgstr "Blanc vif"
+
+msgid "Mark1 Foreground"
+msgstr "Texte du marqueur 1"
+
+msgid "Mark1 Background"
+msgstr "Fond du marqueur 1"
+
+msgid "Mark2 Foreground"
+msgstr "Texte du marqueur 2"
+
+msgid "Mark2 Background"
+msgstr "Fond du marqueur 2"
+
+msgid "Mark3 Foreground"
+msgstr "Texte du marqueur 3"
+
+msgid "Mark3 Background"
+msgstr "Fond du marqueur 3"
+
+msgid "Wide gamut color formats"
+msgstr "Formats de couleur à large gamut"
+
+msgid "Advanced"
+msgstr "Avancé"
+
+msgid "Shell"
+msgstr "Shell"
+
+msgid "Editor"
+msgstr "Éditeur"
+
+msgid "Close On Child Death"
+msgstr "Fermer à la mort du processus enfant"
+
+msgid "Remote Control Password"
+msgstr "Mot de passe du contrôle distant"
+
+msgid "Allow Remote Control"
+msgstr "Autoriser le contrôle distant"
+
+msgid "Listen On"
+msgstr "Écouter sur"
+
+msgid "Environment Variable"
+msgstr "Variable d'environnement"
+
+msgid "Custom Shaders"
+msgstr "Shaders personnalisés"
+
+msgid "Filter Notification"
+msgstr "Filtre de notification"
+
+msgid "Watcher"
+msgstr "Observateur"
+
+msgid "Exe Search Path"
+msgstr "Chemin de recherche des exécutables"
+
+msgid "Update Check Interval"
+msgstr "Intervalle de vérification des mises à jour"
+
+msgid "Auto Reload Config"
+msgstr "Recharger auto. la configuration"
+
+msgid "Startup Session"
+msgstr "Session de démarrage"
+
+msgid "Clipboard Control"
+msgstr "Contrôle du presse-papiers"
+
+msgid "Clipboard Max Size"
+msgstr "Taille max. du presse-papiers"
+
+msgid "File Transfer Confirmation Bypass"
+msgstr "Contournement de confirmation de transfert"
+
+msgid "Allow Hyperlinks"
+msgstr "Autoriser les liens hypertexte"
+
+msgid "Shell Integration"
+msgstr "Intégration au shell"
+
+msgid "Allow Cloning"
+msgstr "Autoriser le clonage"
+
+msgid "Clone Source Strategies"
+msgstr "Stratégies de source de clonage"
+
+msgid "Notify On Cmd Finish"
+msgstr "Notifier à la fin d'une commande"
+
+msgid "TERM"
+msgstr "TERM"
+
+msgid "Terminfo Type"
+msgstr "Type de terminfo"
+
+msgid "Forward Stdio"
+msgstr "Transmettre stdio"
+
+msgid "Menu Map"
+msgstr "Correspondance de menu"
+
+msgid "OS specific tweaks"
+msgstr "Réglages spécifiques au système"
+
+msgid "Wayland Titlebar Color"
+msgstr "Couleur de barre de titre (Wayland)"
+
+msgid "Macos Titlebar Color"
+msgstr "Couleur de barre de titre (macOS)"
+
+msgid "Macos Option As Alt"
+msgstr "Option comme Alt (macOS)"
+
+msgid "Macos Hide From Tasks"
+msgstr "Masquer des tâches (macOS)"
+
+msgid "Macos Quit When Last Window Closed"
+msgstr "Quitter à la dernière fenêtre (macOS)"
+
+msgid "Macos Window Resizable"
+msgstr "Fenêtre redimensionnable (macOS)"
+
+msgid "Macos Thicken Font"
+msgstr "Épaissir la police (macOS)"
+
+msgid "Macos Traditional Fullscreen"
+msgstr "Plein écran traditionnel (macOS)"
+
+msgid "Macos Fullscreen Ignore Safe Area Insets"
+msgstr "Ignorer les zones protégées en plein écran (macOS)"
+
+msgid "Macos Use Physical Screen Frame"
+msgstr "Utiliser le cadre physique de l'écran (macOS)"
+
+msgid "Macos NS Window Layer"
+msgstr "Niveau de fenêtre NSWindow (macOS)"
+
+msgid "Macos Show Window Title In"
+msgstr "Afficher le titre de fenêtre dans (macOS)"
+
+msgid "Macos Menubar Title Max Length"
+msgstr "Longueur max. du titre en barre de menu"
+
+msgid "Macos Custom Beam Cursor"
+msgstr "Curseur barre personnalisé (macOS)"
+
+msgid "Macos Colorspace"
+msgstr "Espace colorimétrique (macOS)"
+
+msgid "Linux Display Server"
+msgstr "Serveur d'affichage Linux"
+
+msgid "Wayland Enable IME"
+msgstr "Activer l'IME (Wayland)"
+
+msgid "Keyboard shortcuts"
+msgstr "Raccourcis clavier"
+
+msgid "Kitty Mod"
+msgstr "Modificateur kitty"
+
+msgid "Remap Modifiers"
+msgstr "Réassigner les modificateurs"
+
+msgid "Clear All Shortcuts"
+msgstr "Effacer tous les raccourcis"
+
+msgid "Map Timeout"
+msgstr "Délai d'expiration des combinaisons"
+
+msgid "Action Alias"
+msgstr "Alias d'action"
+
+msgid "Kitten Alias"
+msgstr "Alias de kitten"
+
+msgid "Clipboard"
+msgstr "Presse-papiers"
+
+msgid "Scrolling"
+msgstr "Défilement"
+
+msgid "Window management"
+msgstr "Gestion des fenêtres"
+
+msgid "Tab management"
+msgstr "Gestion des onglets"
+
+msgid "Layout management"
+msgstr "Gestion des dispositions"
+
+msgid "Font sizes"
+msgstr "Tailles de police"
+
+msgid "Select and act on visible text"
+msgstr "Sélectionner et agir sur le texte visible"
+
+msgid "Miscellaneous"
+msgstr "Divers"

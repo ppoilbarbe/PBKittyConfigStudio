@@ -1,0 +1,49 @@
+[workspace]
+name = "kitty-schema-builder"
+channels = ["conda-forge"]
+# Only validated on Linux. kitty's own build needs far fewer system
+# dependencies on macOS (see kitty_source/docs/build.rst) — on that
+# platform, just follow kitty's own `./dev.sh build` directly instead of
+# using this environment.
+platforms = ["linux-64"]
+
+# This is exactly the dependency set validated end-to-end (a real
+# `go run bypy/devenv.go build` completing with "Build successful."), not
+# a guess trimmed from kitty's docs — trim it only after re-validating.
+[dependencies]
+# Go: kitty's build is orchestrated by `go run bypy/devenv.go build`
+# (kitty_source/dev.sh), and pins an exact toolchain version in go.mod
+# that is usually newer than what distro package managers ship.
+go = "*"
+pkg-config = "*"
+
+# X11 + DBus + GL + font/graphics development files. build_kitty.sh points
+# PKG_CONFIG_PATH at this environment so kitty's build finds them without
+# any system-wide (sudo apt-get) install.
+xorg-libx11 = "*"
+xorg-libxcb = "*"
+xorg-libxcursor = "*"
+xorg-libxrandr = "*"
+xorg-libxi = "*"
+xorg-libxinerama = "*"
+xorg-libxext = "*"
+xorg-xorgproto = "*"
+libxkbcommon = "*"
+dbus = "*"
+libgl-devel = "*"
+libegl-devel = "*"
+libopengl-devel = "*"
+mesalib = "*"
+fontconfig = "*"
+harfbuzz = "*"
+freetype = "*"
+cairo = "*"
+lcms2 = "*"
+xxhash = "*"
+openssl = "*"
+
+# Deliberately NOT included: a conda-forge `gcc`/`gxx`/`binutils`. kitty's
+# own downloaded Python interpreter is linked against a recent glibc that
+# conda-forge's linker doesn't target by default, so build_kitty.sh forces
+# CC/CXX to the system compiler and only uses this environment for `go`
+# and the libraries above (headers + .pc files, found via PKG_CONFIG_PATH).

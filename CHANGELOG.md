@@ -1,0 +1,67 @@
+# Changelog
+
+All notable changes to this project will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [0.1.0] - 2026-08-21
+
+### Added
+
+- Initial PySide6 desktop application for configuring kitty's `kitty.conf`.
+- Declarative settings schema (`config/schema.py`) covering ~70 kitty
+  settings across 8 categories: fonts, cursor, scrolling & mouse, colors,
+  window layout, tab bar, bell, advanced and performance.
+- Non-destructive `kitty.conf` read/write: targeted regex updates, timestamped
+  backup before every save, best-effort hot-reload via `SIGUSR1`.
+- Gettext-based i18n (pybabel) with English and French catalogues.
+- pixi-managed development environment and `Makefile` (venv, translate,
+  new-lang, test, lint, format, dist, srcdist, version bumping).
+- PyInstaller packaging (`PBKittyConfigStudio.spec`).
+- `schema_builder/`: a standalone tool, decoupled from `src/`, that clones
+  and builds kitty from source and regenerates
+  `config/schema.json` directly from kitty's own
+  `kitty.options.definition.definition` object — `schema_builder/build_kitty.sh`
+  / `make kitty-schema-skeleton`. RST descriptions are cleaned to HTML
+  (`rst_clean.py`); the real option/group tree is merged with the app's
+  current schema (`merge_schema.py`), carrying over curator-owned fields
+  (`icon`, `app_type`, `label`) and marking anything new `"UNKNOWN"`.
+- The settings schema covers **~237 kitty settings across 12 categories**,
+  mirroring kitty's own grouping — including a subgroup for the color table
+  and one for mouse actions, rendered as in-page subsections.
+- `config/__init__.py`: a startup guard (`SchemaNotCuratedError`) that
+  refuses to load a schema still containing the literal string `"UNKNOWN"`
+  anywhere, with a message listing every offending field — forces new
+  settings introduced by a kitty update to be curated before the app runs.
+- `ui/widgets.py`: a multi-line list editor (`MultiLineSettingWidget`) for
+  repeatable settings (`font_features`, `modify_font`, and any other
+  `multi`-valued kitty setting).
+- `ui/main_window.py`: a search box filtering settings by name/label across
+  every category, and a "default"/"modified" badge per row.
+- `core/kitty_conf.py`: support for multi-value settings (every existing
+  line for a key is replaced by the full current set); a value equal to its
+  schema default is now written back as a commented-out line instead of an
+  active one (`kitty_conf.is_default_value()`, shared with the UI badge).
+- `config/_babel_extractor.py`: a dedicated pybabel extraction method for
+  `schema.json` (group `title`, option `label`).
+- `CODING.md`: developer-facing documentation of the schema generation/
+  curation pipeline, the `kitty.conf` read/write rules, and the i18n setup.
+- "Restore Default Configuration…" File menu action: regenerates kitty's own
+  pristine, fully-commented example `kitty.conf` (by launching a throwaway
+  `kitty` instance and driving its remote-control `edit_config_file`
+  action, `core/kitty_conf.py:generate_default_config()`), then backs up and
+  overwrites the current file after a confirmation dialog. Disabled when no
+  `kitty` executable is found on `PATH` (`kitty_conf.kitty_available()`).
+- PyInstaller executables carry the OS-level app icon: `.ico` embedded
+  in the Windows `EXE`, `.icns` in the macOS `.app` `BUNDLE`
+  (`PBKittyConfigStudio.spec`).
+- `tools/update_icons.py` / `make update-icons`: syncs every bundled icon
+  (`resources/*.svg`, the app `.png`/`.ico`/`.icns`) from the `PBIcons`
+  project — a local sibling checkout if present, else GitHub.
+- PyPI publishing: `make pypi-build` / `publish-pypi` / `publish-testpypi` /
+  `verify-pypi` / `verify-testpypi` targets (`build`/`twine`, see
+  `CODING.md`'s "Publishing to PyPI").
+- `.markdownlint-cli2.yaml`: disables MD013 line-length checking for table
+  rows only (unwrappable without breaking table syntax), keeping the
+  80-column limit for prose.

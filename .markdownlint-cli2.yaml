@@ -1,0 +1,5 @@
+config:
+  MD013:
+    # Table rows can't be wrapped without breaking the table syntax; keep
+    # the 80-column limit for prose everywhere else.
+    tables: false

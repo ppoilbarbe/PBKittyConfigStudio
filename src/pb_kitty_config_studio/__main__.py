@@ -1,0 +1,153 @@
+"""Entry point — run as `python -m pb_kitty_config_studio` or `PBKittyConfigStudio`."""
+
+from __future__ import annotations
+
+import argparse
+import logging
+import sys
+from pathlib import Path
+
+from pb_kitty_config_studio.argparse_qt import add_qt_arguments
+
+
+def _build_parser() -> argparse.ArgumentParser:
+    from pb_kitty_config_studio import __version__
+
+    parser = argparse.ArgumentParser(
+        prog="PBKittyConfigStudio",
+        description=(
+            "PBKittyConfigStudio — a desktop GUI for configuring the kitty terminal."
+        ),
+        epilog=("Qt platform options (--style, --platform, …) are forwarded to Qt."),
+    )
+    parser.add_argument(
+        "-V", "--version", action="version", version=f"%(prog)s {__version__}"
+    )
+    parser.add_argument(
+        "--kitty-conf",
+        metavar="PATH",
+        default=None,
+        help="Path to kitty.conf to edit (default: kitty's own config location)",
+    )
+
+    # ── Desktop integration (Linux) ──────────────────────────────────────────
+    desktop_group = parser.add_argument_group(
+        "desktop integration",
+        "Install a .desktop menu entry + icon for the current user and exit "
+        "(Linux only — pip installs have no post-install hook to do this "
+        "automatically).",
+    )
+    desktop_target = desktop_group.add_mutually_exclusive_group()
+    desktop_target.add_argument(
+        "--install-desktop-entry",
+        action="store_true",
+        default=False,
+        help="Install a desktop menu entry + icon for the current user",
+    )
+    desktop_target.add_argument(
+        "--uninstall-desktop-entry",
+        action="store_true",
+        default=False,
+        help="Remove the desktop menu entry + icon installed by "
+        "--install-desktop-entry",
+    )
+
+    # ── Self-update (PyInstaller executables only) ───────────────────────────
+    update_group = parser.add_argument_group(
+        "self-update",
+        "Available only in PyInstaller-built executables — a source or "
+        "pip/PyPI install has no single running binary to replace.",
+    )
+    update_group.add_argument(
+        "--auto-update",
+        action="store_true",
+        default=False,
+        help=(
+            "Download the latest release from GitHub and replace the "
+            "running executable, then exit"
+        ),
+    )
+
+    level_group = parser.add_mutually_exclusive_group()
+    level_group.add_argument(
+        "-d", "--debug", action="store_const", const="DEBUG", dest="log_level"
+    )
+    level_group.add_argument(
+        "-v", "--verbose", action="store_const", const="INFO", dest="log_level"
+    )
+
+    add_qt_arguments(parser)
+
+    return parser
+
+
+def main() -> None:
+    logging.basicConfig(
+        format="%(asctime)s %(levelname)-8s %(name)s: %(message)s",
+        datefmt="%H:%M:%S",
+        level=logging.WARNING,
+    )
+
+    parser = _build_parser()
+    ns = parser.parse_args()
+    if ns.log_level:
+        logging.getLogger().setLevel(ns.log_level)
+
+    if ns.auto_update:
+        from pb_kitty_config_studio.platform.auto_update import perform_auto_update
+
+        ok, message = perform_auto_update()
+        if ok:
+            print(message)
+        else:
+            print(message, file=sys.stderr)
+        sys.exit(0 if ok else 1)
+
+    if ns.install_desktop_entry or ns.uninstall_desktop_entry:
+        if ns.install_desktop_entry:
+            from pb_kitty_config_studio.platform.desktop import (
+                install_desktop_entry as _action,
+            )
+        else:
+            from pb_kitty_config_studio.platform.desktop import (
+                uninstall_desktop_entry as _action,
+            )
+
+        ok, message = _action()
+        if ok:
+            print(message)
+        else:
+            print(message, file=sys.stderr)
+        sys.exit(0 if ok else 1)
+
+    from PySide6.QtGui import QIcon
+    from PySide6.QtWidgets import QApplication
+
+    from pb_kitty_config_studio import __version__, i18n
+    from pb_kitty_config_studio.resources import icon_path
+
+    # Only argv[0] plus the explicitly-declared, argparse-validated Qt
+    # options (ns.qt_args) are forwarded to Qt — never the raw sys.argv,
+    # which would let Qt's own permissive C++ parser silently absorb or
+    # ignore anything argparse didn't already recognize above.
+    app = QApplication([sys.argv[0]] + ns.qt_args)
+    app.setApplicationName("PBKittyConfigStudio")
+    app.setApplicationVersion(__version__)
+    app.setOrganizationName("cardolan")
+    icon = icon_path()
+    if icon is not None:
+        app.setWindowIcon(QIcon(str(icon)))
+
+    # i18n must be set up before the window is created.
+    i18n.setup(app)
+
+    from pb_kitty_config_studio.ui.main_window import try_load_main_window
+
+    config_path = Path(ns.kitty_conf).expanduser() if ns.kitty_conf else None
+    window = try_load_main_window(config_path=config_path)
+    window.show()
+    sys.exit(app.exec())
+
+
+if __name__ == "__main__":
+    main()

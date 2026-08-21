@@ -1,0 +1,334 @@
+from __future__ import annotations
+
+import json
+import sys
+import zipfile
+from pathlib import Path
+
+import pytest
+
+import pb_kitty_config_studio.platform.auto_update as auto_update_module
+from pb_kitty_config_studio.platform.auto_update import (
+    _arch_tag,
+    _find_asset,
+    _LinuxUpdater,
+    _MacUpdater,
+    _updater_for_platform,
+    _WindowsUpdater,
+    perform_auto_update,
+)
+
+
+class _FakeResponse:
+    """A urlopen()-shaped context manager, EOF after one read()."""
+
+    def __init__(self, data: bytes) -> None:
+        self._data = data
+        self._sent = False
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *exc):
+        return False
+
+    def read(self, *_a):
+        if self._sent:
+            return b""
+        self._sent = True
+        return self._data
+
+
+# -- _arch_tag / _updater_for_platform ---------------------------------------
+
+
+def test_arch_tag_normalises_known_machine_names(monkeypatch):
+    monkeypatch.setattr(auto_update_module.platform, "machine", lambda: "AMD64")
+    assert _arch_tag() == "x86_64"
+
+
+def test_arch_tag_passes_through_unknown_machine_names(monkeypatch):
+    monkeypatch.setattr(auto_update_module.platform, "machine", lambda: "riscv64")
+    assert _arch_tag() == "riscv64"
+
+
+def test_updater_for_platform_dispatches_by_sys_platform(monkeypatch):
+    monkeypatch.setattr(sys, "platform", "win32")
+    assert isinstance(_updater_for_platform(), _WindowsUpdater)
+    monkeypatch.setattr(sys, "platform", "darwin")
+    assert isinstance(_updater_for_platform(), _MacUpdater)
+    monkeypatch.setattr(sys, "platform", "linux")
+    assert isinstance(_updater_for_platform(), _LinuxUpdater)
+
+
+def test_asset_suffixes_per_platform():
+    assert _LinuxUpdater().asset_suffix("x86_64") == "-linux-x86_64"
+    assert _WindowsUpdater().asset_suffix("x86_64") == "-windows-x86_64.exe"
+    assert _MacUpdater().asset_suffix("arm64") == "-macos-arm64.zip"
+
+
+def test_base_resolve_target_defaults_to_the_executable_itself(tmp_path):
+    exe = tmp_path / "app"
+    exe.write_bytes(b"")
+    target, dest_dir = _LinuxUpdater().resolve_target(exe)
+    assert target == exe
+    assert dest_dir == tmp_path
+
+
+# -- _find_asset ---------------------------------------------------------------
+
+
+def test_find_asset_matches_name_prefix_and_suffix():
+    release = {
+        "assets": [
+            {
+                "name": "PBKittyConfigStudio-1.2.3-linux-x86_64",
+                "browser_download_url": "u1",
+            },
+            {
+                "name": "PBKittyConfigStudio-1.2.3-macos-arm64.zip",
+                "browser_download_url": "u2",
+            },
+        ]
+    }
+    asset = _find_asset(release, "-linux-x86_64")
+    assert asset["browser_download_url"] == "u1"
+
+
+def test_find_asset_returns_none_when_no_match():
+    assert _find_asset({"assets": []}, "-linux-x86_64") is None
+
+
+# -- _fetch_latest_release / _download -----------------------------------------
+
+
+def test_fetch_latest_release_parses_json_response(monkeypatch):
+    payload = json.dumps({"tag_name": "v1.2.3"}).encode("utf-8")
+    monkeypatch.setattr(
+        auto_update_module.urllib.request,
+        "urlopen",
+        lambda req, timeout=None: _FakeResponse(payload),
+    )
+    assert auto_update_module._fetch_latest_release() == {"tag_name": "v1.2.3"}
+
+
+def test_download_writes_response_body_to_dest(monkeypatch, tmp_path):
+    monkeypatch.setattr(
+        auto_update_module.urllib.request,
+        "urlopen",
+        lambda req, timeout=None: _FakeResponse(b"binary-content"),
+    )
+    dest = tmp_path / "out.bin"
+    auto_update_module._download("https://example.invalid/asset", dest)
+    assert dest.read_bytes() == b"binary-content"
+
+
+# -- perform_auto_update --------------------------------------------------------
+
+
+def test_perform_auto_update_refuses_when_not_frozen(monkeypatch):
+    monkeypatch.setattr(sys, "frozen", False, raising=False)
+    ok, message = perform_auto_update()
+    assert ok is False
+    assert "PyInstaller" in message
+
+
+def test_perform_auto_update_reports_network_failure(monkeypatch):
+    monkeypatch.setattr(sys, "frozen", True, raising=False)
+
+    def _raise():
+        raise OSError("network down")
+
+    monkeypatch.setattr(auto_update_module, "_fetch_latest_release", _raise)
+    ok, message = perform_auto_update()
+    assert ok is False
+    assert "could not reach GitHub" in message
+
+
+def test_perform_auto_update_reports_missing_asset(monkeypatch):
+    monkeypatch.setattr(sys, "frozen", True, raising=False)
+    monkeypatch.setattr(
+        auto_update_module, "_fetch_latest_release", lambda: {"assets": []}
+    )
+    ok, message = perform_auto_update()
+    assert ok is False
+    assert "no release asset found" in message
+
+
+def test_perform_auto_update_reports_already_up_to_date(monkeypatch):
+    monkeypatch.setattr(sys, "frozen", True, raising=False)
+    monkeypatch.setattr(sys, "platform", "linux")
+    monkeypatch.setattr(auto_update_module, "__version__", "1.0.0")
+    suffix = _LinuxUpdater().asset_suffix(_arch_tag())
+    monkeypatch.setattr(
+        auto_update_module,
+        "_fetch_latest_release",
+        lambda: {
+            "tag_name": "v1.0.0",
+            "assets": [
+                {
+                    "name": f"PBKittyConfigStudio-1.0.0{suffix}",
+                    "browser_download_url": "u",
+                }
+            ],
+        },
+    )
+    ok, message = perform_auto_update()
+    assert ok is True
+    assert "Already running the latest version" in message
+
+
+def test_perform_auto_update_downloads_and_replaces_executable(monkeypatch, tmp_path):
+    monkeypatch.setattr(sys, "frozen", True, raising=False)
+    monkeypatch.setattr(sys, "platform", "linux")
+    monkeypatch.setattr(auto_update_module, "__version__", "1.0.0")
+
+    fake_exe = tmp_path / "PBKittyConfigStudio-1.0.0-linux-x86_64"
+    fake_exe.write_bytes(b"old")
+    monkeypatch.setattr(sys, "executable", str(fake_exe))
+
+    suffix = _LinuxUpdater().asset_suffix(_arch_tag())
+    monkeypatch.setattr(
+        auto_update_module,
+        "_fetch_latest_release",
+        lambda: {
+            "tag_name": "v2.0.0",
+            "assets": [
+                {
+                    "name": f"PBKittyConfigStudio-2.0.0{suffix}",
+                    "browser_download_url": "https://example.invalid/asset",
+                }
+            ],
+        },
+    )
+    monkeypatch.setattr(
+        auto_update_module,
+        "_download",
+        lambda url, dest: dest.write_bytes(b"new"),
+    )
+
+    ok, message = perform_auto_update()
+
+    assert ok is True
+    assert "Updated to version 2.0.0" in message
+    assert fake_exe.read_bytes() == b"new"
+
+
+def test_perform_auto_update_reports_download_failure(monkeypatch):
+    monkeypatch.setattr(sys, "frozen", True, raising=False)
+    monkeypatch.setattr(sys, "platform", "linux")
+    monkeypatch.setattr(auto_update_module, "__version__", "1.0.0")
+
+    suffix = _LinuxUpdater().asset_suffix(_arch_tag())
+    monkeypatch.setattr(
+        auto_update_module,
+        "_fetch_latest_release",
+        lambda: {
+            "tag_name": "v2.0.0",
+            "assets": [
+                {
+                    "name": f"PBKittyConfigStudio-2.0.0{suffix}",
+                    "browser_download_url": "u",
+                }
+            ],
+        },
+    )
+
+    def _raise(url, dest):
+        raise OSError("disk full")
+
+    monkeypatch.setattr(auto_update_module, "_download", _raise)
+
+    ok, message = perform_auto_update()
+    assert ok is False
+    assert "update failed" in message
+
+
+# -- per-platform Updater.replace() ---------------------------------------------
+
+
+def test_windows_updater_replace_swaps_executable_and_cleans_up(tmp_path):
+    target = tmp_path / "app.exe"
+    target.write_bytes(b"old")
+    downloaded = tmp_path / "new.exe"
+    downloaded.write_bytes(b"new")
+
+    _WindowsUpdater().replace(target, downloaded)
+
+    assert target.read_bytes() == b"new"
+    assert not (tmp_path / "app.exe.old").exists()
+
+
+def test_windows_updater_replace_restores_original_on_failure(monkeypatch, tmp_path):
+    target = tmp_path / "app.exe"
+    target.write_bytes(b"old")
+    downloaded = tmp_path / "new.exe"
+    downloaded.write_bytes(b"new")
+
+    real_replace = auto_update_module.os.replace
+
+    def _flaky_replace(src, dst):
+        if Path(src) == downloaded:
+            raise OSError("locked")
+        return real_replace(src, dst)
+
+    monkeypatch.setattr(auto_update_module.os, "replace", _flaky_replace)
+
+    with pytest.raises(OSError):
+        _WindowsUpdater().replace(target, downloaded)
+
+    assert target.read_bytes() == b"old"
+
+
+def test_mac_updater_resolve_target_finds_the_enclosing_app_bundle(tmp_path):
+    app_root = tmp_path / "PBKittyConfigStudio-1.0.0-macos-arm64.app"
+    executable = app_root / "Contents" / "MacOS" / "PBKittyConfigStudio"
+    executable.parent.mkdir(parents=True)
+    executable.write_bytes(b"")
+
+    target, dest_dir = _MacUpdater().resolve_target(executable)
+
+    assert target == app_root
+    assert dest_dir == app_root.parent
+
+
+def test_mac_updater_resolve_target_raises_without_an_app_bundle(tmp_path):
+    executable = tmp_path / "somewhere" / "PBKittyConfigStudio"
+    executable.parent.mkdir(parents=True)
+    executable.write_bytes(b"")
+
+    with pytest.raises(LookupError):
+        _MacUpdater().resolve_target(executable)
+
+
+def test_mac_updater_replace_extracts_zip_and_swaps_app_bundle(tmp_path):
+    target = tmp_path / "PBKittyConfigStudio-1.0.0-macos-arm64.app"
+    target.mkdir()
+    (target / "marker-old").write_text("old")
+
+    new_app = tmp_path / "staging" / "PBKittyConfigStudio-2.0.0-macos-arm64.app"
+    (new_app / "Contents").mkdir(parents=True)
+    (new_app / "Contents" / "marker-new").write_text("new")
+
+    zip_path = tmp_path / "release.zip"
+    with zipfile.ZipFile(zip_path, "w") as zf:
+        for path in new_app.rglob("*"):
+            zf.write(path, path.relative_to(new_app.parent))
+
+    _MacUpdater().replace(target, zip_path)
+
+    assert (target / "Contents" / "marker-new").is_file()
+    assert not (target / "marker-old").exists()
+    assert not zip_path.exists()
+
+
+def test_mac_updater_replace_rejects_a_zip_without_exactly_one_app_bundle(tmp_path):
+    target = tmp_path / "PBKittyConfigStudio-1.0.0-macos-arm64.app"
+    target.mkdir()
+
+    zip_path = tmp_path / "release.zip"
+    with zipfile.ZipFile(zip_path, "w") as zf:
+        zf.writestr("not-an-app-bundle/readme.txt", "hello")
+
+    with pytest.raises(RuntimeError):
+        _MacUpdater().replace(target, zip_path)
