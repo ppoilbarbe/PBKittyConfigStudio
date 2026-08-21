@@ -27,6 +27,17 @@ def test_schema_loads():
     assert schema["groups"]
 
 
+def test_schema_reports_parameter_information():
+    schema = load_schema()
+    info = schema["information"]
+    assert info["total_parameters_detected"] > 0
+    assert isinstance(info["ignored_parameters"], list)
+    assert "color16" in info["ignored_parameters"]
+    # Every kept setting plus every ignored one should account for the total.
+    n_kept = sum(1 for _ in iter_settings(schema))
+    assert info["total_parameters_detected"] == n_kept + len(info["ignored_parameters"])
+
+
 def test_no_unknown_fields_remain():
     """The real config/schema.json must be fully curated — this is exactly
     what load_schema() itself enforces at app startup (SchemaNotCuratedError),

@@ -125,3 +125,40 @@ def test_localized_comments_includes_translated_languages_only():
     assert any(c.startswith("Comment[fr]=") for c in comments)
     # English has no msgstr for this msgid (it *is* the source string).
     assert not any(c.startswith("Comment[en]=") for c in comments)
+
+
+def test_localized_comments_skips_a_catalogue_that_disappears_mid_scan(monkeypatch):
+    real_translation = desktop_module.gettext.translation
+
+    def _flaky(domain, localedir, languages):
+        if languages == ["fr"]:
+            raise FileNotFoundError
+        return real_translation(domain, localedir=localedir, languages=languages)
+
+    monkeypatch.setattr(desktop_module.gettext, "translation", _flaky)
+    comments = desktop_module._localized_comments()
+    assert not any(c.startswith("Comment[fr]=") for c in comments)
+
+
+def test_refresh_caches_runs_found_tools_and_skips_missing_ones(monkeypatch, tmp_path):
+    calls = []
+    monkeypatch.setattr(
+        desktop_module.shutil,
+        "which",
+        lambda cmd: (
+            "/usr/bin/update-desktop-database"
+            if cmd == "update-desktop-database"
+            else None
+        ),
+    )
+    monkeypatch.setattr(
+        desktop_module.subprocess,
+        "run",
+        lambda cmd, **kwargs: calls.append(cmd),
+    )
+
+    desktop_module._refresh_caches(tmp_path)
+
+    assert calls == [
+        ["/usr/bin/update-desktop-database", str(tmp_path / "applications")]
+    ]

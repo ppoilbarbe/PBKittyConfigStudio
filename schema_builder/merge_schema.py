@@ -134,8 +134,15 @@ def merge_schema(
     old_groups = _flatten_groups(existing_groups)
     old_options = _flatten_options(existing_groups)
     return {
+        # Always fresh from kitty, like every other kitty-owned field —
+        # never curator-owned, so no merging needed. Defaults to an empty
+        # placeholder for skeletons that predate this field (or minimal
+        # test fixtures) rather than raising.
+        "information": skeleton.get(
+            "information", {"total_parameters_detected": 0, "ignored_parameters": []}
+        ),
         "groups": [
             _merge_group(g, old_groups, old_options, top_level=True)
             for g in skeleton["groups"]
-        ]
+        ],
     }

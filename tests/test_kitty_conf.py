@@ -1,9 +1,13 @@
+import subprocess
 from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
 
+from pb_kitty_config_studio.config import load_schema
 from pb_kitty_config_studio.core import kitty_conf
+
+_FIXTURES_DIR = Path(__file__).parent / "fixtures"
 
 _SCHEMA = {
     "groups": [
@@ -65,6 +69,18 @@ def test_is_default_value_handles_a_whole_list_for_multi_settings():
     assert not kitty_conf.is_default_value([], setting)
 
 
+def test_values_equal_compares_scalars_numerically():
+    assert kitty_conf.values_equal("1.50", "1.5")
+    assert not kitty_conf.values_equal("1.50", "1.6")
+    assert kitty_conf.values_equal("auto", "auto")
+
+
+def test_values_equal_compares_lists_as_lists():
+    assert kitty_conf.values_equal(["A=1", "B=2"], ["A=1", "B=2"])
+    assert not kitty_conf.values_equal(["A=1"], ["A=1", "B=2"])
+    assert not kitty_conf.values_equal(["A=1", "B=2"], ["B=2", "A=1"])
+
+
 def test_parse_config_falls_back_to_defaults_for_missing_keys():
     values = kitty_conf.parse_config("", _SCHEMA)
     assert values["font_size"] == "11.0"
@@ -119,6 +135,28 @@ def test_apply_settings_uncomments_a_changed_value():
     assert updated.strip() == "font_size 16.0"
 
 
+def test_apply_settings_replaces_a_bare_commented_marker_line_in_place():
+    # kitty's own generated example config marks a setting with no
+    # meaningful default value as a bare "# key" line, nothing after it
+    # (the actual example lives in separate "#:" documentation lines,
+    # which must NOT be mistaken for the setting's own line).
+    original = "# shell\n#: E.g. shell /bin/bash\nfont_size 11.0\n"
+    updated = kitty_conf.apply_settings(original, {"shell": "zsh"}, _SCHEMA)
+    assert "shell zsh" in updated
+    assert updated.count("shell") == 2  # the new line + the "#:" doc line
+    assert "#: E.g. shell /bin/bash" in updated
+    # The new line replaced the bare marker in place, not appended at the end.
+    assert updated.index("shell zsh") < updated.index("font_size")
+
+
+def test_apply_settings_replaces_a_bare_commented_marker_line_for_multi_value():
+    original = "# env\n#: E.g. env MY_VAR=1\nfont_size 11.0\n"
+    updated = kitty_conf.apply_settings(original, {"env": ["A=1"]}, _SCHEMA)
+    assert "env A=1" in updated
+    assert "#: E.g. env MY_VAR=1" in updated
+    assert updated.index("env A=1") < updated.index("font_size")
+
+
 def test_apply_settings_comments_out_a_default_value():
     updated = kitty_conf.apply_settings(
         "font_size 16.0\n", {"font_size": "11.0"}, _SCHEMA
@@ -152,6 +190,56 @@ def test_apply_settings_respects_schema_order_for_new_keys():
         "", {"shell": "zsh", "font_size": "13.0"}, _SCHEMA
     )
     assert updated.index("font_size") < updated.index("shell")
+
+
+# -- against a real kitty-generated config (tests/fixtures/README.md) --------
+
+
+@pytest.fixture(scope="module")
+def real_default_config() -> str:
+    return (_FIXTURES_DIR / "kitty_default.conf").read_text(encoding="utf-8")
+
+
+@pytest.fixture(scope="module")
+def real_schema():
+    return load_schema()
+
+
+def test_parse_config_handles_every_real_bare_marker_line(
+    real_default_config, real_schema
+):
+    # Every setting kitty marks with a bare "# key" line (no value at all —
+    # see the fixture's README) must still resolve to its schema default,
+    # not crash or pick up a neighbouring "#:" documentation line as if it
+    # were the value.
+    values = kitty_conf.parse_config(real_default_config, real_schema)
+    assert values["symbol_map"] == []
+    assert values["env"] == []
+
+
+def test_apply_settings_rewrites_a_real_bare_marker_line_in_place(
+    real_default_config, real_schema
+):
+    updated = kitty_conf.apply_settings(
+        real_default_config,
+        {"symbol_map": ["U+E0A0-U+E0A3,U+E0C0-U+E0C7 PowerlineSymbols"]},
+        real_schema,
+    )
+    assert "symbol_map U+E0A0-U+E0A3,U+E0C0-U+E0C7 PowerlineSymbols" in updated
+    # Replaced the marker where it stood, not appended at the end of the
+    # (much longer) file.
+    new_line_pos = updated.index("symbol_map U+E0A0")
+    assert new_line_pos < len(updated) * 0.1
+
+
+def test_apply_settings_round_trips_every_real_default_value(
+    real_default_config, real_schema
+):
+    # A no-op save (every setting fed back its own current value) must
+    # leave the file's active/commented state unchanged.
+    values = kitty_conf.parse_config(real_default_config, real_schema)
+    updated = kitty_conf.apply_settings(real_default_config, values, real_schema)
+    assert kitty_conf.parse_config(updated, real_schema) == values
 
 
 def test_backup_returns_none_when_file_missing(tmp_path):
@@ -298,6 +386,44 @@ def test_generate_default_config_reads_back_kittys_output(monkeypatch):
     def _fake_run(cmd, **kwargs):
         (written["conf_dir"] / "kitty.conf").write_text(
             "# some comment\nfont_size 11.0\n", encoding="utf-8"
+        )
+        return SimpleNamespace(returncode=0)
+
+    monkeypatch.setattr(kitty_conf.subprocess, "Popen", _FakePopen)
+    monkeypatch.setattr(kitty_conf.subprocess, "run", _fake_run)
+
+    result = kitty_conf.generate_default_config(timeout=1.0)
+    assert "font_size 11.0" in result
+
+
+def test_generate_default_config_kills_kitty_if_it_ignores_terminate(monkeypatch):
+    monkeypatch.setattr(kitty_conf, "kitty_available", lambda: True)
+    monkeypatch.setattr(
+        kitty_conf.shutil, "which", lambda name: "/bin/true" if name == "true" else None
+    )
+    written: dict[str, Path] = {}
+
+    class _FakePopen:
+        def __init__(self, cmd, env=None):
+            written["conf_dir"] = Path(env["KITTY_CONFIG_DIRECTORY"])
+            socket_arg = next(a for a in cmd if a.startswith("unix:"))
+            Path(socket_arg.removeprefix("unix:")).touch()
+            self._waited = False
+
+        def terminate(self):
+            pass
+
+        def wait(self, timeout=None):
+            if not self._waited:
+                self._waited = True
+                raise subprocess.TimeoutExpired(cmd="kitty", timeout=timeout)
+
+        def kill(self):
+            pass
+
+    def _fake_run(cmd, **kwargs):
+        (written["conf_dir"] / "kitty.conf").write_text(
+            "font_size 11.0\n", encoding="utf-8"
         )
         return SimpleNamespace(returncode=0)
 

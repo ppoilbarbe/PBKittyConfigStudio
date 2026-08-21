@@ -12,12 +12,9 @@ from PySide6.QtGui import QAction, QActionGroup, QDesktopServices, QIcon, QKeySe
 from PySide6.QtWidgets import (
     QFileDialog,
     QFrame,
-    QGroupBox,
     QHBoxLayout,
     QLabel,
     QLineEdit,
-    QListWidget,
-    QListWidgetItem,
     QMainWindow,
     QMenu,
     QMessageBox,
@@ -25,6 +22,8 @@ from PySide6.QtWidgets import (
     QStackedWidget,
     QStatusBar,
     QToolButton,
+    QTreeWidget,
+    QTreeWidgetItem,
     QVBoxLayout,
     QWidget,
 )
@@ -36,6 +35,7 @@ from pb_kitty_config_studio.resources import (
     cancel_icon_path,
     clear_config_icon_path,
     help_about_icon_path,
+    previous_icon_path,
     quit_icon_path,
     refresh_icon_path,
     save_as_icon_path,
@@ -88,6 +88,16 @@ class _SettingRow(QFrame):
         self._status_badge = QLabel()
         self._status_badge.setStyleSheet("font-size: 10px; padding: 1px 6px;")
 
+        self._revert_button = QToolButton()
+        self._revert_button.setAutoRaise(True)
+        self._revert_button.setToolTip(_("Revert to saved value"))
+        self._revert_button.setIconSize(QSize(14, 14))
+        icon_path = previous_icon_path()
+        if icon_path is not None:
+            self._revert_button.setIcon(QIcon(str(icon_path)))
+        self._revert_button.clicked.connect(self._revert_to_saved)
+        self._revert_button.setVisible(False)
+
         self._reset_button = QToolButton()
         self._reset_button.setAutoRaise(True)
         self._reset_button.setToolTip(_("Reset to default"))
@@ -100,11 +110,13 @@ class _SettingRow(QFrame):
 
         header.addWidget(label)
         header.addStretch(1)
+        header.addWidget(self._revert_button)
         header.addWidget(self._reset_button)
         header.addWidget(self._status_badge)
         header.addWidget(badge)
 
         self.widget = build_setting_widget(setting)
+        self._saved_value = self.widget.value()
         self.widget.value_changed.connect(self._update_status_badge)
 
         layout = QVBoxLayout(self)
@@ -126,8 +138,12 @@ class _SettingRow(QFrame):
         return text in self._search_text
 
     def _update_status_badge(self) -> None:
-        is_default = kitty_conf.is_default_value(self.widget.value(), self._setting)
+        value = self.widget.value()
+        is_default = kitty_conf.is_default_value(value, self._setting)
         self._reset_button.setVisible(not is_default)
+        self._revert_button.setVisible(
+            not kitty_conf.values_equal(value, self._saved_value)
+        )
         if is_default:
             self._status_badge.setText(_("default"))
             self._status_badge.setStyleSheet(
@@ -142,9 +158,23 @@ class _SettingRow(QFrame):
     def _reset_to_default(self) -> None:
         self.set_value(kitty_conf.default_value(self._setting))
 
+    def _revert_to_saved(self) -> None:
+        self.set_value(self._saved_value)
+
     def set_value(self, value: str | list[str]) -> None:
         self.widget.set_value(value)
         self._update_status_badge()
+
+    def set_saved_value(self, value: str | list[str]) -> None:
+        """Record *value* as the value currently on disk, and display it."""
+        self._saved_value = value
+        self.set_value(value)
+
+    def mark_saved(self) -> None:
+        """Record the row's current value as the new on-disk value, after a
+        successful save (the widget itself is left untouched)."""
+        self._saved_value = self.widget.value()
+        self._revert_button.setVisible(False)
 
 
 class MainWindow(QMainWindow):
@@ -155,7 +185,7 @@ class MainWindow(QMainWindow):
         self._config_path = config_path or kitty_conf.default_config_path()
         self._schema = load_schema()
         self._rows: dict[str, _SettingRow] = {}
-        self._sidebar_categories: list[tuple[QListWidgetItem, dict]] = []
+        self._sidebar_categories: list[tuple[QTreeWidgetItem, dict]] = []
 
         self.setWindowTitle(_("PBKittyConfigStudio"))
         self.resize(1200, 800)
@@ -180,9 +210,10 @@ class MainWindow(QMainWindow):
         self._search_edit.textChanged.connect(self._on_search_changed)
         sidebar_box.addWidget(self._search_edit)
 
-        self._sidebar = QListWidget()
+        self._sidebar = QTreeWidget()
+        self._sidebar.setHeaderHidden(True)
         self._sidebar.setFixedWidth(240)
-        self._sidebar.currentRowChanged.connect(self._on_category_changed)
+        self._sidebar.currentItemChanged.connect(self._on_category_changed)
         sidebar_box.addWidget(self._sidebar, 1)
         body.addLayout(sidebar_box)
 
@@ -190,15 +221,11 @@ class MainWindow(QMainWindow):
         body.addWidget(self._pages, 1)
 
         for group in self._schema["groups"]:
-            title_text = group["title"]
-            item = QListWidgetItem(f"{group.get('icon', '')}  {_(title_text)}")
-            item.setData(Qt.ItemDataRole.UserRole, group)
-            self._sidebar.addItem(item)
-            self._sidebar_categories.append((item, group))
-            self._pages.addWidget(self._build_category_page(group))
+            self._add_sidebar_node(None, group, top_level=True)
+        self._sidebar.expandAll()
 
-        if self._sidebar.count():
-            self._sidebar.setCurrentRow(0)
+        if self._sidebar_categories:
+            self._sidebar.setCurrentItem(self._sidebar_categories[0][0])
 
         footer = QHBoxLayout()
         self._count_label = QLabel()
@@ -212,32 +239,51 @@ class MainWindow(QMainWindow):
         self.setStatusBar(QStatusBar())
         self._set_status(_("Ready"))
 
+    def _add_sidebar_node(
+        self, parent_item: QTreeWidgetItem | None, group: dict, *, top_level: bool
+    ) -> None:
+        """Add one sidebar tree node (and its own settings page) for *group*,
+        recursing into its subgroups — each becomes its own node/page rather
+        than being folded into its parent's, so a category with a large
+        subgroup (e.g. "Color scheme"'s 22-row color table) doesn't turn
+        into one giant scrolling page with its subgroup buried far below
+        the fold."""
+        if not top_level and not _has_options(group):
+            return
+
+        title_text = group["title"]
+        label = (
+            f"{group.get('icon', '')}  {_(title_text)}" if top_level else _(title_text)
+        )
+        item = QTreeWidgetItem([label])
+        item.setData(0, Qt.ItemDataRole.UserRole, group)
+        if parent_item is None:
+            self._sidebar.addTopLevelItem(item)
+        else:
+            parent_item.addChild(item)
+
+        page_index = self._pages.count()
+        self._pages.addWidget(self._build_category_page(group))
+        item.setData(0, Qt.ItemDataRole.UserRole + 1, page_index)
+        self._sidebar_categories.append((item, group))
+
+        for subgroup in group["subgroups"]:
+            self._add_sidebar_node(item, subgroup, top_level=False)
+
     def _build_category_page(self, group: dict) -> QWidget:
         scroll = QScrollArea()
         scroll.setWidgetResizable(True)
 
         content = QWidget()
         layout = QVBoxLayout(content)
-        self._add_group_rows(layout, group)
-        layout.addStretch(1)
-
-        scroll.setWidget(content)
-        return scroll
-
-    def _add_group_rows(self, layout: QVBoxLayout, group: dict) -> None:
         for setting in group["options"]:
             row = _SettingRow(setting["name"], setting)
             self._rows[setting["name"]] = row
             layout.addWidget(row)
+        layout.addStretch(1)
 
-        for subgroup in group["subgroups"]:
-            if not _has_options(subgroup):
-                continue
-            subgroup_title_text = subgroup["title"]
-            box = QGroupBox(_(subgroup_title_text))
-            box_layout = QVBoxLayout(box)
-            self._add_group_rows(box_layout, subgroup)
-            layout.addWidget(box)
+        scroll.setWidget(content)
+        return scroll
 
     def _build_menu(self) -> None:
         file_menu = self.menuBar().addMenu(_("&File"))
@@ -355,27 +401,33 @@ class MainWindow(QMainWindow):
 
     def _on_search_changed(self, text: str) -> None:
         needle = text.strip().lower()
-        for item, group in self._sidebar_categories:
-            category_has_match = False
-            for setting in self._iter_group_settings(group):
+
+        def _apply(item: QTreeWidgetItem) -> bool:
+            group = item.data(0, Qt.ItemDataRole.UserRole)
+            own_match = False
+            for setting in group["options"]:
                 row = self._rows[setting["name"]]
                 visible = not needle or row.matches_search(needle)
                 row.setVisible(visible)
-                category_has_match = category_has_match or visible
-            item.setHidden(not category_has_match)
+                own_match = own_match or visible
+            # A list, not a generator: every child must be visited (to
+            # update its rows' visibility) regardless of an earlier match.
+            child_matches = [_apply(item.child(i)) for i in range(item.childCount())]
+            has_match = own_match or any(child_matches)
+            item.setHidden(not has_match)
+            if any(child_matches):
+                item.setExpanded(True)
+            return has_match
+
+        for i in range(self._sidebar.topLevelItemCount()):
+            _apply(self._sidebar.topLevelItem(i))
 
         current = self._sidebar.currentItem()
         if current is None or current.isHidden():
-            for row in range(self._sidebar.count()):
-                if not self._sidebar.item(row).isHidden():
-                    self._sidebar.setCurrentRow(row)
+            for item, _group in self._sidebar_categories:
+                if not item.isHidden():
+                    self._sidebar.setCurrentItem(item)
                     break
-
-    @staticmethod
-    def _iter_group_settings(group: dict):
-        yield from group["options"]
-        for subgroup in group["subgroups"]:
-            yield from MainWindow._iter_group_settings(subgroup)
 
     # -- Config I/O -----------------------------------------------------------
 
@@ -383,7 +435,7 @@ class MainWindow(QMainWindow):
         raw = kitty_conf.read_raw(self._config_path)
         values = kitty_conf.parse_config(raw, self._schema)
         for key, row in self._rows.items():
-            row.set_value(values.get(key, ""))
+            row.set_saved_value(values.get(key, ""))
         self._count_label.setText(
             _("{count} settings loaded").format(count=len(self._rows))
         )
@@ -420,6 +472,9 @@ class MainWindow(QMainWindow):
             self._set_status(_("Save failed: {error}").format(error=exc))
             QMessageBox.critical(self, _("Save failed"), str(exc))
             return
+
+        for row in self._rows.values():
+            row.mark_saved()
 
         self._set_status(
             _("Config saved and reloaded")
@@ -472,9 +527,11 @@ class MainWindow(QMainWindow):
     def _open_url(url: str) -> None:
         QDesktopServices.openUrl(QUrl(url))
 
-    def _on_category_changed(self, row: int) -> None:
-        if row >= 0:
-            self._pages.setCurrentIndex(row)
+    def _on_category_changed(
+        self, current: QTreeWidgetItem | None, previous: QTreeWidgetItem | None
+    ) -> None:
+        if current is not None:
+            self._pages.setCurrentIndex(current.data(0, Qt.ItemDataRole.UserRole + 1))
 
 
 def try_load_main_window(config_path: Path | None = None) -> MainWindow:

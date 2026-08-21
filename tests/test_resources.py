@@ -9,6 +9,7 @@ _GETTERS = [
     resources.save_as_icon_path,
     resources.help_about_icon_path,
     resources.clear_config_icon_path,
+    resources.previous_icon_path,
 ]
 
 

@@ -36,9 +36,9 @@ msgid ""
 "href=\"https://github.com/kovidgoyal/kitty\">kitty</a> terminal this app "
 "configures."
 msgstr ""
-"Un grand merci à Kovid Goyal et à l'équipe de développement de kitty pour"
-" le terminal <a href=\"https://github.com/kovidgoyal/kitty\">kitty</a> "
-"que cette application configure."
+"Un grand merci à Kovid Goyal et à l'équipe de développement du terminal "
+"<a href=\"https://github.com/kovidgoyal/kitty\">kitty</a> que cette "
+"application configure."
 
 msgid "License:"
 msgstr "Licence :"
@@ -48,6 +48,9 @@ msgstr "Version de Python :"
 
 msgid "PySide6 version:"
 msgstr "Version de PySide6 :"
+
+msgid "Revert to saved value"
+msgstr "Revenir à la valeur enregistrée"
 
 msgid "Reset to default"
 msgstr "Réinitialiser à la valeur par défaut"

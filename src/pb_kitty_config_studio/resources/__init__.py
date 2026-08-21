@@ -52,3 +52,9 @@ def clear_config_icon_path() -> Path | None:
     """Icon for the "restore default configuration" menu action."""
     path = _DIR / "clear-all-data.svg"
     return path if path.is_file() else None
+
+
+def previous_icon_path() -> Path | None:
+    """Icon for the "revert this setting to its saved value" button."""
+    path = _DIR / "previous.svg"
+    return path if path.is_file() else None

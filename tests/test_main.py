@@ -1,3 +1,4 @@
+import logging
 import sys
 
 import pytest
@@ -62,6 +63,20 @@ def test_parser_forwards_qt_style_option():
 
 
 # -- main(): one-shot actions that exit before any QApplication is created ----
+
+
+def test_main_applies_requested_log_level(monkeypatch, capsys):
+    monkeypatch.setattr(
+        sys, "argv", ["PBKittyConfigStudio", "--debug", "--auto-update"]
+    )
+    monkeypatch.setattr(
+        auto_update_module, "perform_auto_update", lambda: (True, "up to date")
+    )
+
+    with pytest.raises(SystemExit):
+        main_module.main()
+
+    assert logging.getLogger().level == logging.DEBUG
 
 
 def test_main_runs_auto_update_and_exits(monkeypatch, capsys):

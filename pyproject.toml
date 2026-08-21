@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "PBKittyConfigStudio"
-version = "0.1.1"
+version = "0.2.0"
 description = "A desktop GUI for configuring the kitty terminal"
 readme = "README.md"
 license = "GPL-3.0-or-later"
@@ -38,7 +38,9 @@ dev = [
 PBKittyConfigStudio = "pb_kitty_config_studio.__main__:main"
 
 [project.urls]
-Homepage = "https://github.com/kovidgoyal/kitty"
+Homepage   = "https://github.com/ppoilbarbe/PBKittyConfigStudio"
+Repository = "https://github.com/ppoilbarbe/PBKittyConfigStudio"
+Issues     = "https://github.com/ppoilbarbe/PBKittyConfigStudio/issues"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/pb_kitty_config_studio"]

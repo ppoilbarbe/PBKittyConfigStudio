@@ -120,6 +120,16 @@ def main() -> None:
             print(message, file=sys.stderr)
         sys.exit(0 if ok else 1)
 
+    _run_gui(ns)  # pragma: no cover — see _run_gui's docstring/comment
+
+
+def _run_gui(ns: argparse.Namespace) -> None:  # pragma: no cover
+    # Real Qt bootstrap: creates the process's one-and-only QApplication and
+    # runs its event loop. Not unit-testable — PySide6 raises ("libshiboken:
+    # Please destroy the QApplication singleton before creating a new
+    # QApplication instance") if a second QApplication is instantiated in the
+    # same process, which pytest-qt's session-wide `qapp` fixture already
+    # is; this path is instead exercised by manually running the built app.
     from PySide6.QtGui import QIcon
     from PySide6.QtWidgets import QApplication
 
@@ -149,5 +159,5 @@ def main() -> None:
     sys.exit(app.exec())
 
 
-if __name__ == "__main__":
+if __name__ == "__main__":  # pragma: no cover — thin script entry point
     main()

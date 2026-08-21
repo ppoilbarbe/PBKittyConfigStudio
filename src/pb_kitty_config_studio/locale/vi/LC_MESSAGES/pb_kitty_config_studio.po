@@ -1,0 +1,1294 @@
+# Vietnamese translations for PBKittyConfigStudio.
+# Copyright (C) 2026 Marcel Spock
+# This file is distributed under the same license as the PBKittyConfigStudio
+# project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PBKittyConfigStudio\n"
+"Report-Msgid-Bugs-To: mrspock@cardolan.net\n"
+"POT-Creation-Date: 2001-01-01 00:00+0000\n"
+"PO-Revision-Date: 2026-08-21 16:01+0200\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: vi\n"
+"Language-Team: vi <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+# ==AUTO== Automatically translated
+msgid "language_name"
+msgstr "Tiếng Việt"
+
+# ==AUTO== Automatically translated
+msgid "About PBKittyConfigStudio"
+msgstr "Giới thiệu về PBKittyConfigStudio"
+
+# ==AUTO== Automatically translated
+msgid "Application version"
+msgstr "Phiên bản ứng dụng"
+
+# ==AUTO== Automatically translated
+msgid "A desktop GUI for configuring the kitty terminal."
+msgstr "Giao diện đồ họa trên máy tính để bàn để cấu hình terminal kitty."
+
+# ==AUTO== Automatically translated
+msgid ""
+"Many thanks to Kovid Goyal and the kitty development team for the <a "
+"href=\"https://github.com/kovidgoyal/kitty\">kitty</a> terminal this app "
+"configures."
+msgstr ""
+"Xin cảm ơn Kovid Goyal và đội ngũ phát triển kitty vì terminal <a "
+"href=\"https://github.com/kovidgoyal/kitty\">kitty</a> mà ứng dụng này "
+"cấu hình."
+
+# ==AUTO== Automatically translated
+msgid "License:"
+msgstr "Giấy phép:"
+
+# ==AUTO== Automatically translated
+msgid "Python version:"
+msgstr "Phiên bản Python:"
+
+# ==AUTO== Automatically translated
+msgid "PySide6 version:"
+msgstr "Phiên bản PySide6:"
+
+# ==AUTO== Automatically translated
+msgid "Revert to saved value"
+msgstr "Khôi phục giá trị đã lưu"
+
+# ==AUTO== Automatically translated
+msgid "Reset to default"
+msgstr "Đặt lại về mặc định"
+
+# ==AUTO== Automatically translated
+msgid "default"
+msgstr "mặc định"
+
+# ==AUTO== Automatically translated
+msgid "modified"
+msgstr "đã thay đổi"
+
+# ==AUTO== Automatically translated
+msgid "PBKittyConfigStudio"
+msgstr "PBKittyConfigStudio"
+
+# ==AUTO== Automatically translated
+msgid "Search settings…"
+msgstr "Tìm kiếm thiết lập…"
+
+# ==AUTO== Automatically translated
+msgid "Ready"
+msgstr "Sẵn sàng"
+
+# ==AUTO== Automatically translated
+msgid "&File"
+msgstr "&Tệp"
+
+# ==AUTO== Automatically translated
+msgid "&Save"
+msgstr "&Lưu"
+
+# ==AUTO== Automatically translated
+msgid "Save &As…"
+msgstr "Lưu &thành…"
+
+# ==AUTO== Automatically translated
+msgid "&Reread File"
+msgstr "Đọc &lại tệp"
+
+# ==AUTO== Automatically translated
+msgid "Restore &Default Configuration…"
+msgstr "Khôi phục cấu hình &mặc định…"
+
+# ==AUTO== Automatically translated
+msgid "&Quit"
+msgstr "T&hoát"
+
+# ==AUTO== Automatically translated
+msgid "&Language"
+msgstr "&Ngôn ngữ"
+
+# ==AUTO== Automatically translated
+msgid "&Help"
+msgstr "Trợ &giúp"
+
+# ==AUTO== Automatically translated
+msgid "kitty &Documentation"
+msgstr "&Tài liệu kitty"
+
+# ==AUTO== Automatically translated
+msgid "kitty &Options Reference"
+msgstr "Tài liệu &tùy chọn kitty"
+
+# ==AUTO== Automatically translated
+msgid "&About"
+msgstr "&Giới thiệu"
+
+# ==AUTO== Automatically translated
+msgid "Language changed"
+msgstr "Đã đổi ngôn ngữ"
+
+# ==AUTO== Automatically translated
+msgid "Restart PBKittyConfigStudio for the new language to take effect."
+msgstr "Khởi động lại PBKittyConfigStudio để ngôn ngữ mới có hiệu lực."
+
+# ==AUTO== Automatically translated
+msgid "System default"
+msgstr "Theo hệ thống"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "{count} settings loaded"
+msgstr "Đã tải {count} thiết lập"
+
+# ==AUTO== Automatically translated
+msgid "Save As"
+msgstr "Lưu thành"
+
+# ==AUTO== Automatically translated
+msgid "Synchronizing…"
+msgstr "Đang đồng bộ hóa…"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "Save failed: {error}"
+msgstr "Lưu thất bại: {error}"
+
+# ==AUTO== Automatically translated
+msgid "Save failed"
+msgstr "Lưu thất bại"
+
+# ==AUTO== Automatically translated
+msgid "Config saved and reloaded"
+msgstr "Đã lưu và tải lại cấu hình"
+
+# ==AUTO== Automatically translated
+msgid "Config saved (reload kitty manually)"
+msgstr "Đã lưu cấu hình (hãy tải lại kitty thủ công)"
+
+# ==AUTO== Automatically translated
+msgid "Restore Default Configuration"
+msgstr "Khôi phục cấu hình mặc định"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid ""
+"This will overwrite {path} with kitty's own pristine, fully-commented "
+"example configuration, discarding every setting currently in this file. A"
+" timestamped backup is made first, but this cannot be undone from within "
+"PBKittyConfigStudio.\n"
+"\n"
+"Continue?"
+msgstr ""
+"Thao tác này sẽ ghi đè {path} bằng cấu hình mẫu gốc, được chú thích đầy "
+"đủ của kitty, loại bỏ mọi thiết lập hiện có trong tệp này. Một bản sao "
+"lưu có đóng dấu thời gian sẽ được tạo trước, nhưng hành động này không "
+"thể hoàn tác từ PBKittyConfigStudio.\n"
+"\n"
+"Tiếp tục?"
+
+# ==AUTO== Automatically translated
+msgid "Generating default configuration…"
+msgstr "Đang tạo cấu hình mặc định…"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "Restore failed: {error}"
+msgstr "Khôi phục thất bại: {error}"
+
+# ==AUTO== Automatically translated
+msgid "Restore failed"
+msgstr "Khôi phục thất bại"
+
+# ==AUTO== Automatically translated
+msgid "Default configuration restored"
+msgstr "Đã khôi phục cấu hình mặc định"
+
+# ==AUTO== Automatically translated
+msgid "Schema not curated"
+msgstr "Lược đồ chưa được biên soạn"
+
+# ==AUTO== Automatically translated
+msgid "Enabled"
+msgstr "Đã bật"
+
+# ==AUTO== Automatically translated
+msgid "Disabled"
+msgstr "Đã tắt"
+
+# ==AUTO== Automatically translated
+msgid "Add…"
+msgstr "Thêm…"
+
+# ==AUTO== Automatically translated
+msgid "Edit…"
+msgstr "Sửa…"
+
+# ==AUTO== Automatically translated
+msgid "Remove"
+msgstr "Xóa"
+
+# ==AUTO== Automatically translated
+msgid "Add line"
+msgstr "Thêm dòng"
+
+# ==AUTO== Automatically translated
+msgid "Edit line"
+msgstr "Sửa dòng"
+
+# ==AUTO== Automatically translated
+msgid "One font family + feature tags per line, e.g.: Family +ss01 -calt"
+msgstr "Một họ phông chữ + thẻ tính năng mỗi dòng, vd.: Family +ss01 -calt"
+
+# ==AUTO== Automatically translated
+msgid "One directive per line, e.g.: underline_position 2"
+msgstr "Một chỉ thị mỗi dòng, vd.: underline_position 2"
+
+# ==AUTO== Automatically translated
+msgid "One line per entry"
+msgstr "Một dòng mỗi mục"
+
+# ==AUTO== Automatically translated
+msgid "Fonts"
+msgstr "Phông chữ"
+
+# ==AUTO== Automatically translated
+msgid "Font Family"
+msgstr "Họ phông chữ"
+
+# ==AUTO== Automatically translated
+msgid "Bold Font"
+msgstr "Phông chữ đậm"
+
+# ==AUTO== Automatically translated
+msgid "Italic Font"
+msgstr "Phông chữ nghiêng"
+
+# ==AUTO== Automatically translated
+msgid "Bold Italic Font"
+msgstr "Phông chữ đậm nghiêng"
+
+# ==AUTO== Automatically translated
+msgid "Font Size"
+msgstr "Cỡ chữ"
+
+# ==AUTO== Automatically translated
+msgid "Force Ltr"
+msgstr "Buộc trái sang phải"
+
+# ==AUTO== Automatically translated
+msgid "Symbol Map"
+msgstr "Ánh xạ ký hiệu"
+
+# ==AUTO== Automatically translated
+msgid "Narrow Symbols"
+msgstr "Ký hiệu hẹp"
+
+# ==AUTO== Automatically translated
+msgid "Disable Ligatures"
+msgstr "Tắt chữ ghép"
+
+# ==AUTO== Automatically translated
+msgid "OpenType Features"
+msgstr "Tính năng OpenType"
+
+# ==AUTO== Automatically translated
+msgid "Modify Font"
+msgstr "Điều chỉnh số đo phông chữ"
+
+# ==AUTO== Automatically translated
+msgid "Box Drawing Scale"
+msgstr "Tỷ lệ ký tự vẽ khung"
+
+# ==AUTO== Automatically translated
+msgid "Undercurl Style"
+msgstr "Kiểu gạch chân sóng"
+
+# ==AUTO== Automatically translated
+msgid "Underline Exclusion"
+msgstr "Loại trừ gạch chân"
+
+# ==AUTO== Automatically translated
+msgid "Text Composition Strategy"
+msgstr "Chiến lược dựng văn bản"
+
+# ==AUTO== Automatically translated
+msgid "Text FG Override Threshold"
+msgstr "Ngưỡng ghi đè màu văn bản"
+
+# ==AUTO== Automatically translated
+msgid "Text cursor customization"
+msgstr "Tùy chỉnh con trỏ văn bản"
+
+# ==AUTO== Automatically translated
+msgid "Cursor Color"
+msgstr "Màu con trỏ"
+
+# ==AUTO== Automatically translated
+msgid "Cursor Text Color"
+msgstr "Màu văn bản dưới con trỏ"
+
+# ==AUTO== Automatically translated
+msgid "Cursor Shape"
+msgstr "Hình dạng con trỏ"
+
+# ==AUTO== Automatically translated
+msgid "Unfocused Cursor Shape"
+msgstr "Hình dạng con trỏ khi không có tiêu điểm"
+
+# ==AUTO== Automatically translated
+msgid "Beam Thickness"
+msgstr "Độ dày con trỏ vạch"
+
+# ==AUTO== Automatically translated
+msgid "Underline Thickness"
+msgstr "Độ dày gạch chân"
+
+# ==AUTO== Automatically translated
+msgid "Blink Interval"
+msgstr "Khoảng nhấp nháy"
+
+# ==AUTO== Automatically translated
+msgid "Stop Blinking After"
+msgstr "Ngừng nhấp nháy sau"
+
+# ==AUTO== Automatically translated
+msgid "Cursor Trail"
+msgstr "Vệt con trỏ"
+
+# ==AUTO== Automatically translated
+msgid "Cursor Trail Decay"
+msgstr "Độ mờ dần của vệt con trỏ"
+
+# ==AUTO== Automatically translated
+msgid "Cursor Trail Start Threshold"
+msgstr "Ngưỡng bắt đầu vệt con trỏ"
+
+# ==AUTO== Automatically translated
+msgid "Cursor Trail Color"
+msgstr "Màu vệt con trỏ"
+
+# ==AUTO== Automatically translated
+msgid "Scrollback"
+msgstr "Bộ nhớ cuộn"
+
+# ==AUTO== Automatically translated
+msgid "Scrollback Lines"
+msgstr "Số dòng bộ nhớ cuộn"
+
+# ==AUTO== Automatically translated
+msgid "Scrollbar"
+msgstr "Thanh cuộn"
+
+# ==AUTO== Automatically translated
+msgid "Scrollbar Interactive"
+msgstr "Thanh cuộn tương tác"
+
+# ==AUTO== Automatically translated
+msgid "Scrollbar Jump On Click"
+msgstr "Nhảy khi nhấp vào thanh"
+
+# ==AUTO== Automatically translated
+msgid "Scrollbar Width"
+msgstr "Độ rộng thanh cuộn"
+
+# ==AUTO== Automatically translated
+msgid "Scrollbar Hover Width"
+msgstr "Độ rộng khi di chuột qua"
+
+# ==AUTO== Automatically translated
+msgid "Scrollbar Handle Opacity"
+msgstr "Độ mờ đục của tay cầm"
+
+# ==AUTO== Automatically translated
+msgid "Scrollbar Radius"
+msgstr "Bán kính thanh cuộn"
+
+# ==AUTO== Automatically translated
+msgid "Scrollbar Gap"
+msgstr "Khoảng cách thanh cuộn"
+
+# ==AUTO== Automatically translated
+msgid "Scrollbar Min Handle Height"
+msgstr "Chiều cao tối thiểu của tay cầm"
+
+# ==AUTO== Automatically translated
+msgid "Scrollbar Hitbox Expansion"
+msgstr "Mở rộng vùng nhấp"
+
+# ==AUTO== Automatically translated
+msgid "Scrollbar Track Opacity"
+msgstr "Độ mờ đục của rãnh trượt"
+
+# ==AUTO== Automatically translated
+msgid "Scrollbar Track Hover Opacity"
+msgstr "Độ mờ đục của rãnh trượt khi di chuột qua"
+
+# ==AUTO== Automatically translated
+msgid "Scrollbar Handle Color"
+msgstr "Màu tay cầm"
+
+# ==AUTO== Automatically translated
+msgid "Scrollbar Track Color"
+msgstr "Màu rãnh trượt"
+
+# ==AUTO== Automatically translated
+msgid "Progress Bar"
+msgstr "Thanh tiến trình"
+
+# ==AUTO== Automatically translated
+msgid "Scrollback Pager"
+msgstr "Trình xem bộ nhớ cuộn"
+
+# ==AUTO== Automatically translated
+msgid "Pager History Size"
+msgstr "Kích thước lịch sử của trình xem"
+
+# ==AUTO== Automatically translated
+msgid "Scrollback Fill Enlarged Window"
+msgstr "Lấp đầy bộ nhớ cuộn khi phóng to cửa sổ"
+
+# ==AUTO== Automatically translated
+msgid "Wheel Scroll Multiplier"
+msgstr "Hệ số cuộn bằng bánh xe"
+
+# ==AUTO== Automatically translated
+msgid "Wheel Scroll Min Lines"
+msgstr "Số dòng tối thiểu mỗi nấc bánh xe"
+
+# ==AUTO== Automatically translated
+msgid "Touch Scroll Multiplier"
+msgstr "Hệ số cuộn cảm ứng"
+
+# ==AUTO== Automatically translated
+msgid "Pixel Scroll"
+msgstr "Cuộn theo pixel"
+
+# ==AUTO== Automatically translated
+msgid "Momentum Scroll"
+msgstr "Cuộn có quán tính"
+
+# ==AUTO== Automatically translated
+msgid "Mouse"
+msgstr "Chuột"
+
+# ==AUTO== Automatically translated
+msgid "Mouse Hide Wait"
+msgstr "Thời gian chờ trước khi ẩn chuột"
+
+# ==AUTO== Automatically translated
+msgid "URL Color"
+msgstr "Màu URL"
+
+# ==AUTO== Automatically translated
+msgid "URL Underline Style"
+msgstr "Kiểu gạch chân URL"
+
+# ==AUTO== Automatically translated
+msgid "Open URL With"
+msgstr "Mở URL bằng"
+
+# ==AUTO== Automatically translated
+msgid "URL Prefixes"
+msgstr "Tiền tố URL"
+
+# ==AUTO== Automatically translated
+msgid "Detect Urls"
+msgstr "Phát hiện URL"
+
+# ==AUTO== Automatically translated
+msgid "URL Excluded Characters"
+msgstr "Ký tự loại trừ khỏi URL"
+
+# ==AUTO== Automatically translated
+msgid "Show Hyperlink Targets"
+msgstr "Hiển thị đích của liên kết"
+
+# ==AUTO== Automatically translated
+msgid "Underline Hyperlinks"
+msgstr "Gạch chân siêu liên kết"
+
+# ==AUTO== Automatically translated
+msgid "Copy On Select"
+msgstr "Sao chép khi chọn"
+
+# ==AUTO== Automatically translated
+msgid "Clear Selection On Clipboard Loss"
+msgstr "Xóa vùng chọn khi mất bảng nhớ tạm"
+
+# ==AUTO== Automatically translated
+msgid "Paste Actions"
+msgstr "Hành động dán"
+
+# ==AUTO== Automatically translated
+msgid "Strip Trailing Spaces"
+msgstr "Loại bỏ khoảng trắng cuối dòng"
+
+# ==AUTO== Automatically translated
+msgid "Select By Word Characters"
+msgstr "Ký tự chọn theo từ"
+
+# ==AUTO== Automatically translated
+msgid "Select By Word Characters Forward"
+msgstr "Ký tự chọn theo từ (về phía trước)"
+
+# ==AUTO== Automatically translated
+msgid "Click Interval"
+msgstr "Khoảng thời gian giữa các cú nhấp"
+
+# ==AUTO== Automatically translated
+msgid "Focus Follows Mouse"
+msgstr "Tiêu điểm theo chuột"
+
+# ==AUTO== Automatically translated
+msgid "Pointer Shape When Grabbed"
+msgstr "Hình dạng con trỏ khi được giữ"
+
+# ==AUTO== Automatically translated
+msgid "Default Pointer Shape"
+msgstr "Hình dạng con trỏ mặc định"
+
+# ==AUTO== Automatically translated
+msgid "Pointer Shape When Dragging"
+msgstr "Hình dạng con trỏ khi kéo"
+
+# ==AUTO== Automatically translated
+msgid "Drag Threshold"
+msgstr "Ngưỡng bắt đầu kéo"
+
+# ==AUTO== Automatically translated
+msgid "Mouse actions"
+msgstr "Hành động chuột"
+
+# ==AUTO== Automatically translated
+msgid "Clear All Mouse Actions"
+msgstr "Xóa tất cả hành động chuột"
+
+# ==AUTO== Automatically translated
+msgid "Performance tuning"
+msgstr "Tinh chỉnh hiệu năng"
+
+# ==AUTO== Automatically translated
+msgid "Repaint Delay"
+msgstr "Độ trễ vẽ lại"
+
+# ==AUTO== Automatically translated
+msgid "Input Delay"
+msgstr "Độ trễ nhập liệu"
+
+# ==AUTO== Automatically translated
+msgid "Sync To Monitor"
+msgstr "Đồng bộ với màn hình"
+
+# ==AUTO== Automatically translated
+msgid "Terminal bell"
+msgstr "Chuông terminal"
+
+# ==AUTO== Automatically translated
+msgid "Enable Audio Bell"
+msgstr "Bật chuông âm thanh"
+
+# ==AUTO== Automatically translated
+msgid "Visual Bell Duration"
+msgstr "Thời lượng chuông hình ảnh"
+
+# ==AUTO== Automatically translated
+msgid "Visual Bell Color"
+msgstr "Màu chuông hình ảnh"
+
+# ==AUTO== Automatically translated
+msgid "Alert On Bell"
+msgstr "Cảnh báo khi có chuông"
+
+# ==AUTO== Automatically translated
+msgid "Bell Symbol On Tab"
+msgstr "Ký hiệu chuông trên thẻ"
+
+# ==AUTO== Automatically translated
+msgid "Command On Bell"
+msgstr "Lệnh khi có chuông"
+
+# ==AUTO== Automatically translated
+msgid "Macos Dock Badge On Bell"
+msgstr "Huy hiệu Dock khi có chuông (macOS)"
+
+# ==AUTO== Automatically translated
+msgid "Bell Path"
+msgstr "Đường dẫn âm thanh chuông"
+
+# ==AUTO== Automatically translated
+msgid "Linux Bell Theme"
+msgstr "Chủ đề âm thanh (Linux)"
+
+# ==AUTO== Automatically translated
+msgid "Window layout"
+msgstr "Bố cục cửa sổ"
+
+# ==AUTO== Automatically translated
+msgid "Remember Window Size"
+msgstr "Nhớ kích thước cửa sổ"
+
+# ==AUTO== Automatically translated
+msgid "Initial Window Width"
+msgstr "Độ rộng cửa sổ ban đầu"
+
+# ==AUTO== Automatically translated
+msgid "Initial Window Height"
+msgstr "Độ cao cửa sổ ban đầu"
+
+# ==AUTO== Automatically translated
+msgid "Remember Window Position"
+msgstr "Nhớ vị trí cửa sổ"
+
+# ==AUTO== Automatically translated
+msgid "Enabled Layouts"
+msgstr "Bố cục đã bật"
+
+# ==AUTO== Automatically translated
+msgid "Window Resize Step Cells"
+msgstr "Bước thay đổi kích thước (ô)"
+
+# ==AUTO== Automatically translated
+msgid "Window Resize Step Lines"
+msgstr "Bước thay đổi kích thước (dòng)"
+
+# ==AUTO== Automatically translated
+msgid "Border Width"
+msgstr "Độ rộng viền"
+
+# ==AUTO== Automatically translated
+msgid "Draw Minimal Borders"
+msgstr "Viền tối giản"
+
+# ==AUTO== Automatically translated
+msgid "Draw Window Borders For Single Window"
+msgstr "Vẽ viền ngay cả với một cửa sổ"
+
+# ==AUTO== Automatically translated
+msgid "Margin Width"
+msgstr "Độ rộng lề"
+
+# ==AUTO== Automatically translated
+msgid "Single Window Margin Width"
+msgstr "Lề khi chỉ có một cửa sổ"
+
+# ==AUTO== Automatically translated
+msgid "Padding Width"
+msgstr "Độ rộng đệm"
+
+# ==AUTO== Automatically translated
+msgid "Single Window Padding Width"
+msgstr "Đệm khi chỉ có một cửa sổ"
+
+# ==AUTO== Automatically translated
+msgid "Placement Strategy"
+msgstr "Chiến lược đặt cửa sổ"
+
+# ==AUTO== Automatically translated
+msgid "Padding Fill Strategy"
+msgstr "Chiến lược lấp đầy đệm"
+
+# ==AUTO== Automatically translated
+msgid "Active Border Color"
+msgstr "Màu viền khi hoạt động"
+
+# ==AUTO== Automatically translated
+msgid "Inactive Border Color"
+msgstr "Màu viền khi không hoạt động"
+
+# ==AUTO== Automatically translated
+msgid "Bell Border Color"
+msgstr "Màu viền khi có chuông"
+
+# ==AUTO== Automatically translated
+msgid "Inactive Text Alpha"
+msgstr "Độ mờ văn bản khi không hoạt động"
+
+# ==AUTO== Automatically translated
+msgid "Hide Window Decorations"
+msgstr "Ẩn trang trí cửa sổ"
+
+# ==AUTO== Automatically translated
+msgid "Window Logo Path"
+msgstr "Đường dẫn logo cửa sổ"
+
+# ==AUTO== Automatically translated
+msgid "Window Logo Position"
+msgstr "Vị trí logo cửa sổ"
+
+# ==AUTO== Automatically translated
+msgid "Window Logo Alpha"
+msgstr "Độ mờ logo cửa sổ"
+
+# ==AUTO== Automatically translated
+msgid "Window Logo Scale"
+msgstr "Tỷ lệ logo cửa sổ"
+
+# ==AUTO== Automatically translated
+msgid "Resize Debounce Time"
+msgstr "Thời gian chống dội khi đổi kích thước"
+
+# ==AUTO== Automatically translated
+msgid "Resize In Steps"
+msgstr "Đổi kích thước theo bước"
+
+# ==AUTO== Automatically translated
+msgid "Visual Window Select Characters"
+msgstr "Ký tự chọn cửa sổ trực quan"
+
+# ==AUTO== Automatically translated
+msgid "Confirm Close"
+msgstr "Xác nhận khi đóng"
+
+# ==AUTO== Automatically translated
+msgid "Window Drag Tolerance"
+msgstr "Ngưỡng kéo cửa sổ"
+
+# ==AUTO== Automatically translated
+msgid "Window Title Bar"
+msgstr "Thanh tiêu đề cửa sổ"
+
+# ==AUTO== Automatically translated
+msgid "Window Title Bar Min Windows"
+msgstr "Số cửa sổ tối thiểu để hiện thanh tiêu đề"
+
+# ==AUTO== Automatically translated
+msgid "Window Title Template"
+msgstr "Mẫu tiêu đề cửa sổ"
+
+# ==AUTO== Automatically translated
+msgid "Active Window Title Template"
+msgstr "Mẫu tiêu đề (cửa sổ hoạt động)"
+
+# ==AUTO== Automatically translated
+msgid "Window Title Bar Active Foreground"
+msgstr "Chữ thanh tiêu đề khi hoạt động"
+
+# ==AUTO== Automatically translated
+msgid "Window Title Bar Active Background"
+msgstr "Nền thanh tiêu đề khi hoạt động"
+
+# ==AUTO== Automatically translated
+msgid "Window Title Bar Inactive Foreground"
+msgstr "Chữ thanh tiêu đề khi không hoạt động"
+
+# ==AUTO== Automatically translated
+msgid "Window Title Bar Inactive Background"
+msgstr "Nền thanh tiêu đề khi không hoạt động"
+
+# ==AUTO== Automatically translated
+msgid "Window Title Bar Align"
+msgstr "Căn chỉnh thanh tiêu đề"
+
+# ==AUTO== Automatically translated
+msgid "Tab bar"
+msgstr "Thanh thẻ"
+
+# ==AUTO== Automatically translated
+msgid "Tab Bar Edge"
+msgstr "Vị trí thanh thẻ"
+
+# ==AUTO== Automatically translated
+msgid "Tab Bar Margin Width"
+msgstr "Lề ngang của thanh thẻ"
+
+# ==AUTO== Automatically translated
+msgid "Tab Bar Margin Height"
+msgstr "Lề dọc của thanh thẻ"
+
+# ==AUTO== Automatically translated
+msgid "Tab Bar Style"
+msgstr "Kiểu thanh thẻ"
+
+# ==AUTO== Automatically translated
+msgid "Tab Bar Filter"
+msgstr "Bộ lọc thanh thẻ"
+
+# ==AUTO== Automatically translated
+msgid "Tab Bar Align"
+msgstr "Căn chỉnh thanh thẻ"
+
+# ==AUTO== Automatically translated
+msgid "Tab Bar Show New Tab Button"
+msgstr "Hiện nút thẻ mới"
+
+# ==AUTO== Automatically translated
+msgid "Minimum Tabs To Show Bar"
+msgstr "Số thẻ tối thiểu để hiện thanh"
+
+# ==AUTO== Automatically translated
+msgid "Tab Switch Strategy"
+msgstr "Chiến lược chuyển thẻ"
+
+# ==AUTO== Automatically translated
+msgid "Tab Fade"
+msgstr "Mờ dần thẻ"
+
+# ==AUTO== Automatically translated
+msgid "Tab Separator"
+msgstr "Dấu phân cách thẻ"
+
+# ==AUTO== Automatically translated
+msgid "Tab Powerline Style"
+msgstr "Kiểu powerline cho thẻ"
+
+# ==AUTO== Automatically translated
+msgid "Activity Symbol"
+msgstr "Ký hiệu hoạt động"
+
+# ==AUTO== Automatically translated
+msgid "Tab Title Max Length"
+msgstr "Độ dài tối đa tiêu đề thẻ"
+
+# ==AUTO== Automatically translated
+msgid "Tab Title Max Lines"
+msgstr "Số dòng tối đa tiêu đề thẻ"
+
+# ==AUTO== Automatically translated
+msgid "Tab Title Wrap"
+msgstr "Xuống dòng tiêu đề thẻ"
+
+# ==AUTO== Automatically translated
+msgid "Tab Title Template"
+msgstr "Mẫu tiêu đề thẻ"
+
+# ==AUTO== Automatically translated
+msgid "Active Tab Title Template"
+msgstr "Mẫu tiêu đề (thẻ hoạt động)"
+
+# ==AUTO== Automatically translated
+msgid "Active Tab Foreground"
+msgstr "Chữ của thẻ hoạt động"
+
+# ==AUTO== Automatically translated
+msgid "Active Tab Background"
+msgstr "Nền của thẻ hoạt động"
+
+# ==AUTO== Automatically translated
+msgid "Active Tab Font Style"
+msgstr "Kiểu chữ của thẻ hoạt động"
+
+# ==AUTO== Automatically translated
+msgid "Inactive Tab Foreground"
+msgstr "Chữ của thẻ không hoạt động"
+
+# ==AUTO== Automatically translated
+msgid "Inactive Tab Background"
+msgstr "Nền của thẻ không hoạt động"
+
+# ==AUTO== Automatically translated
+msgid "Inactive Tab Font Style"
+msgstr "Kiểu chữ của thẻ không hoạt động"
+
+# ==AUTO== Automatically translated
+msgid "Tab Bar Background"
+msgstr "Nền thanh thẻ"
+
+# ==AUTO== Automatically translated
+msgid "Tab Bar Margin Color"
+msgstr "Màu lề thanh thẻ"
+
+# ==AUTO== Automatically translated
+msgid "Color scheme"
+msgstr "Bảng màu"
+
+# ==AUTO== Automatically translated
+msgid "Foreground"
+msgstr "Màu chữ"
+
+# ==AUTO== Automatically translated
+msgid "Background"
+msgstr "Nền"
+
+# ==AUTO== Automatically translated
+msgid "Background Opacity"
+msgstr "Độ mờ đục của nền"
+
+# ==AUTO== Automatically translated
+msgid "Background Blur"
+msgstr "Độ mờ (blur) của nền"
+
+# ==AUTO== Automatically translated
+msgid "Transparent Background Colors"
+msgstr "Màu nền trong suốt"
+
+# ==AUTO== Automatically translated
+msgid "Dynamic Background Opacity"
+msgstr "Độ mờ đục nền động"
+
+# ==AUTO== Automatically translated
+msgid "Background Image"
+msgstr "Ảnh nền"
+
+# ==AUTO== Automatically translated
+msgid "Background Image Layout"
+msgstr "Bố cục ảnh nền"
+
+# ==AUTO== Automatically translated
+msgid "Background Image Linear"
+msgstr "Nội suy tuyến tính của ảnh"
+
+# ==AUTO== Automatically translated
+msgid "Background Tint"
+msgstr "Tông màu nền"
+
+# ==AUTO== Automatically translated
+msgid "Background Tint Gaps"
+msgstr "Tông màu khoảng trống nền"
+
+# ==AUTO== Automatically translated
+msgid "Dim Opacity"
+msgstr "Độ mờ làm tối"
+
+# ==AUTO== Automatically translated
+msgid "Selection Foreground"
+msgstr "Chữ của vùng chọn"
+
+# ==AUTO== Automatically translated
+msgid "Selection Background"
+msgstr "Nền của vùng chọn"
+
+# ==AUTO== Automatically translated
+msgid "Palette Generate"
+msgstr "Tạo bảng màu"
+
+# ==AUTO== Automatically translated
+msgid "The color table"
+msgstr "Bảng màu"
+
+# ==AUTO== Automatically translated
+msgid "Black"
+msgstr "Đen"
+
+# ==AUTO== Automatically translated
+msgid "Bright Black"
+msgstr "Đen sáng"
+
+# ==AUTO== Automatically translated
+msgid "Red"
+msgstr "Đỏ"
+
+# ==AUTO== Automatically translated
+msgid "Bright Red"
+msgstr "Đỏ sáng"
+
+# ==AUTO== Automatically translated
+msgid "Green"
+msgstr "Lục"
+
+# ==AUTO== Automatically translated
+msgid "Bright Green"
+msgstr "Lục sáng"
+
+# ==AUTO== Automatically translated
+msgid "Yellow"
+msgstr "Vàng"
+
+# ==AUTO== Automatically translated
+msgid "Bright Yellow"
+msgstr "Vàng sáng"
+
+# ==AUTO== Automatically translated
+msgid "Blue"
+msgstr "Lam"
+
+# ==AUTO== Automatically translated
+msgid "Bright Blue"
+msgstr "Lam sáng"
+
+# ==AUTO== Automatically translated
+msgid "Magenta"
+msgstr "Đỏ tươi"
+
+# ==AUTO== Automatically translated
+msgid "Bright Magenta"
+msgstr "Đỏ tươi sáng"
+
+# ==AUTO== Automatically translated
+msgid "Cyan"
+msgstr "Lục lam"
+
+# ==AUTO== Automatically translated
+msgid "Bright Cyan"
+msgstr "Lục lam sáng"
+
+# ==AUTO== Automatically translated
+msgid "White"
+msgstr "Trắng"
+
+# ==AUTO== Automatically translated
+msgid "Bright White"
+msgstr "Trắng sáng"
+
+# ==AUTO== Automatically translated
+msgid "Mark1 Foreground"
+msgstr "Chữ của dấu 1"
+
+# ==AUTO== Automatically translated
+msgid "Mark1 Background"
+msgstr "Nền của dấu 1"
+
+# ==AUTO== Automatically translated
+msgid "Mark2 Foreground"
+msgstr "Chữ của dấu 2"
+
+# ==AUTO== Automatically translated
+msgid "Mark2 Background"
+msgstr "Nền của dấu 2"
+
+# ==AUTO== Automatically translated
+msgid "Mark3 Foreground"
+msgstr "Chữ của dấu 3"
+
+# ==AUTO== Automatically translated
+msgid "Mark3 Background"
+msgstr "Nền của dấu 3"
+
+# ==AUTO== Automatically translated
+msgid "Wide gamut color formats"
+msgstr "Định dạng màu dải rộng"
+
+# ==AUTO== Automatically translated
+msgid "Advanced"
+msgstr "Nâng cao"
+
+# ==AUTO== Automatically translated
+msgid "Shell"
+msgstr "Shell"
+
+# ==AUTO== Automatically translated
+msgid "Editor"
+msgstr "Trình soạn thảo"
+
+# ==AUTO== Automatically translated
+msgid "Close On Child Death"
+msgstr "Đóng khi tiến trình con kết thúc"
+
+# ==AUTO== Automatically translated
+msgid "Remote Control Password"
+msgstr "Mật khẩu điều khiển từ xa"
+
+# ==AUTO== Automatically translated
+msgid "Allow Remote Control"
+msgstr "Cho phép điều khiển từ xa"
+
+# ==AUTO== Automatically translated
+msgid "Listen On"
+msgstr "Lắng nghe trên"
+
+# ==AUTO== Automatically translated
+msgid "Environment Variable"
+msgstr "Biến môi trường"
+
+# ==AUTO== Automatically translated
+msgid "Custom Shaders"
+msgstr "Shader tùy chỉnh"
+
+# ==AUTO== Automatically translated
+msgid "Filter Notification"
+msgstr "Bộ lọc thông báo"
+
+# ==AUTO== Automatically translated
+msgid "Watcher"
+msgstr "Trình theo dõi"
+
+# ==AUTO== Automatically translated
+msgid "Exe Search Path"
+msgstr "Đường dẫn tìm tệp thực thi"
+
+# ==AUTO== Automatically translated
+msgid "Update Check Interval"
+msgstr "Khoảng kiểm tra cập nhật"
+
+# ==AUTO== Automatically translated
+msgid "Auto Reload Config"
+msgstr "Tự động tải lại cấu hình"
+
+# ==AUTO== Automatically translated
+msgid "Startup Session"
+msgstr "Phiên khởi động"
+
+# ==AUTO== Automatically translated
+msgid "Clipboard Control"
+msgstr "Kiểm soát bảng nhớ tạm"
+
+# ==AUTO== Automatically translated
+msgid "Clipboard Max Size"
+msgstr "Kích thước tối đa bảng nhớ tạm"
+
+# ==AUTO== Automatically translated
+msgid "File Transfer Confirmation Bypass"
+msgstr "Bỏ qua xác nhận truyền tệp"
+
+# ==AUTO== Automatically translated
+msgid "Allow Hyperlinks"
+msgstr "Cho phép siêu liên kết"
+
+# ==AUTO== Automatically translated
+msgid "Shell Integration"
+msgstr "Tích hợp shell"
+
+# ==AUTO== Automatically translated
+msgid "Allow Cloning"
+msgstr "Cho phép nhân bản"
+
+# ==AUTO== Automatically translated
+msgid "Clone Source Strategies"
+msgstr "Chiến lược nguồn nhân bản"
+
+# ==AUTO== Automatically translated
+msgid "Notify On Cmd Finish"
+msgstr "Thông báo khi lệnh hoàn tất"
+
+# ==AUTO== Automatically translated
+msgid "TERM"
+msgstr "TERM"
+
+# ==AUTO== Automatically translated
+msgid "Terminfo Type"
+msgstr "Loại terminfo"
+
+# ==AUTO== Automatically translated
+msgid "Forward Stdio"
+msgstr "Chuyển tiếp stdio"
+
+# ==AUTO== Automatically translated
+msgid "Menu Map"
+msgstr "Ánh xạ menu"
+
+# ==AUTO== Automatically translated
+msgid "OS specific tweaks"
+msgstr "Tinh chỉnh riêng cho hệ điều hành"
+
+# ==AUTO== Automatically translated
+msgid "Wayland Titlebar Color"
+msgstr "Màu thanh tiêu đề (Wayland)"
+
+# ==AUTO== Automatically translated
+msgid "Macos Titlebar Color"
+msgstr "Màu thanh tiêu đề (macOS)"
+
+# ==AUTO== Automatically translated
+msgid "Macos Option As Alt"
+msgstr "Phím Option như Alt (macOS)"
+
+# ==AUTO== Automatically translated
+msgid "Macos Hide From Tasks"
+msgstr "Ẩn khỏi danh sách tác vụ (macOS)"
+
+# ==AUTO== Automatically translated
+msgid "Macos Quit When Last Window Closed"
+msgstr "Thoát khi đóng cửa sổ cuối cùng (macOS)"
+
+# ==AUTO== Automatically translated
+msgid "Macos Window Resizable"
+msgstr "Cửa sổ có thể đổi kích thước (macOS)"
+
+# ==AUTO== Automatically translated
+msgid "Macos Thicken Font"
+msgstr "Làm đậm phông chữ (macOS)"
+
+# ==AUTO== Automatically translated
+msgid "Macos Traditional Fullscreen"
+msgstr "Toàn màn hình kiểu truyền thống (macOS)"
+
+# ==AUTO== Automatically translated
+msgid "Macos Fullscreen Ignore Safe Area Insets"
+msgstr "Bỏ qua vùng an toàn khi toàn màn hình (macOS)"
+
+# ==AUTO== Automatically translated
+msgid "Macos Use Physical Screen Frame"
+msgstr "Dùng khung màn hình vật lý (macOS)"
+
+# ==AUTO== Automatically translated
+msgid "Macos NS Window Layer"
+msgstr "Lớp NSWindow (macOS)"
+
+# ==AUTO== Automatically translated
+msgid "Macos Show Window Title In"
+msgstr "Hiện tiêu đề cửa sổ tại (macOS)"
+
+# ==AUTO== Automatically translated
+msgid "Macos Menubar Title Max Length"
+msgstr "Độ dài tối đa tiêu đề trên thanh menu"
+
+# ==AUTO== Automatically translated
+msgid "Macos Custom Beam Cursor"
+msgstr "Con trỏ vạch tùy chỉnh (macOS)"
+
+# ==AUTO== Automatically translated
+msgid "Macos Colorspace"
+msgstr "Không gian màu (macOS)"
+
+# ==AUTO== Automatically translated
+msgid "Linux Display Server"
+msgstr "Máy chủ hiển thị (Linux)"
+
+# ==AUTO== Automatically translated
+msgid "Wayland Enable IME"
+msgstr "Bật IME (Wayland)"
+
+# ==AUTO== Automatically translated
+msgid "Keyboard shortcuts"
+msgstr "Phím tắt"
+
+# ==AUTO== Automatically translated
+msgid "Kitty Mod"
+msgstr "Phím bổ trợ kitty"
+
+# ==AUTO== Automatically translated
+msgid "Remap Modifiers"
+msgstr "Gán lại phím bổ trợ"
+
+# ==AUTO== Automatically translated
+msgid "Clear All Shortcuts"
+msgstr "Xóa tất cả phím tắt"
+
+# ==AUTO== Automatically translated
+msgid "Map Timeout"
+msgstr "Thời gian chờ tổ hợp phím"
+
+# ==AUTO== Automatically translated
+msgid "Action Alias"
+msgstr "Bí danh hành động"
+
+# ==AUTO== Automatically translated
+msgid "Kitten Alias"
+msgstr "Bí danh kitten"
+
+# ==AUTO== Automatically translated
+msgid "Clipboard"
+msgstr "Bảng nhớ tạm"
+
+# ==AUTO== Automatically translated
+msgid "Scrolling"
+msgstr "Cuộn"
+
+# ==AUTO== Automatically translated
+msgid "Window management"
+msgstr "Quản lý cửa sổ"
+
+# ==AUTO== Automatically translated
+msgid "Tab management"
+msgstr "Quản lý thẻ"
+
+# ==AUTO== Automatically translated
+msgid "Layout management"
+msgstr "Quản lý bố cục"
+
+# ==AUTO== Automatically translated
+msgid "Font sizes"
+msgstr "Cỡ chữ"
+
+# ==AUTO== Automatically translated
+msgid "Select and act on visible text"
+msgstr "Chọn và thao tác trên văn bản hiển thị"
+
+# ==AUTO== Automatically translated
+msgid "Miscellaneous"
+msgstr "Khác"

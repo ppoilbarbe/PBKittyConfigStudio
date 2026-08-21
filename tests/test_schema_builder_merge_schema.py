@@ -39,6 +39,30 @@ def _skeleton_option(name: str, choices: list | None = None) -> dict:
     }
 
 
+# -- "information" section ----------------------------------------------------
+
+
+def test_information_is_passed_through_unchanged():
+    skeleton = {
+        "information": {
+            "total_parameters_detected": 42,
+            "ignored_parameters": ["color16", "color17"],
+        },
+        "groups": [_skeleton_group(options=[_skeleton_option("font_size")])],
+    }
+    merged = merge_schema(skeleton, None)
+    assert merged["information"] == skeleton["information"]
+
+
+def test_information_defaults_to_empty_when_skeleton_predates_the_field():
+    skeleton = {"groups": [_skeleton_group(options=[_skeleton_option("font_size")])]}
+    merged = merge_schema(skeleton, None)
+    assert merged["information"] == {
+        "total_parameters_detected": 0,
+        "ignored_parameters": [],
+    }
+
+
 # -- first run (no existing schema) --------------------------------------------
 
 

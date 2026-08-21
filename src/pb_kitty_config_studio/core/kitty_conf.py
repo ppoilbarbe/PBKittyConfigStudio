@@ -48,16 +48,27 @@ def default_config_path() -> Path:
 def _line_regex_for(key: str) -> re.Pattern[str]:
     """Match a single active *or* commented-out line for *key* — used to
     locate the (first) line to rewrite in place when saving.
+
+    The value part is optional: kitty's own generated example config marks
+    an unset setting with a bare ``# key`` line and nothing after it — e.g.
+    ``# symbol_map`` for a repeatable setting with no configured value (the
+    actual example/syntax lives in separate ``#:`` documentation lines,
+    which this pattern deliberately does not match — see
+    ``_all_lines_regex_for``). Requiring whitespace-or-end-of-line right
+    after the key (not just "zero or more whitespace") keeps a short key
+    from matching as a prefix of a longer one, e.g. ``font`` vs.
+    ``font_size``.
     """
-    return re.compile(rf"^[ \t]*#?[ \t]*{re.escape(key)}[ \t]+(.*)$", re.MULTILINE)
+    return re.compile(rf"^[ \t]*#?[ \t]*{re.escape(key)}(?:[ \t]+.*)?$", re.MULTILINE)
 
 
 def _all_lines_regex_for(key: str) -> re.Pattern[str]:
     """Match *every* active-or-commented line for *key*, each including its
     trailing newline — used to remove all occurrences of a multi-value
-    setting before rewriting the full set.
+    setting before rewriting the full set. Same optional bare-``# key``
+    allowance as ``_line_regex_for`` (see there for why).
     """
-    return re.compile(rf"^[ \t]*#?[ \t]*{re.escape(key)}[ \t]+.*\n?", re.MULTILINE)
+    return re.compile(rf"^[ \t]*#?[ \t]*{re.escape(key)}(?:[ \t]+.*)?\n?", re.MULTILINE)
 
 
 def _active_regex_for(key: str) -> re.Pattern[str]:
@@ -121,6 +132,17 @@ def is_default_value(value: str | list[str], setting: dict[str, Any]) -> bool:
             return set(value) == default_values
         return value in default_values
     return _scalars_equal(value, setting["default"])
+
+
+def values_equal(a: str | list[str], b: str | list[str]) -> bool:
+    """True if *a* and *b* — both in ``widget.value()`` shape for the same
+    setting — represent the same value. Used to detect an in-memory edit
+    against the value last read from (or written to) disk, independently
+    of the setting's schema default.
+    """
+    if isinstance(a, list) or isinstance(b, list):
+        return list(a) == list(b)
+    return _scalars_equal(a, b)
 
 
 def default_value(setting: dict[str, Any]) -> str | list[str]:

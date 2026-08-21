@@ -47,10 +47,22 @@ def test_system_language_tolerates_a_broken_locale_module(monkeypatch):
 
 def test_available_languages_includes_bundled_catalogues():
     langs = dict(i18n.available_languages())
-    # English has no msgstr for "language_name" (it *is* the source
-    # language) — available_languages() falls back to the language code.
-    assert langs["en"] == "en"
+    assert langs["en"] == "English"
     assert langs["fr"] == "Français"
+
+
+def test_available_languages_skips_a_catalogue_that_disappears_mid_scan(monkeypatch):
+    real_translation = i18n.gettext.translation
+
+    def _flaky(domain, localedir, languages):
+        if languages == ["fr"]:
+            raise FileNotFoundError
+        return real_translation(domain, localedir=localedir, languages=languages)
+
+    monkeypatch.setattr(i18n.gettext, "translation", _flaky)
+    langs = dict(i18n.available_languages())
+    assert "fr" not in langs
+    assert "en" in langs
 
 
 def test_language_override_roundtrip(monkeypatch, tmp_path):

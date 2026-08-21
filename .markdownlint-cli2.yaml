@@ -3,3 +3,8 @@ config:
     # Table rows can't be wrapped without breaking the table syntax; keep
     # the 80-column limit for prose everywhere else.
     tables: false
+  # Duplicate headings allowed when they live under different parent
+  # sections (standard Keep-a-Changelog pattern: ### Added, ### Fixed
+  # repeat per release).
+  MD024:
+    siblings_only: true

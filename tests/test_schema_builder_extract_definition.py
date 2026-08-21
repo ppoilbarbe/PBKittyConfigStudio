@@ -210,6 +210,64 @@ def test_nested_group_becomes_a_subgroup_not_an_option():
     assert result["skipped_non_option_items"] == 0
 
 
+# -- top-level "information" section -----------------------------------------
+
+
+def test_information_counts_kept_and_ignored_parameters():
+    inner = FakeGroup(
+        name="colors.table",
+        items=[FakeOption(name="color16", documented=False)],
+    )
+    outer = FakeGroup(
+        name="fonts",
+        items=[
+            FakeOption(name="font_size", documented=True),
+            FakeOption(name="color17", documented=False),
+            FakeMultiOption(name="env", items=[]),
+            _Unrelated(),
+            inner,
+        ],
+    )
+    skeleton = ed.build_skeleton(_definition(outer))
+
+    assert skeleton["information"] == {
+        "total_parameters_detected": 4,
+        "ignored_parameters": ["color16", "color17"],
+    }
+
+
+def test_information_ignored_parameters_are_sorted():
+    group = FakeGroup(
+        name="colors",
+        items=[
+            FakeOption(name="color99", documented=False),
+            FakeOption(name="color02", documented=False),
+        ],
+    )
+    skeleton = ed.build_skeleton(_definition(group))
+    assert skeleton["information"]["ignored_parameters"] == ["color02", "color99"]
+
+
+def test_information_ignores_key_bindings_and_undocumented_multi_option_items():
+    group = FakeGroup(
+        name="shortcuts",
+        items=[
+            _Unrelated(),
+            FakeMultiOption(
+                name="env",
+                items=[
+                    FakeMultiOptionItem(defval_as_str="A=1", documented=False),
+                ],
+            ),
+        ],
+    )
+    skeleton = ed.build_skeleton(_definition(group))
+    assert skeleton["information"] == {
+        "total_parameters_detected": 1,
+        "ignored_parameters": [],
+    }
+
+
 def test_only_group_items_at_the_root_become_top_level_groups():
     kept = FakeGroup(name="fonts", items=[])
     definition = _definition(kept)

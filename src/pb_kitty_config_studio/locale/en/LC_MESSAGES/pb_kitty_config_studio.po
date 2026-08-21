@@ -20,7 +20,7 @@ msgstr ""
 "Generated-By: Babel 2.18.0\n"
 
 msgid "language_name"
-msgstr "language_name"
+msgstr "English"
 
 msgid "About PBKittyConfigStudio"
 msgstr "About PBKittyConfigStudio"
@@ -48,6 +48,9 @@ msgstr "Python version:"
 
 msgid "PySide6 version:"
 msgstr "PySide6 version:"
+
+msgid "Revert to saved value"
+msgstr "Revert to saved value"
 
 msgid "Reset to default"
 msgstr "Reset to default"

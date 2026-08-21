@@ -29,10 +29,16 @@ Built with Python and PySide6 (Qt6), the app needs nothing else.
   switches, dropdowns, a font picker built on Qt's own font database (no
   shelling out to `fc-list`), and a list editor for repeatable settings
   such as `font_features`/`modify_font`.
+- **A sidebar tree, not a flat list** — a subgroup (e.g. the color table
+  under "Color scheme", mouse actions under "Mouse") is its own entry with
+  its own settings page, so a category with a lot of settings never turns
+  into one giant scrolling page burying part of it below the fold.
 - **Search** — a search box above the sidebar filters settings by name or
   label across every category.
 - **Default vs. modified at a glance** — every row is badged "default" or
-  "modified" against kitty's own default value.
+  "modified" against kitty's own default value, with one-click buttons to
+  reset it to that default or revert it to the value currently saved on
+  disk (without rereading the whole file and losing other unsaved edits).
 - **Non-destructive** — every save writes a timestamped backup
   (`kitty.conf.bak_<date>`) first, and rewrites existing lines (including
   commented-out ones) in place with a targeted regex, leaving comments and
@@ -44,7 +50,7 @@ Built with Python and PySide6 (Qt6), the app needs nothing else.
   fully-commented example `kitty.conf` (via a throwaway `kitty` instance)
   and overwrites the current file, behind a confirmation dialog and the
   usual timestamped backup.
-- **Translated UI** — English and French out of the box (see
+- **Translated UI** — English and many other languages out of the box (see
   [Development](#development) to add a language).
 - **Stays in sync with kitty** — the settings schema is generated straight
   from kitty's own option definitions rather than hand-maintained; see

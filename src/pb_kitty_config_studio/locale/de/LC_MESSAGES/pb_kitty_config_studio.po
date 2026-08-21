@@ -1,0 +1,1295 @@
+# German translations for PBKittyConfigStudio.
+# Copyright (C) 2026 Marcel Spock
+# This file is distributed under the same license as the PBKittyConfigStudio
+# project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PBKittyConfigStudio\n"
+"Report-Msgid-Bugs-To: mrspock@cardolan.net\n"
+"POT-Creation-Date: 2001-01-01 00:00+0000\n"
+"PO-Revision-Date: 2026-08-21 16:01+0200\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: de\n"
+"Language-Team: de <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+# ==AUTO== Automatically translated
+msgid "language_name"
+msgstr "Deutsch"
+
+# ==AUTO== Automatically translated
+msgid "About PBKittyConfigStudio"
+msgstr "Über PBKittyConfigStudio"
+
+# ==AUTO== Automatically translated
+msgid "Application version"
+msgstr "Anwendungsversion"
+
+# ==AUTO== Automatically translated
+msgid "A desktop GUI for configuring the kitty terminal."
+msgstr "Eine Desktop-Oberfläche zum Konfigurieren des kitty-Terminals."
+
+# ==AUTO== Automatically translated
+msgid ""
+"Many thanks to Kovid Goyal and the kitty development team for the <a "
+"href=\"https://github.com/kovidgoyal/kitty\">kitty</a> terminal this app "
+"configures."
+msgstr ""
+"Vielen Dank an Kovid Goyal und das kitty-Entwicklerteam für das Terminal "
+"<a href=\"https://github.com/kovidgoyal/kitty\">kitty</a>, das diese "
+"Anwendung konfiguriert."
+
+# ==AUTO== Automatically translated
+msgid "License:"
+msgstr "Lizenz:"
+
+# ==AUTO== Automatically translated
+msgid "Python version:"
+msgstr "Python-Version:"
+
+# ==AUTO== Automatically translated
+msgid "PySide6 version:"
+msgstr "PySide6-Version:"
+
+# ==AUTO== Automatically translated
+msgid "Revert to saved value"
+msgstr "Auf gespeicherten Wert zurücksetzen"
+
+# ==AUTO== Automatically translated
+msgid "Reset to default"
+msgstr "Auf Standard zurücksetzen"
+
+# ==AUTO== Automatically translated
+msgid "default"
+msgstr "Standard"
+
+# ==AUTO== Automatically translated
+msgid "modified"
+msgstr "geändert"
+
+# ==AUTO== Automatically translated
+msgid "PBKittyConfigStudio"
+msgstr "PBKittyConfigStudio"
+
+# ==AUTO== Automatically translated
+msgid "Search settings…"
+msgstr "Einstellungen durchsuchen…"
+
+# ==AUTO== Automatically translated
+msgid "Ready"
+msgstr "Bereit"
+
+# ==AUTO== Automatically translated
+msgid "&File"
+msgstr "&Datei"
+
+# ==AUTO== Automatically translated
+msgid "&Save"
+msgstr "&Speichern"
+
+# ==AUTO== Automatically translated
+msgid "Save &As…"
+msgstr "Speichern &unter…"
+
+# ==AUTO== Automatically translated
+msgid "&Reread File"
+msgstr "Datei &neu einlesen"
+
+# ==AUTO== Automatically translated
+msgid "Restore &Default Configuration…"
+msgstr "&Standardkonfiguration wiederherstellen…"
+
+# ==AUTO== Automatically translated
+msgid "&Quit"
+msgstr "&Beenden"
+
+# ==AUTO== Automatically translated
+msgid "&Language"
+msgstr "&Sprache"
+
+# ==AUTO== Automatically translated
+msgid "&Help"
+msgstr "&Hilfe"
+
+# ==AUTO== Automatically translated
+msgid "kitty &Documentation"
+msgstr "kitty-&Dokumentation"
+
+# ==AUTO== Automatically translated
+msgid "kitty &Options Reference"
+msgstr "kitty-&Optionsreferenz"
+
+# ==AUTO== Automatically translated
+msgid "&About"
+msgstr "&Über"
+
+# ==AUTO== Automatically translated
+msgid "Language changed"
+msgstr "Sprache geändert"
+
+# ==AUTO== Automatically translated
+msgid "Restart PBKittyConfigStudio for the new language to take effect."
+msgstr "Starten Sie PBKittyConfigStudio neu, damit die neue Sprache wirksam wird."
+
+# ==AUTO== Automatically translated
+msgid "System default"
+msgstr "Systemstandard"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "{count} settings loaded"
+msgstr "{count} Einstellungen geladen"
+
+# ==AUTO== Automatically translated
+msgid "Save As"
+msgstr "Speichern unter"
+
+# ==AUTO== Automatically translated
+msgid "Synchronizing…"
+msgstr "Synchronisiere…"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "Save failed: {error}"
+msgstr "Speichern fehlgeschlagen: {error}"
+
+# ==AUTO== Automatically translated
+msgid "Save failed"
+msgstr "Speichern fehlgeschlagen"
+
+# ==AUTO== Automatically translated
+msgid "Config saved and reloaded"
+msgstr "Konfiguration gespeichert und neu geladen"
+
+# ==AUTO== Automatically translated
+msgid "Config saved (reload kitty manually)"
+msgstr "Konfiguration gespeichert (kitty manuell neu laden)"
+
+# ==AUTO== Automatically translated
+msgid "Restore Default Configuration"
+msgstr "Standardkonfiguration wiederherstellen"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid ""
+"This will overwrite {path} with kitty's own pristine, fully-commented "
+"example configuration, discarding every setting currently in this file. A"
+" timestamped backup is made first, but this cannot be undone from within "
+"PBKittyConfigStudio.\n"
+"\n"
+"Continue?"
+msgstr ""
+"Dies überschreibt {path} mit kittys eigener unberührter, vollständig "
+"kommentierter Beispielkonfiguration und verwirft dabei alle aktuell in "
+"dieser Datei enthaltenen Einstellungen. Zuvor wird eine Sicherung mit "
+"Zeitstempel erstellt, aber dieser Vorgang kann innerhalb von "
+"PBKittyConfigStudio nicht rückgängig gemacht werden.\n"
+"\n"
+"Fortfahren?"
+
+# ==AUTO== Automatically translated
+msgid "Generating default configuration…"
+msgstr "Standardkonfiguration wird erzeugt…"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "Restore failed: {error}"
+msgstr "Wiederherstellung fehlgeschlagen: {error}"
+
+# ==AUTO== Automatically translated
+msgid "Restore failed"
+msgstr "Wiederherstellung fehlgeschlagen"
+
+# ==AUTO== Automatically translated
+msgid "Default configuration restored"
+msgstr "Standardkonfiguration wiederhergestellt"
+
+# ==AUTO== Automatically translated
+msgid "Schema not curated"
+msgstr "Schema nicht kuratiert"
+
+# ==AUTO== Automatically translated
+msgid "Enabled"
+msgstr "Aktiviert"
+
+# ==AUTO== Automatically translated
+msgid "Disabled"
+msgstr "Deaktiviert"
+
+# ==AUTO== Automatically translated
+msgid "Add…"
+msgstr "Hinzufügen…"
+
+# ==AUTO== Automatically translated
+msgid "Edit…"
+msgstr "Bearbeiten…"
+
+# ==AUTO== Automatically translated
+msgid "Remove"
+msgstr "Entfernen"
+
+# ==AUTO== Automatically translated
+msgid "Add line"
+msgstr "Zeile hinzufügen"
+
+# ==AUTO== Automatically translated
+msgid "Edit line"
+msgstr "Zeile bearbeiten"
+
+# ==AUTO== Automatically translated
+msgid "One font family + feature tags per line, e.g.: Family +ss01 -calt"
+msgstr "Eine Schriftfamilie + Feature-Tags pro Zeile, z. B.: Family +ss01 -calt"
+
+# ==AUTO== Automatically translated
+msgid "One directive per line, e.g.: underline_position 2"
+msgstr "Eine Anweisung pro Zeile, z. B.: underline_position 2"
+
+# ==AUTO== Automatically translated
+msgid "One line per entry"
+msgstr "Eine Zeile pro Eintrag"
+
+# ==AUTO== Automatically translated
+msgid "Fonts"
+msgstr "Schriftarten"
+
+# ==AUTO== Automatically translated
+msgid "Font Family"
+msgstr "Schriftfamilie"
+
+# ==AUTO== Automatically translated
+msgid "Bold Font"
+msgstr "Fette Schrift"
+
+# ==AUTO== Automatically translated
+msgid "Italic Font"
+msgstr "Kursive Schrift"
+
+# ==AUTO== Automatically translated
+msgid "Bold Italic Font"
+msgstr "Fett kursive Schrift"
+
+# ==AUTO== Automatically translated
+msgid "Font Size"
+msgstr "Schriftgröße"
+
+# ==AUTO== Automatically translated
+msgid "Force Ltr"
+msgstr "Links-nach-rechts erzwingen"
+
+# ==AUTO== Automatically translated
+msgid "Symbol Map"
+msgstr "Symbolzuordnung"
+
+# ==AUTO== Automatically translated
+msgid "Narrow Symbols"
+msgstr "Schmale Symbole"
+
+# ==AUTO== Automatically translated
+msgid "Disable Ligatures"
+msgstr "Ligaturen deaktivieren"
+
+# ==AUTO== Automatically translated
+msgid "OpenType Features"
+msgstr "OpenType-Funktionen"
+
+# ==AUTO== Automatically translated
+msgid "Modify Font"
+msgstr "Schriftmetrik anpassen"
+
+# ==AUTO== Automatically translated
+msgid "Box Drawing Scale"
+msgstr "Skalierung der Rahmenzeichen"
+
+# ==AUTO== Automatically translated
+msgid "Undercurl Style"
+msgstr "Stil der Wellenlinie"
+
+# ==AUTO== Automatically translated
+msgid "Underline Exclusion"
+msgstr "Ausschluss der Unterstreichung"
+
+# ==AUTO== Automatically translated
+msgid "Text Composition Strategy"
+msgstr "Strategie der Textkomposition"
+
+# ==AUTO== Automatically translated
+msgid "Text FG Override Threshold"
+msgstr "Schwellenwert für Textfarb-Überschreibung"
+
+# ==AUTO== Automatically translated
+msgid "Text cursor customization"
+msgstr "Anpassung des Textcursors"
+
+# ==AUTO== Automatically translated
+msgid "Cursor Color"
+msgstr "Cursorfarbe"
+
+# ==AUTO== Automatically translated
+msgid "Cursor Text Color"
+msgstr "Textfarbe unter dem Cursor"
+
+# ==AUTO== Automatically translated
+msgid "Cursor Shape"
+msgstr "Cursorform"
+
+# ==AUTO== Automatically translated
+msgid "Unfocused Cursor Shape"
+msgstr "Cursorform ohne Fokus"
+
+# ==AUTO== Automatically translated
+msgid "Beam Thickness"
+msgstr "Dicke des Strichcursors"
+
+# ==AUTO== Automatically translated
+msgid "Underline Thickness"
+msgstr "Dicke der Unterstreichung"
+
+# ==AUTO== Automatically translated
+msgid "Blink Interval"
+msgstr "Blinkintervall"
+
+# ==AUTO== Automatically translated
+msgid "Stop Blinking After"
+msgstr "Blinken stoppen nach"
+
+# ==AUTO== Automatically translated
+msgid "Cursor Trail"
+msgstr "Cursorspur"
+
+# ==AUTO== Automatically translated
+msgid "Cursor Trail Decay"
+msgstr "Abklingen der Cursorspur"
+
+# ==AUTO== Automatically translated
+msgid "Cursor Trail Start Threshold"
+msgstr "Startschwelle der Cursorspur"
+
+# ==AUTO== Automatically translated
+msgid "Cursor Trail Color"
+msgstr "Farbe der Cursorspur"
+
+# ==AUTO== Automatically translated
+msgid "Scrollback"
+msgstr "Bildlaufpuffer"
+
+# ==AUTO== Automatically translated
+msgid "Scrollback Lines"
+msgstr "Zeilen im Bildlaufpuffer"
+
+# ==AUTO== Automatically translated
+msgid "Scrollbar"
+msgstr "Bildlaufleiste"
+
+# ==AUTO== Automatically translated
+msgid "Scrollbar Interactive"
+msgstr "Interaktive Bildlaufleiste"
+
+# ==AUTO== Automatically translated
+msgid "Scrollbar Jump On Click"
+msgstr "Sprung bei Klick auf die Leiste"
+
+# ==AUTO== Automatically translated
+msgid "Scrollbar Width"
+msgstr "Breite der Bildlaufleiste"
+
+# ==AUTO== Automatically translated
+msgid "Scrollbar Hover Width"
+msgstr "Breite beim Überfahren"
+
+# ==AUTO== Automatically translated
+msgid "Scrollbar Handle Opacity"
+msgstr "Deckkraft des Griffs"
+
+# ==AUTO== Automatically translated
+msgid "Scrollbar Radius"
+msgstr "Eckenradius der Bildlaufleiste"
+
+# ==AUTO== Automatically translated
+msgid "Scrollbar Gap"
+msgstr "Abstand der Bildlaufleiste"
+
+# ==AUTO== Automatically translated
+msgid "Scrollbar Min Handle Height"
+msgstr "Mindesthöhe des Griffs"
+
+# ==AUTO== Automatically translated
+msgid "Scrollbar Hitbox Expansion"
+msgstr "Erweiterung der Klickfläche"
+
+# ==AUTO== Automatically translated
+msgid "Scrollbar Track Opacity"
+msgstr "Deckkraft der Führungsschiene"
+
+# ==AUTO== Automatically translated
+msgid "Scrollbar Track Hover Opacity"
+msgstr "Deckkraft der Führungsschiene beim Überfahren"
+
+# ==AUTO== Automatically translated
+msgid "Scrollbar Handle Color"
+msgstr "Farbe des Griffs"
+
+# ==AUTO== Automatically translated
+msgid "Scrollbar Track Color"
+msgstr "Farbe der Führungsschiene"
+
+# ==AUTO== Automatically translated
+msgid "Progress Bar"
+msgstr "Fortschrittsanzeige"
+
+# ==AUTO== Automatically translated
+msgid "Scrollback Pager"
+msgstr "Pager für den Bildlaufpuffer"
+
+# ==AUTO== Automatically translated
+msgid "Pager History Size"
+msgstr "Verlaufsgröße des Pagers"
+
+# ==AUTO== Automatically translated
+msgid "Scrollback Fill Enlarged Window"
+msgstr "Puffer beim Vergrößern der Fenster auffüllen"
+
+# ==AUTO== Automatically translated
+msgid "Wheel Scroll Multiplier"
+msgstr "Multiplikator für Mausradscrollen"
+
+# ==AUTO== Automatically translated
+msgid "Wheel Scroll Min Lines"
+msgstr "Mindestzeilen pro Radschritt"
+
+# ==AUTO== Automatically translated
+msgid "Touch Scroll Multiplier"
+msgstr "Multiplikator für Touch-Scrollen"
+
+# ==AUTO== Automatically translated
+msgid "Pixel Scroll"
+msgstr "Pixelgenaues Scrollen"
+
+# ==AUTO== Automatically translated
+msgid "Momentum Scroll"
+msgstr "Trägheitsscrollen"
+
+# ==AUTO== Automatically translated
+msgid "Mouse"
+msgstr "Maus"
+
+# ==AUTO== Automatically translated
+msgid "Mouse Hide Wait"
+msgstr "Wartezeit bis zum Ausblenden der Maus"
+
+# ==AUTO== Automatically translated
+msgid "URL Color"
+msgstr "URL-Farbe"
+
+# ==AUTO== Automatically translated
+msgid "URL Underline Style"
+msgstr "Unterstreichungsstil für URLs"
+
+# ==AUTO== Automatically translated
+msgid "Open URL With"
+msgstr "URLs öffnen mit"
+
+# ==AUTO== Automatically translated
+msgid "URL Prefixes"
+msgstr "URL-Präfixe"
+
+# ==AUTO== Automatically translated
+msgid "Detect Urls"
+msgstr "URLs erkennen"
+
+# ==AUTO== Automatically translated
+msgid "URL Excluded Characters"
+msgstr "Von URLs ausgeschlossene Zeichen"
+
+# ==AUTO== Automatically translated
+msgid "Show Hyperlink Targets"
+msgstr "Linkziele anzeigen"
+
+# ==AUTO== Automatically translated
+msgid "Underline Hyperlinks"
+msgstr "Hyperlinks unterstreichen"
+
+# ==AUTO== Automatically translated
+msgid "Copy On Select"
+msgstr "Bei Auswahl kopieren"
+
+# ==AUTO== Automatically translated
+msgid "Clear Selection On Clipboard Loss"
+msgstr "Auswahl bei Verlust der Zwischenablage löschen"
+
+# ==AUTO== Automatically translated
+msgid "Paste Actions"
+msgstr "Einfügeaktionen"
+
+# ==AUTO== Automatically translated
+msgid "Strip Trailing Spaces"
+msgstr "Leerzeichen am Zeilenende entfernen"
+
+# ==AUTO== Automatically translated
+msgid "Select By Word Characters"
+msgstr "Zeichen für Wortauswahl"
+
+# ==AUTO== Automatically translated
+msgid "Select By Word Characters Forward"
+msgstr "Zeichen für Wortauswahl (vorwärts)"
+
+# ==AUTO== Automatically translated
+msgid "Click Interval"
+msgstr "Klickintervall"
+
+# ==AUTO== Automatically translated
+msgid "Focus Follows Mouse"
+msgstr "Fokus folgt der Maus"
+
+# ==AUTO== Automatically translated
+msgid "Pointer Shape When Grabbed"
+msgstr "Zeigerform beim Erfassen"
+
+# ==AUTO== Automatically translated
+msgid "Default Pointer Shape"
+msgstr "Standard-Zeigerform"
+
+# ==AUTO== Automatically translated
+msgid "Pointer Shape When Dragging"
+msgstr "Zeigerform beim Ziehen"
+
+# ==AUTO== Automatically translated
+msgid "Drag Threshold"
+msgstr "Schwellenwert für Ziehen"
+
+# ==AUTO== Automatically translated
+msgid "Mouse actions"
+msgstr "Mausaktionen"
+
+# ==AUTO== Automatically translated
+msgid "Clear All Mouse Actions"
+msgstr "Alle Mausaktionen löschen"
+
+# ==AUTO== Automatically translated
+msgid "Performance tuning"
+msgstr "Leistungsoptimierung"
+
+# ==AUTO== Automatically translated
+msgid "Repaint Delay"
+msgstr "Verzögerung beim Neuzeichnen"
+
+# ==AUTO== Automatically translated
+msgid "Input Delay"
+msgstr "Eingabeverzögerung"
+
+# ==AUTO== Automatically translated
+msgid "Sync To Monitor"
+msgstr "Mit Monitor synchronisieren"
+
+# ==AUTO== Automatically translated
+msgid "Terminal bell"
+msgstr "Terminalglocke"
+
+# ==AUTO== Automatically translated
+msgid "Enable Audio Bell"
+msgstr "Akustisches Signal aktivieren"
+
+# ==AUTO== Automatically translated
+msgid "Visual Bell Duration"
+msgstr "Dauer des visuellen Signals"
+
+# ==AUTO== Automatically translated
+msgid "Visual Bell Color"
+msgstr "Farbe des visuellen Signals"
+
+# ==AUTO== Automatically translated
+msgid "Alert On Bell"
+msgstr "Bei Signal benachrichtigen"
+
+# ==AUTO== Automatically translated
+msgid "Bell Symbol On Tab"
+msgstr "Glockensymbol im Tab"
+
+# ==AUTO== Automatically translated
+msgid "Command On Bell"
+msgstr "Befehl bei Signal"
+
+# ==AUTO== Automatically translated
+msgid "Macos Dock Badge On Bell"
+msgstr "Dock-Badge bei Signal (macOS)"
+
+# ==AUTO== Automatically translated
+msgid "Bell Path"
+msgstr "Pfad des Signaltons"
+
+# ==AUTO== Automatically translated
+msgid "Linux Bell Theme"
+msgstr "Signalthema (Linux)"
+
+# ==AUTO== Automatically translated
+msgid "Window layout"
+msgstr "Fensteranordnung"
+
+# ==AUTO== Automatically translated
+msgid "Remember Window Size"
+msgstr "Fenstergröße merken"
+
+# ==AUTO== Automatically translated
+msgid "Initial Window Width"
+msgstr "Anfangsbreite des Fensters"
+
+# ==AUTO== Automatically translated
+msgid "Initial Window Height"
+msgstr "Anfangshöhe des Fensters"
+
+# ==AUTO== Automatically translated
+msgid "Remember Window Position"
+msgstr "Fensterposition merken"
+
+# ==AUTO== Automatically translated
+msgid "Enabled Layouts"
+msgstr "Aktivierte Layouts"
+
+# ==AUTO== Automatically translated
+msgid "Window Resize Step Cells"
+msgstr "Schrittweite beim Größenändern (Zellen)"
+
+# ==AUTO== Automatically translated
+msgid "Window Resize Step Lines"
+msgstr "Schrittweite beim Größenändern (Zeilen)"
+
+# ==AUTO== Automatically translated
+msgid "Border Width"
+msgstr "Rahmenbreite"
+
+# ==AUTO== Automatically translated
+msgid "Draw Minimal Borders"
+msgstr "Minimale Rahmen zeichnen"
+
+# ==AUTO== Automatically translated
+msgid "Draw Window Borders For Single Window"
+msgstr "Rahmen auch bei einzelnem Fenster"
+
+# ==AUTO== Automatically translated
+msgid "Margin Width"
+msgstr "Randbreite"
+
+# ==AUTO== Automatically translated
+msgid "Single Window Margin Width"
+msgstr "Rand bei einzelnem Fenster"
+
+# ==AUTO== Automatically translated
+msgid "Padding Width"
+msgstr "Breite des Innenabstands"
+
+# ==AUTO== Automatically translated
+msgid "Single Window Padding Width"
+msgstr "Innenabstand bei einzelnem Fenster"
+
+# ==AUTO== Automatically translated
+msgid "Placement Strategy"
+msgstr "Platzierungsstrategie"
+
+# ==AUTO== Automatically translated
+msgid "Padding Fill Strategy"
+msgstr "Füllstrategie für Innenabstand"
+
+# ==AUTO== Automatically translated
+msgid "Active Border Color"
+msgstr "Farbe des aktiven Rahmens"
+
+# ==AUTO== Automatically translated
+msgid "Inactive Border Color"
+msgstr "Farbe des inaktiven Rahmens"
+
+# ==AUTO== Automatically translated
+msgid "Bell Border Color"
+msgstr "Rahmenfarbe bei Signal"
+
+# ==AUTO== Automatically translated
+msgid "Inactive Text Alpha"
+msgstr "Deckkraft des inaktiven Textes"
+
+# ==AUTO== Automatically translated
+msgid "Hide Window Decorations"
+msgstr "Fensterdekoration ausblenden"
+
+# ==AUTO== Automatically translated
+msgid "Window Logo Path"
+msgstr "Pfad des Fensterlogos"
+
+# ==AUTO== Automatically translated
+msgid "Window Logo Position"
+msgstr "Position des Fensterlogos"
+
+# ==AUTO== Automatically translated
+msgid "Window Logo Alpha"
+msgstr "Deckkraft des Fensterlogos"
+
+# ==AUTO== Automatically translated
+msgid "Window Logo Scale"
+msgstr "Skalierung des Fensterlogos"
+
+# ==AUTO== Automatically translated
+msgid "Resize Debounce Time"
+msgstr "Entprellzeit beim Größenändern"
+
+# ==AUTO== Automatically translated
+msgid "Resize In Steps"
+msgstr "Schrittweise Größenänderung"
+
+# ==AUTO== Automatically translated
+msgid "Visual Window Select Characters"
+msgstr "Zeichen für visuelle Fensterauswahl"
+
+# ==AUTO== Automatically translated
+msgid "Confirm Close"
+msgstr "Schließen bestätigen"
+
+# ==AUTO== Automatically translated
+msgid "Window Drag Tolerance"
+msgstr "Toleranz beim Ziehen des Fensters"
+
+# ==AUTO== Automatically translated
+msgid "Window Title Bar"
+msgstr "Fenstertitelleiste"
+
+# ==AUTO== Automatically translated
+msgid "Window Title Bar Min Windows"
+msgstr "Mindestfensteranzahl für Titelleiste"
+
+# ==AUTO== Automatically translated
+msgid "Window Title Template"
+msgstr "Vorlage für Fenstertitel"
+
+# ==AUTO== Automatically translated
+msgid "Active Window Title Template"
+msgstr "Titelvorlage (aktives Fenster)"
+
+# ==AUTO== Automatically translated
+msgid "Window Title Bar Active Foreground"
+msgstr "Text der aktiven Titelleiste"
+
+# ==AUTO== Automatically translated
+msgid "Window Title Bar Active Background"
+msgstr "Hintergrund der aktiven Titelleiste"
+
+# ==AUTO== Automatically translated
+msgid "Window Title Bar Inactive Foreground"
+msgstr "Text der inaktiven Titelleiste"
+
+# ==AUTO== Automatically translated
+msgid "Window Title Bar Inactive Background"
+msgstr "Hintergrund der inaktiven Titelleiste"
+
+# ==AUTO== Automatically translated
+msgid "Window Title Bar Align"
+msgstr "Ausrichtung der Titelleiste"
+
+# ==AUTO== Automatically translated
+msgid "Tab bar"
+msgstr "Tableiste"
+
+# ==AUTO== Automatically translated
+msgid "Tab Bar Edge"
+msgstr "Position der Tableiste"
+
+# ==AUTO== Automatically translated
+msgid "Tab Bar Margin Width"
+msgstr "Horizontaler Rand der Tableiste"
+
+# ==AUTO== Automatically translated
+msgid "Tab Bar Margin Height"
+msgstr "Vertikaler Rand der Tableiste"
+
+# ==AUTO== Automatically translated
+msgid "Tab Bar Style"
+msgstr "Stil der Tableiste"
+
+# ==AUTO== Automatically translated
+msgid "Tab Bar Filter"
+msgstr "Filter der Tableiste"
+
+# ==AUTO== Automatically translated
+msgid "Tab Bar Align"
+msgstr "Ausrichtung der Tableiste"
+
+# ==AUTO== Automatically translated
+msgid "Tab Bar Show New Tab Button"
+msgstr "Schaltfläche „Neuer Tab“ anzeigen"
+
+# ==AUTO== Automatically translated
+msgid "Minimum Tabs To Show Bar"
+msgstr "Mindestanzahl Tabs für Leistenanzeige"
+
+# ==AUTO== Automatically translated
+msgid "Tab Switch Strategy"
+msgstr "Strategie beim Tabwechsel"
+
+# ==AUTO== Automatically translated
+msgid "Tab Fade"
+msgstr "Ausblenden der Tabs"
+
+# ==AUTO== Automatically translated
+msgid "Tab Separator"
+msgstr "Tab-Trennzeichen"
+
+# ==AUTO== Automatically translated
+msgid "Tab Powerline Style"
+msgstr "Powerline-Stil der Tabs"
+
+# ==AUTO== Automatically translated
+msgid "Activity Symbol"
+msgstr "Aktivitätssymbol"
+
+# ==AUTO== Automatically translated
+msgid "Tab Title Max Length"
+msgstr "Max. Länge des Tab-Titels"
+
+# ==AUTO== Automatically translated
+msgid "Tab Title Max Lines"
+msgstr "Max. Zeilenzahl des Tab-Titels"
+
+# ==AUTO== Automatically translated
+msgid "Tab Title Wrap"
+msgstr "Zeilenumbruch des Tab-Titels"
+
+# ==AUTO== Automatically translated
+msgid "Tab Title Template"
+msgstr "Vorlage für Tab-Titel"
+
+# ==AUTO== Automatically translated
+msgid "Active Tab Title Template"
+msgstr "Titelvorlage (aktiver Tab)"
+
+# ==AUTO== Automatically translated
+msgid "Active Tab Foreground"
+msgstr "Text des aktiven Tabs"
+
+# ==AUTO== Automatically translated
+msgid "Active Tab Background"
+msgstr "Hintergrund des aktiven Tabs"
+
+# ==AUTO== Automatically translated
+msgid "Active Tab Font Style"
+msgstr "Schriftstil des aktiven Tabs"
+
+# ==AUTO== Automatically translated
+msgid "Inactive Tab Foreground"
+msgstr "Text inaktiver Tabs"
+
+# ==AUTO== Automatically translated
+msgid "Inactive Tab Background"
+msgstr "Hintergrund inaktiver Tabs"
+
+# ==AUTO== Automatically translated
+msgid "Inactive Tab Font Style"
+msgstr "Schriftstil inaktiver Tabs"
+
+# ==AUTO== Automatically translated
+msgid "Tab Bar Background"
+msgstr "Hintergrund der Tableiste"
+
+# ==AUTO== Automatically translated
+msgid "Tab Bar Margin Color"
+msgstr "Randfarbe der Tableiste"
+
+# ==AUTO== Automatically translated
+msgid "Color scheme"
+msgstr "Farbschema"
+
+# ==AUTO== Automatically translated
+msgid "Foreground"
+msgstr "Vordergrund"
+
+# ==AUTO== Automatically translated
+msgid "Background"
+msgstr "Hintergrund"
+
+# ==AUTO== Automatically translated
+msgid "Background Opacity"
+msgstr "Deckkraft des Hintergrunds"
+
+# ==AUTO== Automatically translated
+msgid "Background Blur"
+msgstr "Unschärfe des Hintergrunds"
+
+# ==AUTO== Automatically translated
+msgid "Transparent Background Colors"
+msgstr "Transparente Hintergrundfarben"
+
+# ==AUTO== Automatically translated
+msgid "Dynamic Background Opacity"
+msgstr "Dynamische Hintergrunddeckkraft"
+
+# ==AUTO== Automatically translated
+msgid "Background Image"
+msgstr "Hintergrundbild"
+
+# ==AUTO== Automatically translated
+msgid "Background Image Layout"
+msgstr "Anordnung des Hintergrundbilds"
+
+# ==AUTO== Automatically translated
+msgid "Background Image Linear"
+msgstr "Lineare Interpolation des Bilds"
+
+# ==AUTO== Automatically translated
+msgid "Background Tint"
+msgstr "Hintergrundtönung"
+
+# ==AUTO== Automatically translated
+msgid "Background Tint Gaps"
+msgstr "Tönung der Zwischenräume"
+
+# ==AUTO== Automatically translated
+msgid "Dim Opacity"
+msgstr "Abgedunkelte Deckkraft"
+
+# ==AUTO== Automatically translated
+msgid "Selection Foreground"
+msgstr "Text der Auswahl"
+
+# ==AUTO== Automatically translated
+msgid "Selection Background"
+msgstr "Hintergrund der Auswahl"
+
+# ==AUTO== Automatically translated
+msgid "Palette Generate"
+msgstr "Palettenerzeugung"
+
+# ==AUTO== Automatically translated
+msgid "The color table"
+msgstr "Die Farbtabelle"
+
+# ==AUTO== Automatically translated
+msgid "Black"
+msgstr "Schwarz"
+
+# ==AUTO== Automatically translated
+msgid "Bright Black"
+msgstr "Helles Schwarz"
+
+# ==AUTO== Automatically translated
+msgid "Red"
+msgstr "Rot"
+
+# ==AUTO== Automatically translated
+msgid "Bright Red"
+msgstr "Helles Rot"
+
+# ==AUTO== Automatically translated
+msgid "Green"
+msgstr "Grün"
+
+# ==AUTO== Automatically translated
+msgid "Bright Green"
+msgstr "Helles Grün"
+
+# ==AUTO== Automatically translated
+msgid "Yellow"
+msgstr "Gelb"
+
+# ==AUTO== Automatically translated
+msgid "Bright Yellow"
+msgstr "Helles Gelb"
+
+# ==AUTO== Automatically translated
+msgid "Blue"
+msgstr "Blau"
+
+# ==AUTO== Automatically translated
+msgid "Bright Blue"
+msgstr "Helles Blau"
+
+# ==AUTO== Automatically translated
+msgid "Magenta"
+msgstr "Magenta"
+
+# ==AUTO== Automatically translated
+msgid "Bright Magenta"
+msgstr "Helles Magenta"
+
+# ==AUTO== Automatically translated
+msgid "Cyan"
+msgstr "Cyan"
+
+# ==AUTO== Automatically translated
+msgid "Bright Cyan"
+msgstr "Helles Cyan"
+
+# ==AUTO== Automatically translated
+msgid "White"
+msgstr "Weiß"
+
+# ==AUTO== Automatically translated
+msgid "Bright White"
+msgstr "Helles Weiß"
+
+# ==AUTO== Automatically translated
+msgid "Mark1 Foreground"
+msgstr "Text von Markierung 1"
+
+# ==AUTO== Automatically translated
+msgid "Mark1 Background"
+msgstr "Hintergrund von Markierung 1"
+
+# ==AUTO== Automatically translated
+msgid "Mark2 Foreground"
+msgstr "Text von Markierung 2"
+
+# ==AUTO== Automatically translated
+msgid "Mark2 Background"
+msgstr "Hintergrund von Markierung 2"
+
+# ==AUTO== Automatically translated
+msgid "Mark3 Foreground"
+msgstr "Text von Markierung 3"
+
+# ==AUTO== Automatically translated
+msgid "Mark3 Background"
+msgstr "Hintergrund von Markierung 3"
+
+# ==AUTO== Automatically translated
+msgid "Wide gamut color formats"
+msgstr "Farbformate mit großem Farbraum"
+
+# ==AUTO== Automatically translated
+msgid "Advanced"
+msgstr "Erweitert"
+
+# ==AUTO== Automatically translated
+msgid "Shell"
+msgstr "Shell"
+
+# ==AUTO== Automatically translated
+msgid "Editor"
+msgstr "Editor"
+
+# ==AUTO== Automatically translated
+msgid "Close On Child Death"
+msgstr "Bei Beendigung des Kindprozesses schließen"
+
+# ==AUTO== Automatically translated
+msgid "Remote Control Password"
+msgstr "Passwort für Fernsteuerung"
+
+# ==AUTO== Automatically translated
+msgid "Allow Remote Control"
+msgstr "Fernsteuerung erlauben"
+
+# ==AUTO== Automatically translated
+msgid "Listen On"
+msgstr "Lauschen auf"
+
+# ==AUTO== Automatically translated
+msgid "Environment Variable"
+msgstr "Umgebungsvariable"
+
+# ==AUTO== Automatically translated
+msgid "Custom Shaders"
+msgstr "Eigene Shader"
+
+# ==AUTO== Automatically translated
+msgid "Filter Notification"
+msgstr "Benachrichtigungsfilter"
+
+# ==AUTO== Automatically translated
+msgid "Watcher"
+msgstr "Beobachter"
+
+# ==AUTO== Automatically translated
+msgid "Exe Search Path"
+msgstr "Suchpfad für Programme"
+
+# ==AUTO== Automatically translated
+msgid "Update Check Interval"
+msgstr "Intervall der Update-Prüfung"
+
+# ==AUTO== Automatically translated
+msgid "Auto Reload Config"
+msgstr "Konfiguration automatisch neu laden"
+
+# ==AUTO== Automatically translated
+msgid "Startup Session"
+msgstr "Startsitzung"
+
+# ==AUTO== Automatically translated
+msgid "Clipboard Control"
+msgstr "Kontrolle der Zwischenablage"
+
+# ==AUTO== Automatically translated
+msgid "Clipboard Max Size"
+msgstr "Max. Größe der Zwischenablage"
+
+# ==AUTO== Automatically translated
+msgid "File Transfer Confirmation Bypass"
+msgstr "Bestätigungsumgehung bei Dateiübertragung"
+
+# ==AUTO== Automatically translated
+msgid "Allow Hyperlinks"
+msgstr "Hyperlinks erlauben"
+
+# ==AUTO== Automatically translated
+msgid "Shell Integration"
+msgstr "Shell-Integration"
+
+# ==AUTO== Automatically translated
+msgid "Allow Cloning"
+msgstr "Klonen erlauben"
+
+# ==AUTO== Automatically translated
+msgid "Clone Source Strategies"
+msgstr "Strategien für Klonquelle"
+
+# ==AUTO== Automatically translated
+msgid "Notify On Cmd Finish"
+msgstr "Bei Befehlsende benachrichtigen"
+
+# ==AUTO== Automatically translated
+msgid "TERM"
+msgstr "TERM"
+
+# ==AUTO== Automatically translated
+msgid "Terminfo Type"
+msgstr "Terminfo-Typ"
+
+# ==AUTO== Automatically translated
+msgid "Forward Stdio"
+msgstr "Stdio weiterleiten"
+
+# ==AUTO== Automatically translated
+msgid "Menu Map"
+msgstr "Menüzuordnung"
+
+# ==AUTO== Automatically translated
+msgid "OS specific tweaks"
+msgstr "Betriebssystemspezifische Anpassungen"
+
+# ==AUTO== Automatically translated
+msgid "Wayland Titlebar Color"
+msgstr "Titelleistenfarbe (Wayland)"
+
+# ==AUTO== Automatically translated
+msgid "Macos Titlebar Color"
+msgstr "Titelleistenfarbe (macOS)"
+
+# ==AUTO== Automatically translated
+msgid "Macos Option As Alt"
+msgstr "Option als Alt (macOS)"
+
+# ==AUTO== Automatically translated
+msgid "Macos Hide From Tasks"
+msgstr "Aus Aufgabenliste ausblenden (macOS)"
+
+# ==AUTO== Automatically translated
+msgid "Macos Quit When Last Window Closed"
+msgstr "Beenden beim letzten Fenster (macOS)"
+
+# ==AUTO== Automatically translated
+msgid "Macos Window Resizable"
+msgstr "Fenster größenveränderbar (macOS)"
+
+# ==AUTO== Automatically translated
+msgid "Macos Thicken Font"
+msgstr "Schrift verdicken (macOS)"
+
+# ==AUTO== Automatically translated
+msgid "Macos Traditional Fullscreen"
+msgstr "Traditioneller Vollbildmodus (macOS)"
+
+# ==AUTO== Automatically translated
+msgid "Macos Fullscreen Ignore Safe Area Insets"
+msgstr "Sicherheitsbereiche im Vollbild ignorieren (macOS)"
+
+# ==AUTO== Automatically translated
+msgid "Macos Use Physical Screen Frame"
+msgstr "Physischen Bildschirmrahmen verwenden (macOS)"
+
+# ==AUTO== Automatically translated
+msgid "Macos NS Window Layer"
+msgstr "NSWindow-Ebene (macOS)"
+
+# ==AUTO== Automatically translated
+msgid "Macos Show Window Title In"
+msgstr "Fenstertitel anzeigen in (macOS)"
+
+# ==AUTO== Automatically translated
+msgid "Macos Menubar Title Max Length"
+msgstr "Max. Titellänge in der Menüleiste"
+
+# ==AUTO== Automatically translated
+msgid "Macos Custom Beam Cursor"
+msgstr "Eigener Strichcursor (macOS)"
+
+# ==AUTO== Automatically translated
+msgid "Macos Colorspace"
+msgstr "Farbraum (macOS)"
+
+# ==AUTO== Automatically translated
+msgid "Linux Display Server"
+msgstr "Display-Server (Linux)"
+
+# ==AUTO== Automatically translated
+msgid "Wayland Enable IME"
+msgstr "IME aktivieren (Wayland)"
+
+# ==AUTO== Automatically translated
+msgid "Keyboard shortcuts"
+msgstr "Tastenkombinationen"
+
+# ==AUTO== Automatically translated
+msgid "Kitty Mod"
+msgstr "kitty-Modifikator"
+
+# ==AUTO== Automatically translated
+msgid "Remap Modifiers"
+msgstr "Modifikatoren neu zuordnen"
+
+# ==AUTO== Automatically translated
+msgid "Clear All Shortcuts"
+msgstr "Alle Tastenkombinationen löschen"
+
+# ==AUTO== Automatically translated
+msgid "Map Timeout"
+msgstr "Zeitlimit für Tastenkombinationen"
+
+# ==AUTO== Automatically translated
+msgid "Action Alias"
+msgstr "Aktionsalias"
+
+# ==AUTO== Automatically translated
+msgid "Kitten Alias"
+msgstr "Kitten-Alias"
+
+# ==AUTO== Automatically translated
+msgid "Clipboard"
+msgstr "Zwischenablage"
+
+# ==AUTO== Automatically translated
+msgid "Scrolling"
+msgstr "Bildlauf"
+
+# ==AUTO== Automatically translated
+msgid "Window management"
+msgstr "Fensterverwaltung"
+
+# ==AUTO== Automatically translated
+msgid "Tab management"
+msgstr "Tabverwaltung"
+
+# ==AUTO== Automatically translated
+msgid "Layout management"
+msgstr "Layoutverwaltung"
+
+# ==AUTO== Automatically translated
+msgid "Font sizes"
+msgstr "Schriftgrößen"
+
+# ==AUTO== Automatically translated
+msgid "Select and act on visible text"
+msgstr "Sichtbaren Text auswählen und verarbeiten"
+
+# ==AUTO== Automatically translated
+msgid "Miscellaneous"
+msgstr "Verschiedenes"

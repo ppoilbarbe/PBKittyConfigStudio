@@ -7,7 +7,7 @@ endif
 SRC        := src
 LOCALE_DIR := src/pb_kitty_config_studio/locale
 POT_FILE   := $(LOCALE_DIR)/pb_kitty_config_studio.pot
-PO_LOCALES := en fr
+PO_LOCALES := en fr de es it ru vi zh_CN
 
 R  := \033[0m
 B  := \033[1m

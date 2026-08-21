@@ -1,0 +1,1292 @@
+# Chinese (Simplified, China) translations for PBKittyConfigStudio.
+# Copyright (C) 2026 Marcel Spock
+# This file is distributed under the same license as the PBKittyConfigStudio
+# project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PBKittyConfigStudio\n"
+"Report-Msgid-Bugs-To: mrspock@cardolan.net\n"
+"POT-Creation-Date: 2001-01-01 00:00+0000\n"
+"PO-Revision-Date: 2026-08-21 16:01+0200\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_Hans_CN\n"
+"Language-Team: zh_Hans_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+# ==AUTO== Automatically translated
+msgid "language_name"
+msgstr "简体中文"
+
+# ==AUTO== Automatically translated
+msgid "About PBKittyConfigStudio"
+msgstr "关于 PBKittyConfigStudio"
+
+# ==AUTO== Automatically translated
+msgid "Application version"
+msgstr "应用程序版本"
+
+# ==AUTO== Automatically translated
+msgid "A desktop GUI for configuring the kitty terminal."
+msgstr "用于配置 kitty 终端的桌面图形界面。"
+
+# ==AUTO== Automatically translated
+msgid ""
+"Many thanks to Kovid Goyal and the kitty development team for the <a "
+"href=\"https://github.com/kovidgoyal/kitty\">kitty</a> terminal this app "
+"configures."
+msgstr ""
+"衷心感谢 Kovid Goyal 及 kitty 开发团队开发了本应用所配置的 <a "
+"href=\"https://github.com/kovidgoyal/kitty\">kitty</a> 终端。"
+
+# ==AUTO== Automatically translated
+msgid "License:"
+msgstr "许可证："
+
+# ==AUTO== Automatically translated
+msgid "Python version:"
+msgstr "Python 版本："
+
+# ==AUTO== Automatically translated
+msgid "PySide6 version:"
+msgstr "PySide6 版本："
+
+# ==AUTO== Automatically translated
+msgid "Revert to saved value"
+msgstr "恢复为已保存的值"
+
+# ==AUTO== Automatically translated
+msgid "Reset to default"
+msgstr "重置为默认值"
+
+# ==AUTO== Automatically translated
+msgid "default"
+msgstr "默认"
+
+# ==AUTO== Automatically translated
+msgid "modified"
+msgstr "已修改"
+
+# ==AUTO== Automatically translated
+msgid "PBKittyConfigStudio"
+msgstr "PBKittyConfigStudio"
+
+# ==AUTO== Automatically translated
+msgid "Search settings…"
+msgstr "搜索设置…"
+
+# ==AUTO== Automatically translated
+msgid "Ready"
+msgstr "就绪"
+
+# ==AUTO== Automatically translated
+msgid "&File"
+msgstr "文件(&F)"
+
+# ==AUTO== Automatically translated
+msgid "&Save"
+msgstr "保存(&S)"
+
+# ==AUTO== Automatically translated
+msgid "Save &As…"
+msgstr "另存为(&A)…"
+
+# ==AUTO== Automatically translated
+msgid "&Reread File"
+msgstr "重新读取文件(&R)"
+
+# ==AUTO== Automatically translated
+msgid "Restore &Default Configuration…"
+msgstr "恢复默认配置(&D)…"
+
+# ==AUTO== Automatically translated
+msgid "&Quit"
+msgstr "退出(&Q)"
+
+# ==AUTO== Automatically translated
+msgid "&Language"
+msgstr "语言(&L)"
+
+# ==AUTO== Automatically translated
+msgid "&Help"
+msgstr "帮助(&H)"
+
+# ==AUTO== Automatically translated
+msgid "kitty &Documentation"
+msgstr "kitty 文档(&D)"
+
+# ==AUTO== Automatically translated
+msgid "kitty &Options Reference"
+msgstr "kitty 选项参考(&O)"
+
+# ==AUTO== Automatically translated
+msgid "&About"
+msgstr "关于(&A)"
+
+# ==AUTO== Automatically translated
+msgid "Language changed"
+msgstr "语言已更改"
+
+# ==AUTO== Automatically translated
+msgid "Restart PBKittyConfigStudio for the new language to take effect."
+msgstr "请重启 PBKittyConfigStudio 以使新语言生效。"
+
+# ==AUTO== Automatically translated
+msgid "System default"
+msgstr "系统默认"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "{count} settings loaded"
+msgstr "已加载 {count} 项设置"
+
+# ==AUTO== Automatically translated
+msgid "Save As"
+msgstr "另存为"
+
+# ==AUTO== Automatically translated
+msgid "Synchronizing…"
+msgstr "正在同步…"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "Save failed: {error}"
+msgstr "保存失败：{error}"
+
+# ==AUTO== Automatically translated
+msgid "Save failed"
+msgstr "保存失败"
+
+# ==AUTO== Automatically translated
+msgid "Config saved and reloaded"
+msgstr "配置已保存并重新加载"
+
+# ==AUTO== Automatically translated
+msgid "Config saved (reload kitty manually)"
+msgstr "配置已保存（请手动重新加载 kitty）"
+
+# ==AUTO== Automatically translated
+msgid "Restore Default Configuration"
+msgstr "恢复默认配置"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid ""
+"This will overwrite {path} with kitty's own pristine, fully-commented "
+"example configuration, discarding every setting currently in this file. A"
+" timestamped backup is made first, but this cannot be undone from within "
+"PBKittyConfigStudio.\n"
+"\n"
+"Continue?"
+msgstr ""
+"此操作会将 {path} 覆盖为 kitty "
+"自带的原始、带完整注释的示例配置，从而丢弃此文件中当前的所有设置。系统会先创建一份带时间戳的备份，但此操作无法在 "
+"PBKittyConfigStudio 中撤销。\n"
+"\n"
+"是否继续？"
+
+# ==AUTO== Automatically translated
+msgid "Generating default configuration…"
+msgstr "正在生成默认配置…"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "Restore failed: {error}"
+msgstr "恢复失败：{error}"
+
+# ==AUTO== Automatically translated
+msgid "Restore failed"
+msgstr "恢复失败"
+
+# ==AUTO== Automatically translated
+msgid "Default configuration restored"
+msgstr "默认配置已恢复"
+
+# ==AUTO== Automatically translated
+msgid "Schema not curated"
+msgstr "架构尚未整理完成"
+
+# ==AUTO== Automatically translated
+msgid "Enabled"
+msgstr "已启用"
+
+# ==AUTO== Automatically translated
+msgid "Disabled"
+msgstr "已禁用"
+
+# ==AUTO== Automatically translated
+msgid "Add…"
+msgstr "添加…"
+
+# ==AUTO== Automatically translated
+msgid "Edit…"
+msgstr "编辑…"
+
+# ==AUTO== Automatically translated
+msgid "Remove"
+msgstr "移除"
+
+# ==AUTO== Automatically translated
+msgid "Add line"
+msgstr "添加行"
+
+# ==AUTO== Automatically translated
+msgid "Edit line"
+msgstr "编辑行"
+
+# ==AUTO== Automatically translated
+msgid "One font family + feature tags per line, e.g.: Family +ss01 -calt"
+msgstr "每行一个字体系列 + 特性标签，例如：Family +ss01 -calt"
+
+# ==AUTO== Automatically translated
+msgid "One directive per line, e.g.: underline_position 2"
+msgstr "每行一条指令，例如：underline_position 2"
+
+# ==AUTO== Automatically translated
+msgid "One line per entry"
+msgstr "每个条目一行"
+
+# ==AUTO== Automatically translated
+msgid "Fonts"
+msgstr "字体"
+
+# ==AUTO== Automatically translated
+msgid "Font Family"
+msgstr "字体系列"
+
+# ==AUTO== Automatically translated
+msgid "Bold Font"
+msgstr "粗体字体"
+
+# ==AUTO== Automatically translated
+msgid "Italic Font"
+msgstr "斜体字体"
+
+# ==AUTO== Automatically translated
+msgid "Bold Italic Font"
+msgstr "粗斜体字体"
+
+# ==AUTO== Automatically translated
+msgid "Font Size"
+msgstr "字体大小"
+
+# ==AUTO== Automatically translated
+msgid "Force Ltr"
+msgstr "强制从左到右"
+
+# ==AUTO== Automatically translated
+msgid "Symbol Map"
+msgstr "符号映射"
+
+# ==AUTO== Automatically translated
+msgid "Narrow Symbols"
+msgstr "窄符号"
+
+# ==AUTO== Automatically translated
+msgid "Disable Ligatures"
+msgstr "禁用连字"
+
+# ==AUTO== Automatically translated
+msgid "OpenType Features"
+msgstr "OpenType 特性"
+
+# ==AUTO== Automatically translated
+msgid "Modify Font"
+msgstr "调整字体度量"
+
+# ==AUTO== Automatically translated
+msgid "Box Drawing Scale"
+msgstr "制表符绘制缩放"
+
+# ==AUTO== Automatically translated
+msgid "Undercurl Style"
+msgstr "波浪下划线样式"
+
+# ==AUTO== Automatically translated
+msgid "Underline Exclusion"
+msgstr "下划线排除"
+
+# ==AUTO== Automatically translated
+msgid "Text Composition Strategy"
+msgstr "文本合成策略"
+
+# ==AUTO== Automatically translated
+msgid "Text FG Override Threshold"
+msgstr "文本前景色强制阈值"
+
+# ==AUTO== Automatically translated
+msgid "Text cursor customization"
+msgstr "文本光标自定义"
+
+# ==AUTO== Automatically translated
+msgid "Cursor Color"
+msgstr "光标颜色"
+
+# ==AUTO== Automatically translated
+msgid "Cursor Text Color"
+msgstr "光标下文本颜色"
+
+# ==AUTO== Automatically translated
+msgid "Cursor Shape"
+msgstr "光标形状"
+
+# ==AUTO== Automatically translated
+msgid "Unfocused Cursor Shape"
+msgstr "失去焦点时的光标形状"
+
+# ==AUTO== Automatically translated
+msgid "Beam Thickness"
+msgstr "竖线光标粗细"
+
+# ==AUTO== Automatically translated
+msgid "Underline Thickness"
+msgstr "下划线粗细"
+
+# ==AUTO== Automatically translated
+msgid "Blink Interval"
+msgstr "闪烁间隔"
+
+# ==AUTO== Automatically translated
+msgid "Stop Blinking After"
+msgstr "停止闪烁的时间"
+
+# ==AUTO== Automatically translated
+msgid "Cursor Trail"
+msgstr "光标拖尾"
+
+# ==AUTO== Automatically translated
+msgid "Cursor Trail Decay"
+msgstr "光标拖尾衰减"
+
+# ==AUTO== Automatically translated
+msgid "Cursor Trail Start Threshold"
+msgstr "光标拖尾起始阈值"
+
+# ==AUTO== Automatically translated
+msgid "Cursor Trail Color"
+msgstr "光标拖尾颜色"
+
+# ==AUTO== Automatically translated
+msgid "Scrollback"
+msgstr "回滚缓冲区"
+
+# ==AUTO== Automatically translated
+msgid "Scrollback Lines"
+msgstr "回滚缓冲行数"
+
+# ==AUTO== Automatically translated
+msgid "Scrollbar"
+msgstr "滚动条"
+
+# ==AUTO== Automatically translated
+msgid "Scrollbar Interactive"
+msgstr "可交互滚动条"
+
+# ==AUTO== Automatically translated
+msgid "Scrollbar Jump On Click"
+msgstr "点击滚动条跳转"
+
+# ==AUTO== Automatically translated
+msgid "Scrollbar Width"
+msgstr "滚动条宽度"
+
+# ==AUTO== Automatically translated
+msgid "Scrollbar Hover Width"
+msgstr "悬停时的宽度"
+
+# ==AUTO== Automatically translated
+msgid "Scrollbar Handle Opacity"
+msgstr "滑块不透明度"
+
+# ==AUTO== Automatically translated
+msgid "Scrollbar Radius"
+msgstr "滚动条圆角半径"
+
+# ==AUTO== Automatically translated
+msgid "Scrollbar Gap"
+msgstr "滚动条间距"
+
+# ==AUTO== Automatically translated
+msgid "Scrollbar Min Handle Height"
+msgstr "滑块最小高度"
+
+# ==AUTO== Automatically translated
+msgid "Scrollbar Hitbox Expansion"
+msgstr "点击区域扩展"
+
+# ==AUTO== Automatically translated
+msgid "Scrollbar Track Opacity"
+msgstr "滚动条轨道不透明度"
+
+# ==AUTO== Automatically translated
+msgid "Scrollbar Track Hover Opacity"
+msgstr "悬停时轨道不透明度"
+
+# ==AUTO== Automatically translated
+msgid "Scrollbar Handle Color"
+msgstr "滑块颜色"
+
+# ==AUTO== Automatically translated
+msgid "Scrollbar Track Color"
+msgstr "轨道颜色"
+
+# ==AUTO== Automatically translated
+msgid "Progress Bar"
+msgstr "进度条"
+
+# ==AUTO== Automatically translated
+msgid "Scrollback Pager"
+msgstr "回滚翻页器"
+
+# ==AUTO== Automatically translated
+msgid "Pager History Size"
+msgstr "翻页器历史大小"
+
+# ==AUTO== Automatically translated
+msgid "Scrollback Fill Enlarged Window"
+msgstr "窗口放大时填充回滚区"
+
+# ==AUTO== Automatically translated
+msgid "Wheel Scroll Multiplier"
+msgstr "滚轮滚动倍数"
+
+# ==AUTO== Automatically translated
+msgid "Wheel Scroll Min Lines"
+msgstr "每格滚轮的最小行数"
+
+# ==AUTO== Automatically translated
+msgid "Touch Scroll Multiplier"
+msgstr "触控滚动倍数"
+
+# ==AUTO== Automatically translated
+msgid "Pixel Scroll"
+msgstr "按像素滚动"
+
+# ==AUTO== Automatically translated
+msgid "Momentum Scroll"
+msgstr "惯性滚动"
+
+# ==AUTO== Automatically translated
+msgid "Mouse"
+msgstr "鼠标"
+
+# ==AUTO== Automatically translated
+msgid "Mouse Hide Wait"
+msgstr "隐藏鼠标前的等待时间"
+
+# ==AUTO== Automatically translated
+msgid "URL Color"
+msgstr "URL 颜色"
+
+# ==AUTO== Automatically translated
+msgid "URL Underline Style"
+msgstr "URL 下划线样式"
+
+# ==AUTO== Automatically translated
+msgid "Open URL With"
+msgstr "打开 URL 使用的程序"
+
+# ==AUTO== Automatically translated
+msgid "URL Prefixes"
+msgstr "URL 前缀"
+
+# ==AUTO== Automatically translated
+msgid "Detect Urls"
+msgstr "检测 URL"
+
+# ==AUTO== Automatically translated
+msgid "URL Excluded Characters"
+msgstr "URL 排除字符"
+
+# ==AUTO== Automatically translated
+msgid "Show Hyperlink Targets"
+msgstr "显示超链接目标"
+
+# ==AUTO== Automatically translated
+msgid "Underline Hyperlinks"
+msgstr "为超链接加下划线"
+
+# ==AUTO== Automatically translated
+msgid "Copy On Select"
+msgstr "选中时自动复制"
+
+# ==AUTO== Automatically translated
+msgid "Clear Selection On Clipboard Loss"
+msgstr "剪贴板内容丢失时清除选区"
+
+# ==AUTO== Automatically translated
+msgid "Paste Actions"
+msgstr "粘贴操作"
+
+# ==AUTO== Automatically translated
+msgid "Strip Trailing Spaces"
+msgstr "去除行尾空格"
+
+# ==AUTO== Automatically translated
+msgid "Select By Word Characters"
+msgstr "按词选择的字符"
+
+# ==AUTO== Automatically translated
+msgid "Select By Word Characters Forward"
+msgstr "按词选择的字符（向前）"
+
+# ==AUTO== Automatically translated
+msgid "Click Interval"
+msgstr "点击间隔"
+
+# ==AUTO== Automatically translated
+msgid "Focus Follows Mouse"
+msgstr "焦点跟随鼠标"
+
+# ==AUTO== Automatically translated
+msgid "Pointer Shape When Grabbed"
+msgstr "抓取时的指针形状"
+
+# ==AUTO== Automatically translated
+msgid "Default Pointer Shape"
+msgstr "默认指针形状"
+
+# ==AUTO== Automatically translated
+msgid "Pointer Shape When Dragging"
+msgstr "拖动时的指针形状"
+
+# ==AUTO== Automatically translated
+msgid "Drag Threshold"
+msgstr "拖动阈值"
+
+# ==AUTO== Automatically translated
+msgid "Mouse actions"
+msgstr "鼠标操作"
+
+# ==AUTO== Automatically translated
+msgid "Clear All Mouse Actions"
+msgstr "清除所有鼠标操作"
+
+# ==AUTO== Automatically translated
+msgid "Performance tuning"
+msgstr "性能调优"
+
+# ==AUTO== Automatically translated
+msgid "Repaint Delay"
+msgstr "重绘延迟"
+
+# ==AUTO== Automatically translated
+msgid "Input Delay"
+msgstr "输入延迟"
+
+# ==AUTO== Automatically translated
+msgid "Sync To Monitor"
+msgstr "与显示器同步"
+
+# ==AUTO== Automatically translated
+msgid "Terminal bell"
+msgstr "终端响铃"
+
+# ==AUTO== Automatically translated
+msgid "Enable Audio Bell"
+msgstr "启用声音提示"
+
+# ==AUTO== Automatically translated
+msgid "Visual Bell Duration"
+msgstr "视觉提示持续时间"
+
+# ==AUTO== Automatically translated
+msgid "Visual Bell Color"
+msgstr "视觉提示颜色"
+
+# ==AUTO== Automatically translated
+msgid "Alert On Bell"
+msgstr "响铃时提醒"
+
+# ==AUTO== Automatically translated
+msgid "Bell Symbol On Tab"
+msgstr "标签页上的响铃符号"
+
+# ==AUTO== Automatically translated
+msgid "Command On Bell"
+msgstr "响铃时执行的命令"
+
+# ==AUTO== Automatically translated
+msgid "Macos Dock Badge On Bell"
+msgstr "响铃时的程序坞角标（macOS）"
+
+# ==AUTO== Automatically translated
+msgid "Bell Path"
+msgstr "响铃音效路径"
+
+# ==AUTO== Automatically translated
+msgid "Linux Bell Theme"
+msgstr "响铃音效主题（Linux）"
+
+# ==AUTO== Automatically translated
+msgid "Window layout"
+msgstr "窗口布局"
+
+# ==AUTO== Automatically translated
+msgid "Remember Window Size"
+msgstr "记住窗口大小"
+
+# ==AUTO== Automatically translated
+msgid "Initial Window Width"
+msgstr "初始窗口宽度"
+
+# ==AUTO== Automatically translated
+msgid "Initial Window Height"
+msgstr "初始窗口高度"
+
+# ==AUTO== Automatically translated
+msgid "Remember Window Position"
+msgstr "记住窗口位置"
+
+# ==AUTO== Automatically translated
+msgid "Enabled Layouts"
+msgstr "已启用的布局"
+
+# ==AUTO== Automatically translated
+msgid "Window Resize Step Cells"
+msgstr "调整大小的步长（字符格）"
+
+# ==AUTO== Automatically translated
+msgid "Window Resize Step Lines"
+msgstr "调整大小的步长（行）"
+
+# ==AUTO== Automatically translated
+msgid "Border Width"
+msgstr "边框宽度"
+
+# ==AUTO== Automatically translated
+msgid "Draw Minimal Borders"
+msgstr "绘制最小边框"
+
+# ==AUTO== Automatically translated
+msgid "Draw Window Borders For Single Window"
+msgstr "单窗口时也绘制边框"
+
+# ==AUTO== Automatically translated
+msgid "Margin Width"
+msgstr "外边距宽度"
+
+# ==AUTO== Automatically translated
+msgid "Single Window Margin Width"
+msgstr "单窗口时的外边距"
+
+# ==AUTO== Automatically translated
+msgid "Padding Width"
+msgstr "内边距宽度"
+
+# ==AUTO== Automatically translated
+msgid "Single Window Padding Width"
+msgstr "单窗口时的内边距"
+
+# ==AUTO== Automatically translated
+msgid "Placement Strategy"
+msgstr "放置策略"
+
+# ==AUTO== Automatically translated
+msgid "Padding Fill Strategy"
+msgstr "内边距填充策略"
+
+# ==AUTO== Automatically translated
+msgid "Active Border Color"
+msgstr "活动边框颜色"
+
+# ==AUTO== Automatically translated
+msgid "Inactive Border Color"
+msgstr "非活动边框颜色"
+
+# ==AUTO== Automatically translated
+msgid "Bell Border Color"
+msgstr "响铃时的边框颜色"
+
+# ==AUTO== Automatically translated
+msgid "Inactive Text Alpha"
+msgstr "非活动文本不透明度"
+
+# ==AUTO== Automatically translated
+msgid "Hide Window Decorations"
+msgstr "隐藏窗口装饰"
+
+# ==AUTO== Automatically translated
+msgid "Window Logo Path"
+msgstr "窗口徽标路径"
+
+# ==AUTO== Automatically translated
+msgid "Window Logo Position"
+msgstr "窗口徽标位置"
+
+# ==AUTO== Automatically translated
+msgid "Window Logo Alpha"
+msgstr "窗口徽标不透明度"
+
+# ==AUTO== Automatically translated
+msgid "Window Logo Scale"
+msgstr "窗口徽标缩放"
+
+# ==AUTO== Automatically translated
+msgid "Resize Debounce Time"
+msgstr "调整大小的防抖时间"
+
+# ==AUTO== Automatically translated
+msgid "Resize In Steps"
+msgstr "按步长调整大小"
+
+# ==AUTO== Automatically translated
+msgid "Visual Window Select Characters"
+msgstr "窗口可视化选择字符"
+
+# ==AUTO== Automatically translated
+msgid "Confirm Close"
+msgstr "关闭前确认"
+
+# ==AUTO== Automatically translated
+msgid "Window Drag Tolerance"
+msgstr "窗口拖动容差"
+
+# ==AUTO== Automatically translated
+msgid "Window Title Bar"
+msgstr "窗口标题栏"
+
+# ==AUTO== Automatically translated
+msgid "Window Title Bar Min Windows"
+msgstr "显示标题栏所需的最少窗口数"
+
+# ==AUTO== Automatically translated
+msgid "Window Title Template"
+msgstr "窗口标题模板"
+
+# ==AUTO== Automatically translated
+msgid "Active Window Title Template"
+msgstr "标题模板（活动窗口）"
+
+# ==AUTO== Automatically translated
+msgid "Window Title Bar Active Foreground"
+msgstr "活动标题栏文本"
+
+# ==AUTO== Automatically translated
+msgid "Window Title Bar Active Background"
+msgstr "活动标题栏背景"
+
+# ==AUTO== Automatically translated
+msgid "Window Title Bar Inactive Foreground"
+msgstr "非活动标题栏文本"
+
+# ==AUTO== Automatically translated
+msgid "Window Title Bar Inactive Background"
+msgstr "非活动标题栏背景"
+
+# ==AUTO== Automatically translated
+msgid "Window Title Bar Align"
+msgstr "标题栏对齐方式"
+
+# ==AUTO== Automatically translated
+msgid "Tab bar"
+msgstr "标签栏"
+
+# ==AUTO== Automatically translated
+msgid "Tab Bar Edge"
+msgstr "标签栏位置"
+
+# ==AUTO== Automatically translated
+msgid "Tab Bar Margin Width"
+msgstr "标签栏水平边距"
+
+# ==AUTO== Automatically translated
+msgid "Tab Bar Margin Height"
+msgstr "标签栏垂直边距"
+
+# ==AUTO== Automatically translated
+msgid "Tab Bar Style"
+msgstr "标签栏样式"
+
+# ==AUTO== Automatically translated
+msgid "Tab Bar Filter"
+msgstr "标签栏过滤器"
+
+# ==AUTO== Automatically translated
+msgid "Tab Bar Align"
+msgstr "标签栏对齐方式"
+
+# ==AUTO== Automatically translated
+msgid "Tab Bar Show New Tab Button"
+msgstr "显示新建标签页按钮"
+
+# ==AUTO== Automatically translated
+msgid "Minimum Tabs To Show Bar"
+msgstr "显示标签栏所需的最少标签数"
+
+# ==AUTO== Automatically translated
+msgid "Tab Switch Strategy"
+msgstr "标签切换策略"
+
+# ==AUTO== Automatically translated
+msgid "Tab Fade"
+msgstr "标签淡出效果"
+
+# ==AUTO== Automatically translated
+msgid "Tab Separator"
+msgstr "标签分隔符"
+
+# ==AUTO== Automatically translated
+msgid "Tab Powerline Style"
+msgstr "标签 Powerline 样式"
+
+# ==AUTO== Automatically translated
+msgid "Activity Symbol"
+msgstr "活动符号"
+
+# ==AUTO== Automatically translated
+msgid "Tab Title Max Length"
+msgstr "标签标题最大长度"
+
+# ==AUTO== Automatically translated
+msgid "Tab Title Max Lines"
+msgstr "标签标题最大行数"
+
+# ==AUTO== Automatically translated
+msgid "Tab Title Wrap"
+msgstr "标签标题换行"
+
+# ==AUTO== Automatically translated
+msgid "Tab Title Template"
+msgstr "标签标题模板"
+
+# ==AUTO== Automatically translated
+msgid "Active Tab Title Template"
+msgstr "标题模板（活动标签）"
+
+# ==AUTO== Automatically translated
+msgid "Active Tab Foreground"
+msgstr "活动标签文本"
+
+# ==AUTO== Automatically translated
+msgid "Active Tab Background"
+msgstr "活动标签背景"
+
+# ==AUTO== Automatically translated
+msgid "Active Tab Font Style"
+msgstr "活动标签字体样式"
+
+# ==AUTO== Automatically translated
+msgid "Inactive Tab Foreground"
+msgstr "非活动标签文本"
+
+# ==AUTO== Automatically translated
+msgid "Inactive Tab Background"
+msgstr "非活动标签背景"
+
+# ==AUTO== Automatically translated
+msgid "Inactive Tab Font Style"
+msgstr "非活动标签字体样式"
+
+# ==AUTO== Automatically translated
+msgid "Tab Bar Background"
+msgstr "标签栏背景"
+
+# ==AUTO== Automatically translated
+msgid "Tab Bar Margin Color"
+msgstr "标签栏边距颜色"
+
+# ==AUTO== Automatically translated
+msgid "Color scheme"
+msgstr "配色方案"
+
+# ==AUTO== Automatically translated
+msgid "Foreground"
+msgstr "前景色"
+
+# ==AUTO== Automatically translated
+msgid "Background"
+msgstr "背景色"
+
+# ==AUTO== Automatically translated
+msgid "Background Opacity"
+msgstr "背景不透明度"
+
+# ==AUTO== Automatically translated
+msgid "Background Blur"
+msgstr "背景模糊"
+
+# ==AUTO== Automatically translated
+msgid "Transparent Background Colors"
+msgstr "透明背景色"
+
+# ==AUTO== Automatically translated
+msgid "Dynamic Background Opacity"
+msgstr "动态背景不透明度"
+
+# ==AUTO== Automatically translated
+msgid "Background Image"
+msgstr "背景图片"
+
+# ==AUTO== Automatically translated
+msgid "Background Image Layout"
+msgstr "背景图片布局"
+
+# ==AUTO== Automatically translated
+msgid "Background Image Linear"
+msgstr "图片线性插值"
+
+# ==AUTO== Automatically translated
+msgid "Background Tint"
+msgstr "背景色调"
+
+# ==AUTO== Automatically translated
+msgid "Background Tint Gaps"
+msgstr "背景间隙色调"
+
+# ==AUTO== Automatically translated
+msgid "Dim Opacity"
+msgstr "变暗不透明度"
+
+# ==AUTO== Automatically translated
+msgid "Selection Foreground"
+msgstr "选区文本颜色"
+
+# ==AUTO== Automatically translated
+msgid "Selection Background"
+msgstr "选区背景颜色"
+
+# ==AUTO== Automatically translated
+msgid "Palette Generate"
+msgstr "调色板生成"
+
+# ==AUTO== Automatically translated
+msgid "The color table"
+msgstr "色彩表"
+
+# ==AUTO== Automatically translated
+msgid "Black"
+msgstr "黑色"
+
+# ==AUTO== Automatically translated
+msgid "Bright Black"
+msgstr "亮黑色"
+
+# ==AUTO== Automatically translated
+msgid "Red"
+msgstr "红色"
+
+# ==AUTO== Automatically translated
+msgid "Bright Red"
+msgstr "亮红色"
+
+# ==AUTO== Automatically translated
+msgid "Green"
+msgstr "绿色"
+
+# ==AUTO== Automatically translated
+msgid "Bright Green"
+msgstr "亮绿色"
+
+# ==AUTO== Automatically translated
+msgid "Yellow"
+msgstr "黄色"
+
+# ==AUTO== Automatically translated
+msgid "Bright Yellow"
+msgstr "亮黄色"
+
+# ==AUTO== Automatically translated
+msgid "Blue"
+msgstr "蓝色"
+
+# ==AUTO== Automatically translated
+msgid "Bright Blue"
+msgstr "亮蓝色"
+
+# ==AUTO== Automatically translated
+msgid "Magenta"
+msgstr "品红色"
+
+# ==AUTO== Automatically translated
+msgid "Bright Magenta"
+msgstr "亮品红色"
+
+# ==AUTO== Automatically translated
+msgid "Cyan"
+msgstr "青色"
+
+# ==AUTO== Automatically translated
+msgid "Bright Cyan"
+msgstr "亮青色"
+
+# ==AUTO== Automatically translated
+msgid "White"
+msgstr "白色"
+
+# ==AUTO== Automatically translated
+msgid "Bright White"
+msgstr "亮白色"
+
+# ==AUTO== Automatically translated
+msgid "Mark1 Foreground"
+msgstr "标记 1 文本颜色"
+
+# ==AUTO== Automatically translated
+msgid "Mark1 Background"
+msgstr "标记 1 背景颜色"
+
+# ==AUTO== Automatically translated
+msgid "Mark2 Foreground"
+msgstr "标记 2 文本颜色"
+
+# ==AUTO== Automatically translated
+msgid "Mark2 Background"
+msgstr "标记 2 背景颜色"
+
+# ==AUTO== Automatically translated
+msgid "Mark3 Foreground"
+msgstr "标记 3 文本颜色"
+
+# ==AUTO== Automatically translated
+msgid "Mark3 Background"
+msgstr "标记 3 背景颜色"
+
+# ==AUTO== Automatically translated
+msgid "Wide gamut color formats"
+msgstr "广色域颜色格式"
+
+# ==AUTO== Automatically translated
+msgid "Advanced"
+msgstr "高级"
+
+# ==AUTO== Automatically translated
+msgid "Shell"
+msgstr "Shell"
+
+# ==AUTO== Automatically translated
+msgid "Editor"
+msgstr "编辑器"
+
+# ==AUTO== Automatically translated
+msgid "Close On Child Death"
+msgstr "子进程结束时关闭"
+
+# ==AUTO== Automatically translated
+msgid "Remote Control Password"
+msgstr "远程控制密码"
+
+# ==AUTO== Automatically translated
+msgid "Allow Remote Control"
+msgstr "允许远程控制"
+
+# ==AUTO== Automatically translated
+msgid "Listen On"
+msgstr "监听地址"
+
+# ==AUTO== Automatically translated
+msgid "Environment Variable"
+msgstr "环境变量"
+
+# ==AUTO== Automatically translated
+msgid "Custom Shaders"
+msgstr "自定义着色器"
+
+# ==AUTO== Automatically translated
+msgid "Filter Notification"
+msgstr "通知过滤器"
+
+# ==AUTO== Automatically translated
+msgid "Watcher"
+msgstr "监视程序"
+
+# ==AUTO== Automatically translated
+msgid "Exe Search Path"
+msgstr "可执行文件搜索路径"
+
+# ==AUTO== Automatically translated
+msgid "Update Check Interval"
+msgstr "更新检查间隔"
+
+# ==AUTO== Automatically translated
+msgid "Auto Reload Config"
+msgstr "自动重新加载配置"
+
+# ==AUTO== Automatically translated
+msgid "Startup Session"
+msgstr "启动会话"
+
+# ==AUTO== Automatically translated
+msgid "Clipboard Control"
+msgstr "剪贴板控制"
+
+# ==AUTO== Automatically translated
+msgid "Clipboard Max Size"
+msgstr "剪贴板最大大小"
+
+# ==AUTO== Automatically translated
+msgid "File Transfer Confirmation Bypass"
+msgstr "跳过文件传输确认"
+
+# ==AUTO== Automatically translated
+msgid "Allow Hyperlinks"
+msgstr "允许超链接"
+
+# ==AUTO== Automatically translated
+msgid "Shell Integration"
+msgstr "Shell 集成"
+
+# ==AUTO== Automatically translated
+msgid "Allow Cloning"
+msgstr "允许克隆"
+
+# ==AUTO== Automatically translated
+msgid "Clone Source Strategies"
+msgstr "克隆来源策略"
+
+# ==AUTO== Automatically translated
+msgid "Notify On Cmd Finish"
+msgstr "命令完成时通知"
+
+# ==AUTO== Automatically translated
+msgid "TERM"
+msgstr "TERM"
+
+# ==AUTO== Automatically translated
+msgid "Terminfo Type"
+msgstr "Terminfo 类型"
+
+# ==AUTO== Automatically translated
+msgid "Forward Stdio"
+msgstr "转发标准输入输出"
+
+# ==AUTO== Automatically translated
+msgid "Menu Map"
+msgstr "菜单映射"
+
+# ==AUTO== Automatically translated
+msgid "OS specific tweaks"
+msgstr "操作系统专属调整"
+
+# ==AUTO== Automatically translated
+msgid "Wayland Titlebar Color"
+msgstr "标题栏颜色（Wayland）"
+
+# ==AUTO== Automatically translated
+msgid "Macos Titlebar Color"
+msgstr "标题栏颜色（macOS）"
+
+# ==AUTO== Automatically translated
+msgid "Macos Option As Alt"
+msgstr "将 Option 键作为 Alt（macOS）"
+
+# ==AUTO== Automatically translated
+msgid "Macos Hide From Tasks"
+msgstr "从任务列表中隐藏（macOS）"
+
+# ==AUTO== Automatically translated
+msgid "Macos Quit When Last Window Closed"
+msgstr "关闭最后一个窗口时退出（macOS）"
+
+# ==AUTO== Automatically translated
+msgid "Macos Window Resizable"
+msgstr "窗口可调整大小（macOS）"
+
+# ==AUTO== Automatically translated
+msgid "Macos Thicken Font"
+msgstr "加粗字体（macOS）"
+
+# ==AUTO== Automatically translated
+msgid "Macos Traditional Fullscreen"
+msgstr "传统全屏模式（macOS）"
+
+# ==AUTO== Automatically translated
+msgid "Macos Fullscreen Ignore Safe Area Insets"
+msgstr "全屏时忽略安全区域（macOS）"
+
+# ==AUTO== Automatically translated
+msgid "Macos Use Physical Screen Frame"
+msgstr "使用物理屏幕边框（macOS）"
+
+# ==AUTO== Automatically translated
+msgid "Macos NS Window Layer"
+msgstr "NSWindow 层级（macOS）"
+
+# ==AUTO== Automatically translated
+msgid "Macos Show Window Title In"
+msgstr "窗口标题显示位置（macOS）"
+
+# ==AUTO== Automatically translated
+msgid "Macos Menubar Title Max Length"
+msgstr "菜单栏标题最大长度"
+
+# ==AUTO== Automatically translated
+msgid "Macos Custom Beam Cursor"
+msgstr "自定义竖线光标（macOS）"
+
+# ==AUTO== Automatically translated
+msgid "Macos Colorspace"
+msgstr "色彩空间（macOS）"
+
+# ==AUTO== Automatically translated
+msgid "Linux Display Server"
+msgstr "显示服务器（Linux）"
+
+# ==AUTO== Automatically translated
+msgid "Wayland Enable IME"
+msgstr "启用输入法（Wayland）"
+
+# ==AUTO== Automatically translated
+msgid "Keyboard shortcuts"
+msgstr "键盘快捷键"
+
+# ==AUTO== Automatically translated
+msgid "Kitty Mod"
+msgstr "kitty 修饰键"
+
+# ==AUTO== Automatically translated
+msgid "Remap Modifiers"
+msgstr "重新映射修饰键"
+
+# ==AUTO== Automatically translated
+msgid "Clear All Shortcuts"
+msgstr "清除所有快捷键"
+
+# ==AUTO== Automatically translated
+msgid "Map Timeout"
+msgstr "组合键超时"
+
+# ==AUTO== Automatically translated
+msgid "Action Alias"
+msgstr "操作别名"
+
+# ==AUTO== Automatically translated
+msgid "Kitten Alias"
+msgstr "Kitten 别名"
+
+# ==AUTO== Automatically translated
+msgid "Clipboard"
+msgstr "剪贴板"
+
+# ==AUTO== Automatically translated
+msgid "Scrolling"
+msgstr "滚动"
+
+# ==AUTO== Automatically translated
+msgid "Window management"
+msgstr "窗口管理"
+
+# ==AUTO== Automatically translated
+msgid "Tab management"
+msgstr "标签管理"
+
+# ==AUTO== Automatically translated
+msgid "Layout management"
+msgstr "布局管理"
+
+# ==AUTO== Automatically translated
+msgid "Font sizes"
+msgstr "字号"
+
+# ==AUTO== Automatically translated
+msgid "Select and act on visible text"
+msgstr "选择并操作可见文本"
+
+# ==AUTO== Automatically translated
+msgid "Miscellaneous"
+msgstr "杂项"

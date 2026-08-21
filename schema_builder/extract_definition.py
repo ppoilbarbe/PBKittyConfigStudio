@@ -18,6 +18,12 @@ to be edited individually) are skipped too: they'd otherwise dominate the
 skeleton with entries no one curates by hand. ``MultiOption`` items have no
 such per-option flag and are always kept (there are only 12 of them and all
 are legitimate user-facing settings).
+
+The returned skeleton carries a top-level ``information`` section (sibling
+of ``groups``) reporting how many ``Option``/``MultiOption`` parameters
+kitty declares in total (kept + ignored) and the names of the ones skipped
+for being undocumented — key/mouse bindings aren't parameters and are never
+counted there.
 """
 
 from __future__ import annotations
@@ -65,6 +71,29 @@ def _is_kept_option(it: Any) -> bool:
     return False
 
 
+def _walk_parameters(group: Group) -> tuple[list[str], list[str]]:
+    """Recursively collect the names of every ``Option``/``MultiOption`` in
+    *group* and its subgroups, split into (kept, ignored).
+
+    "Ignored" here means specifically an undocumented ``Option`` (kitty
+    provides no such per-item flag for key/mouse bindings, which aren't
+    parameters at all and are never counted here — see the module
+    docstring).
+    """
+    kept: list[str] = []
+    ignored: list[str] = []
+    for it in group.items:
+        if isinstance(it, Group):
+            sub_kept, sub_ignored = _walk_parameters(it)
+            kept.extend(sub_kept)
+            ignored.extend(sub_ignored)
+        elif isinstance(it, MultiOption):
+            kept.append(it.name)
+        elif isinstance(it, Option):
+            (kept if it.documented else ignored).append(it.name)
+    return kept, ignored
+
+
 def _group_dict(group: Group) -> dict[str, Any]:
     options = [_option_dict(it) for it in group.items if _is_kept_option(it)]
     subgroups = [_group_dict(it) for it in group.items if isinstance(it, Group)]
@@ -87,8 +116,19 @@ def build_skeleton(definition: Any) -> dict[str, Any]:
     """Return a JSON-serializable skeleton of *definition* (a kitty
     ``kitty.conf.types.Definition``, e.g. ``kitty.options.definition.definition``).
     """
+    root_groups = [g for g in definition.root_group.items if isinstance(g, Group)]
+
+    kept_names: list[str] = []
+    ignored_names: list[str] = []
+    for g in root_groups:
+        kept, ignored = _walk_parameters(g)
+        kept_names.extend(kept)
+        ignored_names.extend(ignored)
+
     return {
-        "groups": [
-            _group_dict(g) for g in definition.root_group.items if isinstance(g, Group)
-        ],
+        "information": {
+            "total_parameters_detected": len(kept_names) + len(ignored_names),
+            "ignored_parameters": sorted(ignored_names),
+        },
+        "groups": [_group_dict(g) for g in root_groups],
     }

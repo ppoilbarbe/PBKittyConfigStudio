@@ -45,6 +45,21 @@ make kitty-schema-skeleton
 before overwriting it. See `schema_builder/README.md` for the build details
 (why kitty needs to be compiled, the Go/pixi setup, platform notes).
 
+### The `information` section
+
+`schema.json` has a top-level `information` object, a sibling of `groups`,
+always regenerated fresh from kitty (never curator-owned, no merging
+needed — `merge_schema.py` passes it through as-is):
+
+- **`total_parameters_detected`** — how many `Option`/`MultiOption`
+  parameters kitty declares in total, kept ones plus ignored ones. Key/mouse
+  bindings aren't parameters and are never counted here (see the schema
+  pipeline diagram above).
+- **`ignored_parameters`** — the (sorted) names of every `Option` skipped
+  for being undocumented (`documented=False` — e.g. the 240
+  `color16`..`color255` slots). A `MultiOption` has no such per-item flag
+  and is always kept, so it never appears here.
+
 ### What's regenerated vs. what's curated
 
 Every field kitty itself declares is refreshed on every run: `name`,
@@ -223,6 +238,28 @@ directives, `include` lines) is left untouched.
   order they appear in `schema.json` — the same order `schema_builder`
   wrote them in, which itself mirrors kitty's own `definition.root_group`
   order.
+- **Bare, valueless marker lines**: kitty's own generated example config
+  marks a setting with no meaningful default to show as just `# key`, no
+  value at all — the real example lives separately, in `#:`-prefixed
+  documentation lines (e.g. `# symbol_map` followed by
+  `#: E.g. symbol_map U+E0A0-U+E0A3,U+E0C0-U+E0C7 PowerlineSymbols`). The
+  line-locating regexes treat the value as optional for exactly this
+  reason — a version that required at least one value after the key never
+  matched this shape, so saving such a setting appended it at the end of
+  the file instead of replacing the marker in place. See
+  `tests/fixtures/README.md`.
+
+### Testing against a real kitty.conf
+
+`tests/fixtures/kitty_default.conf` is a frozen, byte-for-byte snapshot of
+kitty's real generated example configuration (see
+`tests/fixtures/README.md`) — used by `test_kitty_conf.py` to exercise
+`parse_config()`/`apply_settings()` against realistic content no
+hand-written snippet reliably covers (mixed active/commented/bare-marker/
+`#:`-documentation lines). It's a static asset, refreshed manually and
+deliberately, not regenerated in CI — doing so would need a real,
+launchable `kitty` binary there, which every other test in this file
+(mocked `subprocess.Popen`/`.run()`) is careful to avoid needing.
 
 ### Restoring kitty's default configuration
 

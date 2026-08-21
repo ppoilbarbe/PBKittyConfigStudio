@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import pytest
+from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QMenu, QMessageBox
 
 from pb_kitty_config_studio.config import SchemaNotCuratedError
@@ -81,6 +82,12 @@ def window(qtbot, monkeypatch, schema, tmp_path):
     return win
 
 
+def _category_item(window, name: str):
+    """Look up a sidebar tree item by its schema group ``name`` — positional
+    indices aren't stable now that subgroups add child nodes."""
+    return next(item for item, g in window._sidebar_categories if g["name"] == name)
+
+
 # -- module-level helpers --------------------------------------------------
 
 
@@ -110,7 +117,10 @@ def test_searchable_text_includes_key_and_lowercased_label():
 
 
 def test_window_builds_a_sidebar_entry_per_category(window):
-    labels = [window._sidebar.item(i).text() for i in range(window._sidebar.count())]
+    labels = [
+        window._sidebar.topLevelItem(i).text(0)
+        for i in range(window._sidebar.topLevelItemCount())
+    ]
     assert any("Fonts" in label for label in labels)
     assert any("Empty" in label for label in labels)
 
@@ -119,28 +129,63 @@ def test_window_creates_a_row_per_setting_including_subgroups(window):
     assert set(window._rows) == {"font_size", "bold_font"}
 
 
+def test_non_empty_subgroup_becomes_a_child_node_with_its_own_page(window):
+    fonts_item = _category_item(window, "fonts")
+    assert fonts_item.childCount() == 1
+    sub_item = fonts_item.child(0)
+    assert sub_item.text(0) == "Font extras"
+
+    # Its own page holds only its own setting — not folded into the
+    # parent's, which is exactly what keeps a big subgroup from turning the
+    # parent category into one giant scrolling page.
+    window._sidebar.setCurrentItem(sub_item)
+    assert window._rows["bold_font"].isVisible()
+    assert not window._rows["font_size"].isVisible()
+
+
+def test_empty_subgroup_gets_no_tree_node(window):
+    fonts_item = _category_item(window, "fonts")
+    child_titles = [fonts_item.child(i).text(0) for i in range(fonts_item.childCount())]
+    assert "Unused subgroup" not in child_titles
+
+
+def test_category_without_subgroups_has_no_child_nodes(window):
+    assert _category_item(window, "empty").childCount() == 0
+
+
+def test_on_category_changed_switches_page(window):
+    sub_item = _category_item(window, "fonts.sub")
+    expected_index = sub_item.data(0, Qt.ItemDataRole.UserRole + 1)
+
+    window._on_category_changed(sub_item, None)
+    assert window._pages.currentIndex() == expected_index
+
+    window._on_category_changed(None, sub_item)
+    assert window._pages.currentIndex() == expected_index  # unchanged for None
+
+
 # -- search ---------------------------------------------------------------
 
 
 def test_search_hides_non_matching_rows_and_categories(window):
     window._search_edit.setText("font_size")
     assert window._rows["font_size"].isVisible()
-    assert not window._rows["bold_font"].isVisible()
-    empty_item = window._sidebar_categories[1][0]
-    assert empty_item.isHidden()
+    assert window._rows["bold_font"].isHidden()
+    assert _category_item(window, "fonts.sub").isHidden()
+    assert _category_item(window, "empty").isHidden()
 
 
 def test_search_moves_selection_away_from_a_category_hidden_by_the_search(window):
-    window._sidebar.setCurrentRow(1)  # "Empty" category has no settings at all
+    window._sidebar.setCurrentItem(_category_item(window, "empty"))
     window._search_edit.setText("font_size")
-    assert window._sidebar.currentRow() == 0  # jumps back to "Fonts"
+    assert window._sidebar.currentItem() is _category_item(window, "fonts")
 
 
 def test_search_clearing_shows_everything_again(window):
     window._search_edit.setText("font_size")
     window._search_edit.setText("")
     assert window._rows["font_size"].isVisible()
-    assert window._rows["bold_font"].isVisible()
+    assert not window._rows["bold_font"].isHidden()
 
 
 # -- config loading ---------------------------------------------------------
@@ -173,6 +218,16 @@ def test_reset_button_restores_default_value(window):
     row._reset_to_default()
     assert row.widget.value() == "11.00"
     assert not row._reset_button.isVisible()
+
+
+def test_revert_button_restores_saved_value(window):
+    row = window._rows["font_size"]
+    assert not row._revert_button.isVisible()
+    row.set_value("20.0")
+    assert row._revert_button.isVisible()
+    row._revert_to_saved()
+    assert row.widget.value() == "11.00"
+    assert not row._revert_button.isVisible()
 
 
 def test_status_badge_reflects_default_vs_modified(window):
@@ -238,6 +293,18 @@ def test_save_as_updates_config_path_and_writes_file(window, monkeypatch, tmp_pa
     assert window._config_path == new_path
     assert new_path.is_file()
     assert window._file_path_label.text() == str(new_path)
+
+
+def test_save_marks_current_values_as_the_new_saved_value(window, monkeypatch):
+    monkeypatch.setattr(mw.kitty_conf, "reload_kitty", lambda: True)
+    row = window._rows["font_size"]
+    row.set_value("20.0")
+    assert row._revert_button.isVisible()
+    window._on_save()
+    assert not row._revert_button.isVisible()
+    row.set_value("30.0")
+    row._revert_to_saved()
+    assert row.widget.value() == "20.00"
 
 
 def test_save_as_cancelled_leaves_config_path_unchanged(window, monkeypatch):
@@ -393,13 +460,6 @@ def test_language_menu_action_persists_override(window, monkeypatch):
     next(a for a in menu.actions() if a.text() == "Français").trigger()
 
     assert calls == ["fr"]
-
-
-def test_on_category_changed_switches_page(window):
-    window._on_category_changed(1)
-    assert window._pages.currentIndex() == 1
-    window._on_category_changed(-1)
-    assert window._pages.currentIndex() == 1  # unchanged for a negative row
 
 
 # -- try_load_main_window ------------------------------------------------

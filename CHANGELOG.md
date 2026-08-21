@@ -5,6 +5,65 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.0] - 2026-08-21
+
+### Added
+
+- German, Spanish, Italian, Russian, Vietnamese and Simplified Chinese
+  translations (`de`, `es`, `it`, `ru`, `vi`, `zh_CN`), alongside the
+  existing English and French catalogues. Every translated string is
+  tagged `# ==AUTO== Automatically translated` pending human review (see
+  `CLAUDE.md`'s new "I18n" section); `grep -r "==AUTO=="` lists what's
+  still pending.
+- Per-row "revert to saved value" button (`previous.svg`, next to the
+  existing "reset to default" one): restores just that setting to the
+  value currently on disk, without rereading the whole file and losing
+  other unsaved edits (`core/kitty_conf.py:values_equal()`,
+  `ui/main_window.py:_SettingRow`).
+- `config/schema.json` now has a top-level `information` section (sibling
+  of `groups`), always regenerated fresh from kitty by
+  `schema_builder/extract_definition.py`: `total_parameters_detected` (every
+  `Option`/`MultiOption` kitty declares, kept + ignored) and
+  `ignored_parameters` (the names of the undocumented `Option`s skipped,
+  e.g. the 240 `color16`..`color255` slots). See `CODING.md`.
+- The sidebar is now a tree instead of a flat category list: a subgroup
+  (e.g. "Color scheme"'s color table, "Mouse"'s mouse actions) is a child
+  node with its own settings page, rather than being folded into its
+  parent's page as an inline section. A category with a large subgroup no
+  longer turns into one giant scrolling page burying that subgroup's
+  settings far below the fold — each is now a direct, one-click sidebar
+  destination.
+- `tests/fixtures/kitty_default.conf`: a frozen, real snapshot of kitty's
+  own generated example configuration, used to test
+  `parse_config()`/`apply_settings()` against realistic content (mixed
+  active/commented/bare-marker/`#:`-documentation lines) instead of only
+  hand-written snippets — a static asset, not regenerated in CI. See
+  `tests/fixtures/README.md` and `CODING.md`.
+
+### Changed
+
+- Reworded the French about-dialog credits line, which repeated "kitty"
+  twice and read awkwardly ("... l'équipe de développement de kitty pour
+  le terminal kitty ...").
+
+### Fixed
+
+- `language_name` for the English catalogue was left as the literal
+  string `"language_name"` instead of `"English"`, so the language
+  selector showed the raw code `en` instead of a name like every other
+  language.
+- A setting whose only existing line was a bare `# key` marker with no
+  value at all (kitty's own generated example config writes these for
+  settings with no meaningful default to show, e.g. `# symbol_map`, `# env`
+  — 14 such settings in total) was written at the *end* of the file
+  instead of replacing that marker in place: the regex locating the line
+  to rewrite required at least one value after the key, so it never
+  matched a bare marker (`core/kitty_conf.py:_line_regex_for()` /
+  `_all_lines_regex_for()`).
+- `pyproject.toml`'s `[project.urls]` pointed `Homepage` at kitty's own
+  repository instead of this project's (copy-paste leftover) — PyPI showed
+  the wrong project link. Added `Repository`/`Issues` alongside it.
+
 ## [0.1.1] - 2026-08-21
 
 ### Fixed
