@@ -80,6 +80,24 @@ _datas += [
 _windows_icon = "src/pb_kitty_config_studio/resources/pbkittyconfigstudio.ico"
 _macos_icon = "src/pb_kitty_config_studio/resources/pbkittyconfigstudio.icns"
 
+# On Linux, PyInstaller's automatic shared-library resolution for the
+# `_ssl`/`_hashlib` extensions has been observed to pick up the *system*
+# libssl.so.3/libcrypto.so.3 (e.g. /usr/lib/x86_64-linux-gnu, registered in
+# ldconfig's cache) instead of the pixi/conda environment's own copy that
+# Python was actually built against (only reachable via `_ssl`'s RPATH, not
+# ldconfig) — silently bundling an older OpenSSL that's missing symbol
+# versions the extension needs, breaking every HTTPS request (urllib falls
+# back to "unknown url type: https" once `import ssl` fails). Force the
+# environment's own libraries in explicitly so they take precedence.
+_binaries = []
+if sys.platform == "linux":
+    _conda_lib_dir = Path(sys.base_prefix) / "lib"
+    _binaries = [
+        (str(_conda_lib_dir / name), ".")
+        for name in ("libssl.so.3", "libcrypto.so.3")
+        if (_conda_lib_dir / name).is_file()
+    ]
+
 # ---------------------------------------------------------------------------
 # Analysis
 # ---------------------------------------------------------------------------
@@ -90,6 +108,7 @@ a = Analysis(
     # tree even without an editable install in the build environment.
     pathex=["src"],
     datas=_datas,
+    binaries=_binaries,
     hiddenimports=[],
     hookspath=[],
     excludes=["tkinter", "unittest"],

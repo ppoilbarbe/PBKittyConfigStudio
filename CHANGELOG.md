@@ -5,6 +5,21 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.1] - 2026-08-21
+
+### Fixed
+
+- PyInstaller Linux build: `--auto-update` (and any other HTTPS request)
+  failed with `error: could not reach GitHub: <urlopen error unknown url
+  type: https>`. PyInstaller's automatic shared-library resolution picked
+  up the *system* `libssl.so.3`/`libcrypto.so.3` (registered in ldconfig's
+  cache) instead of the pixi/conda environment's own copy that Python's
+  `_ssl` extension was actually built against (only reachable via its
+  RPATH) — silently bundling an older OpenSSL missing symbol versions
+  `_ssl` needs, which made `import ssl` fail and left `urllib` with no
+  HTTPS support at all. `PBKittyConfigStudio.spec` now force-includes the
+  environment's own `libssl.so.3`/`libcrypto.so.3` explicitly on Linux.
+
 ## [0.1.0] - 2026-08-21
 
 ### Added
