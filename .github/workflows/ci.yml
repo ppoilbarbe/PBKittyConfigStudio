@@ -109,7 +109,7 @@ jobs:
         with:
           # One artifact per runner; merged in the release job.
           name: build-${{ runner.os }}
-          path: dist/PBKittyConfigStudio-*
+          path: dist/pbkittyconfigstudio-*
           if-no-files-found: error
 
   # ── GitHub release ───────────────────────────────────────────────────────────
@@ -141,5 +141,5 @@ jobs:
         uses: softprops/action-gh-release@v3
         with:
           body: ${{ steps.changelog.outputs.body }}
-          files: dist/PBKittyConfigStudio-*
+          files: dist/pbkittyconfigstudio-*
           fail_on_unmatched_files: true

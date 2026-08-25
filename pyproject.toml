@@ -91,11 +91,14 @@ channels  = ["conda-forge"]
 platforms = ["linux-64", "osx-64", "osx-arm64", "win-64"]
 
 [tool.pixi.dependencies]
-python       = "3.12.*"
-pyside6      = "*"
-pytest       = "*"
-pytest-qt    = "*"
-pytest-cov   = "*"
+python                 = "3.12.*"
+pyside6                = "*"
+# Bundled into PyInstaller builds for identical, portable font rendering
+# across machines — see hooks/pyi_rth_fonts.py and PBKittyConfigStudio.spec.
+fonts-conda-ecosystem  = "*"
+pytest                 = "*"
+pytest-qt              = "*"
+pytest-cov             = "*"
 ruff         = "*"
 pre-commit   = "*"
 babel        = "*"

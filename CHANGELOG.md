@@ -5,6 +5,30 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+
+- PyInstaller executable and source-archive names are now lowercase
+  (`pbkittyconfigstudio-<version>-<os>-<arch>`), for consistency with the
+  other PB* tools — previously `PBKittyConfigStudio-…`. `--auto-update`
+  looks up release assets under the new prefix first, falling back to the
+  old `PBKittyConfigStudio-` prefix so a pre-rename install can still find
+  and download its update.
+
+### Fixed
+
+- Linux PyInstaller builds: bundled fonts were resolved through a
+  fontconfig config file containing absolute paths hardcoded to the build
+  machine's environment, which don't exist on the target machine —
+  fontconfig failed to find its config there and Qt fell back to an
+  illegible default font. Fonts are now registered directly with
+  `QFontDatabase.addApplicationFont` (bypassing fontconfig entirely), with
+  the application font forced to Ubuntu; a PyInstaller runtime hook
+  (`hooks/pyi_rth_fonts.py`) also regenerates a portable `fonts.conf` at
+  startup so other rendering settings (anti-aliasing, hinting, …) are still
+  inherited from the target system.
+
 ## [0.2.0] - 2026-08-21
 
 ### Added

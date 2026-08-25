@@ -89,11 +89,11 @@ def test_find_asset_matches_name_prefix_and_suffix():
     release = {
         "assets": [
             {
-                "name": "PBKittyConfigStudio-1.2.3-linux-x86_64",
+                "name": "pbkittyconfigstudio-1.2.3-linux-x86_64",
                 "browser_download_url": "u1",
             },
             {
-                "name": "PBKittyConfigStudio-1.2.3-macos-arm64.zip",
+                "name": "pbkittyconfigstudio-1.2.3-macos-arm64.zip",
                 "browser_download_url": "u2",
             },
         ]
@@ -104,6 +104,38 @@ def test_find_asset_matches_name_prefix_and_suffix():
 
 def test_find_asset_returns_none_when_no_match():
     assert _find_asset({"assets": []}, "-linux-x86_64") is None
+
+
+def test_find_asset_falls_back_to_legacy_pascalcase_prefix():
+    # Older releases published assets under the original PascalCase name;
+    # a pre-rename install must still be able to find its update.
+    release = {
+        "assets": [
+            {
+                "name": "PBKittyConfigStudio-1.2.3-linux-x86_64",
+                "browser_download_url": "u1",
+            },
+        ]
+    }
+    asset = _find_asset(release, "-linux-x86_64")
+    assert asset["browser_download_url"] == "u1"
+
+
+def test_find_asset_prefers_current_prefix_over_legacy_one():
+    release = {
+        "assets": [
+            {
+                "name": "PBKittyConfigStudio-1.2.3-linux-x86_64",
+                "browser_download_url": "legacy",
+            },
+            {
+                "name": "pbkittyconfigstudio-1.2.3-linux-x86_64",
+                "browser_download_url": "current",
+            },
+        ]
+    }
+    asset = _find_asset(release, "-linux-x86_64")
+    assert asset["browser_download_url"] == "current"
 
 
 # -- _fetch_latest_release / _download -----------------------------------------

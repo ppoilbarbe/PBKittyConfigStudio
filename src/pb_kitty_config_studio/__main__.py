@@ -123,6 +123,41 @@ def main() -> None:
     _run_gui(ns)  # pragma: no cover — see _run_gui's docstring/comment
 
 
+def _load_bundled_fonts(app: object) -> None:  # pragma: no cover
+    """Register bundled fonts into Qt's font database (frozen builds only).
+
+    In a PyInstaller onefile build, fontconfig uses paths hardcoded at build
+    time that don't exist on the target machine.  QFontDatabase.addApplicationFont
+    bypasses fontconfig entirely and guarantees that the bundled fonts (Ubuntu,
+    DejaVu, …) are available regardless of the host fontconfig configuration.
+    """
+    if not getattr(sys, "frozen", False):
+        return
+
+    from PySide6.QtGui import QFont, QFontDatabase
+
+    fonts_dir = Path(sys._MEIPASS) / "fonts"  # type: ignore[attr-defined]
+    if not fonts_dir.is_dir():
+        return
+
+    loaded: set[str] = set()
+    for ttf in sorted(fonts_dir.glob("*.ttf")):
+        fid = QFontDatabase.addApplicationFont(str(ttf))
+        if fid >= 0:
+            loaded.update(QFontDatabase.applicationFontFamilies(fid))
+
+    # Set Ubuntu as the default application font so the bundle renders
+    # consistently on any machine, regardless of whether fontconfig finds
+    # the system config.  The bundled libfontconfig.so has its default config
+    # path hardcoded to the build machine's conda prefix, which does not exist
+    # on target machines, so font selection cannot rely on fontconfig.
+    if "Ubuntu" in loaded:
+        current = app.font()  # type: ignore[union-attr]
+        app.setFont(  # type: ignore[union-attr]
+            QFont("Ubuntu", current.pointSize() if current.pointSize() > 0 else 10)
+        )
+
+
 def _run_gui(ns: argparse.Namespace) -> None:  # pragma: no cover
     # Real Qt bootstrap: creates the process's one-and-only QApplication and
     # runs its event loop. Not unit-testable — PySide6 raises ("libshiboken:
@@ -141,6 +176,7 @@ def _run_gui(ns: argparse.Namespace) -> None:  # pragma: no cover
     # which would let Qt's own permissive C++ parser silently absorb or
     # ignore anything argparse didn't already recognize above.
     app = QApplication([sys.argv[0]] + ns.qt_args)
+    _load_bundled_fonts(app)
     app.setApplicationName("PBKittyConfigStudio")
     app.setApplicationVersion(__version__)
     app.setOrganizationName("cardolan")

@@ -4,9 +4,9 @@
 The output name embeds the version and the target platform so that builds
 for different systems can coexist in the same directory:
 
-  Linux   → dist/PBKittyConfigStudio-<version>-linux-x86_64
-  Windows → dist/PBKittyConfigStudio-<version>-windows-x86_64.exe
-  macOS   → dist/PBKittyConfigStudio-<version>-macos-arm64.app
+  Linux   → dist/pbkittyconfigstudio-<version>-linux-x86_64
+  Windows → dist/pbkittyconfigstudio-<version>-windows-x86_64.exe
+  macOS   → dist/pbkittyconfigstudio-<version>-macos-arm64.app
 
 Build with:  make dist
 """
@@ -49,7 +49,7 @@ elif sys.platform == "darwin":
 else:
     _os = sys.platform
 
-_artifact_name = f"PBKittyConfigStudio-{_version}-{_os}-{_arch}"
+_artifact_name = f"pbkittyconfigstudio-{_version}-{_os}-{_arch}"
 
 # ---------------------------------------------------------------------------
 # Data files to bundle
@@ -98,6 +98,14 @@ if sys.platform == "linux":
         if (_conda_lib_dir / name).is_file()
     ]
 
+# Conda fonts: bundled to guarantee identical rendering across machines.
+# On Linux, fontconfig resolves fonts via absolute paths written into fonts.conf
+# at build time; those paths do not exist on the target machine.
+# The runtime hook hooks/pyi_rth_fonts.py generates a portable fonts.conf at startup.
+_conda_fonts = Path(sys.base_prefix) / "fonts"
+if _conda_fonts.is_dir():
+    _datas += [(str(_conda_fonts), "fonts")]
+
 # ---------------------------------------------------------------------------
 # Analysis
 # ---------------------------------------------------------------------------
@@ -111,6 +119,7 @@ a = Analysis(
     binaries=_binaries,
     hiddenimports=[],
     hookspath=[],
+    runtime_hooks=["hooks/pyi_rth_fonts.py"],
     excludes=["tkinter", "unittest"],
     noarchive=False,
 )

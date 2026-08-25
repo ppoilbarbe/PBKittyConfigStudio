@@ -189,11 +189,21 @@ def _fetch_latest_release() -> dict:
         return json.load(resp)
 
 
+# Release assets were originally named with the PascalCase project name
+# ("PBKittyConfigStudio-…"); the executable (and its asset prefix) was later
+# renamed to lowercase for consistency with the other PB* tools. Try the
+# current prefix first, falling back to the old one so updating from a
+# pre-rename install still finds a matching asset.
+_ASSET_PREFIXES = ("pbkittyconfigstudio-", "PBKittyConfigStudio-")
+
+
 def _find_asset(release: dict, suffix: str) -> dict | None:
-    for asset in release.get("assets", []):
-        name = asset.get("name", "")
-        if name.startswith("PBKittyConfigStudio-") and name.endswith(suffix):
-            return asset
+    assets = release.get("assets", [])
+    for prefix in _ASSET_PREFIXES:
+        for asset in assets:
+            name = asset.get("name", "")
+            if name.startswith(prefix) and name.endswith(suffix):
+                return asset
     return None
 
 

@@ -135,9 +135,9 @@ update-icons: ## Sync app icons (.svg/.png/.ico/.icns) from PBIcons
 # PyInstaller builds natively: run this target on the target OS.
 # Version comes from the exact git tag when HEAD is tagged and the tree is
 # clean; otherwise "dev". Output in dist/:
-#   Linux   → dist/PBKittyConfigStudio-<ver>-linux-x86_64
-#   Windows → dist/PBKittyConfigStudio-<ver>-windows-x86_64.exe
-#   macOS   → dist/PBKittyConfigStudio-<ver>-macos-arm64  (.app bundle)
+#   Linux   → dist/pbkittyconfigstudio-<ver>-linux-x86_64
+#   Windows → dist/pbkittyconfigstudio-<ver>-windows-x86_64.exe
+#   macOS   → dist/pbkittyconfigstudio-<ver>-macos-arm64  (.app bundle)
 dist: translate ## Build a standalone executable for the current platform
 	@ver=$$(bash tools/git_version.sh); \
 	printf "$(C)PyInstaller — version: $$ver  platform: $$($(CONDA_RUN) python -c 'import sys; print(sys.platform)')$(R)\n"; \
@@ -147,12 +147,12 @@ dist: translate ## Build a standalone executable for the current platform
 	    PBKittyConfigStudio.spec
 	@printf "$(G)Done.$(R) Executable in $(Y)dist/$(R)\n"
 
-srcdist: ## Build a source archive (dist/PBKittyConfigStudio-<ver>-src.tar.gz) via git archive
+srcdist: ## Build a source archive (dist/pbkittyconfigstudio-<ver>-src.tar.gz) via git archive
 	@ver=$$(bash tools/git_version.sh); \
-	out="dist/PBKittyConfigStudio-$$ver-src.tar.gz"; \
+	out="dist/pbkittyconfigstudio-$$ver-src.tar.gz"; \
 	printf "$(C)Source archive — version: $$ver$(R)\n"; \
 	mkdir -p dist; \
-	git archive --format=tar.gz --prefix="PBKittyConfigStudio-$$ver/" HEAD -o "$$out"; \
+	git archive --format=tar.gz --prefix="pbkittyconfigstudio-$$ver/" HEAD -o "$$out"; \
 	printf "$(G)Done.$(R) Archive: $(Y)$$out$(R)\n"
 
 # ── PyPI ──────────────────────────────────────────────────────────────────────
