@@ -243,12 +243,24 @@ def reload_kitty() -> bool:
     Returns True if the signal command ran without error. Failure (e.g. no
     kitty running, or ``pkill`` missing on this platform) is not fatal —
     the config file has already been saved either way.
+
+    ``-x`` requires an *exact* match of the process name: without it,
+    ``pkill``'s default substring match against ``kitty`` also matches our
+    own process — a PyInstaller build's process name is its executable name
+    truncated to 15 characters, and ``pbkittyconfigstudio`` truncates to
+    ``pbkittyconfigst``, which itself contains ``kitty``. SIGUSR1's default
+    disposition is to terminate the process, so without ``-x`` this call
+    kills PBKittyConfigStudio itself instead of (or as well as) reloading
+    kitty.
     """
     if os.name == "nt":
         return False
     try:
         subprocess.run(
-            ["pkill", "-USR1", "kitty"], check=True, capture_output=True, timeout=5
+            ["pkill", "-USR1", "-x", "kitty"],
+            check=True,
+            capture_output=True,
+            timeout=5,
         )
         return True
     except (subprocess.SubprocessError, FileNotFoundError, OSError) as exc:

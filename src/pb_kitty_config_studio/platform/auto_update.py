@@ -16,6 +16,7 @@ import json
 import os
 import platform
 import shutil
+import ssl
 import sys
 import tempfile
 import urllib.error
@@ -181,20 +182,43 @@ def _updater_for_platform() -> _BaseUpdater:
 # ---------------------------------------------------------------------------
 
 
+def _ssl_context() -> ssl.SSLContext | None:
+    """Pin certificate verification to the bundled CA bundle when frozen.
+
+    A frozen executable's default CA bundle path
+    (``ssl.get_default_verify_paths().cafile``) is hardcoded at OpenSSL
+    compile time into the build machine's conda environment (e.g.
+    ``.../envs/default/ssl/cert.pem``); that path doesn't exist on any other
+    machine, and without ``SSL_CERT_FILE``/``SSL_CERT_DIR`` set there either,
+    certificate verification has nothing to validate against and fails.
+    certifi's ``cacert.pem`` is bundled as a data file (see
+    ``PBKittyConfigStudio.spec``) so verification works regardless of the
+    target machine's own CA store. Returns None outside a frozen build (or if
+    the bundle is missing), letting ``urlopen`` fall back to its own default.
+    """
+    if not getattr(sys, "frozen", False):
+        return None
+    cafile = Path(getattr(sys, "_MEIPASS", "")) / "cacert.pem"
+    if not cafile.is_file():
+        return None
+    return ssl.create_default_context(cafile=str(cafile))
+
+
 def _fetch_latest_release() -> dict:
     req = urllib.request.Request(
         _API_URL, headers={"Accept": "application/vnd.github+json"}
     )
-    with urllib.request.urlopen(req, timeout=_TIMEOUT) as resp:  # noqa: S310
+    with urllib.request.urlopen(  # noqa: S310
+        req, timeout=_TIMEOUT, context=_ssl_context()
+    ) as resp:
         return json.load(resp)
 
 
-# Release assets were originally named with the PascalCase project name
-# ("PBKittyConfigStudio-…"); the executable (and its asset prefix) was later
-# renamed to lowercase for consistency with the other PB* tools. Try the
-# current prefix first, falling back to the old one so updating from a
-# pre-rename install still finds a matching asset.
-_ASSET_PREFIXES = ("pbkittyconfigstudio-", "PBKittyConfigStudio-")
+# Tried in order against release asset names. A list (rather than a single
+# prefix) so a future rename can add its new prefix ahead of this one without
+# breaking updates for installs still running the older name — see
+# PBKittyConfigStudio.spec for how the current prefix is derived.
+_ASSET_PREFIXES = ("pbkittyconfigstudio-",)
 
 
 def _find_asset(release: dict, suffix: str) -> dict | None:
@@ -210,7 +234,9 @@ def _find_asset(release: dict, suffix: str) -> dict | None:
 def _download(url: str, dest: Path) -> None:
     req = urllib.request.Request(url, headers={"Accept": "application/octet-stream"})
     with (
-        urllib.request.urlopen(req, timeout=_TIMEOUT) as resp,  # noqa: S310
+        urllib.request.urlopen(  # noqa: S310
+            req, timeout=_TIMEOUT, context=_ssl_context()
+        ) as resp,
         open(dest, "wb") as f,
     ):
         shutil.copyfileobj(resp, f)

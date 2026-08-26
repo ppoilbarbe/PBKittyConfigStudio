@@ -17,6 +17,8 @@ import sys
 import tomllib
 from pathlib import Path
 
+import certifi
+
 # ---------------------------------------------------------------------------
 # Version — from PB_KITTY_CONFIG_STUDIO_VERSION env var (set by `make dist`
 # via tools/git_version.sh), falling back to pyproject.toml for direct
@@ -105,6 +107,16 @@ if sys.platform == "linux":
 _conda_fonts = Path(sys.base_prefix) / "fonts"
 if _conda_fonts.is_dir():
     _datas += [(str(_conda_fonts), "fonts")]
+
+# CA bundle for --auto-update's HTTPS requests: ssl.get_default_verify_paths()
+# resolves to a cafile path hardcoded into the conda environment's OpenSSL at
+# compile time (e.g. .../envs/default/ssl/cert.pem), which only exists on the
+# build machine — on any other machine, with no SSL_CERT_FILE/SSL_CERT_DIR set
+# either, certificate verification has nothing to validate against and fails.
+# certifi's cacert.pem is bundled and used explicitly instead (see
+# platform/auto_update.py) so verification doesn't depend on the target
+# machine's own CA store.
+_datas += [(certifi.where(), ".")]
 
 # ---------------------------------------------------------------------------
 # Analysis

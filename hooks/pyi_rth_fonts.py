@@ -8,6 +8,8 @@ This hook runs at frozen-app startup, before Qt initialises. It:
   1. Writes a minimal fonts.conf into sys._MEIPASS pointing to the bundled
      fonts (fonts/) and the system fonts (/usr/share/fonts).
   2. Sets FONTCONFIG_FILE so that fontconfig picks up this file.
+  3. Points its cache at a writable, per-user directory instead of leaving
+     it to fontconfig's own defaults — see the comment below.
 """
 
 import os
@@ -20,13 +22,25 @@ else:
     _fonts_dir = os.path.join(_meipass, "fonts")
     if os.path.isdir(_fonts_dir):
         _conf_path = os.path.join(_meipass, "fonts.conf")
+        _xdg_cache = os.environ.get("XDG_CACHE_HOME") or os.path.join(
+            os.path.expanduser("~"), ".cache"
+        )
+        _cache_dir = os.path.join(_xdg_cache, "fontconfig")
         # Include the system fonts.conf so that all rendering settings
         # (anti-aliasing, hinting, subpixel, …) and system fonts are inherited.
-        # Only the bundled fonts directory needs to be added explicitly.
+        # Only the bundled fonts directory and cache location need to be added
+        # explicitly. Without an explicit <cachedir>, fontconfig falls back to
+        # its own defaults (typically the root-owned /var/cache/fontconfig,
+        # unwritable here) and re-scans every font directory — including
+        # read-only, root-owned ones like distro-packaged msttcorefonts — on
+        # every single launch instead of reusing a persisted cache, which is
+        # what surfaces fontconfig's harmless but noisy "Unable to revert
+        # mtime" warning on every run rather than just the first.
         _conf = f"""<?xml version="1.0"?>
 <!DOCTYPE fontconfig SYSTEM "urn:fontconfig:fonts.dtd">
 <fontconfig>
   <dir>{_fonts_dir}</dir>
+  <cachedir>{_cache_dir}</cachedir>
   <include ignore_missing="yes">/etc/fonts/fonts.conf</include>
 </fontconfig>
 """

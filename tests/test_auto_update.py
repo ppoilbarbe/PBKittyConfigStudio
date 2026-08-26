@@ -106,36 +106,26 @@ def test_find_asset_returns_none_when_no_match():
     assert _find_asset({"assets": []}, "-linux-x86_64") is None
 
 
-def test_find_asset_falls_back_to_legacy_pascalcase_prefix():
-    # Older releases published assets under the original PascalCase name;
-    # a pre-rename install must still be able to find its update.
+def test_find_asset_prefers_earlier_prefix_when_several_are_configured(monkeypatch):
+    # _ASSET_PREFIXES is tried in order so a future rename can list its new
+    # prefix ahead of the current one without breaking pre-rename installs.
+    monkeypatch.setattr(
+        auto_update_module, "_ASSET_PREFIXES", ("new-name-", "pbkittyconfigstudio-")
+    )
     release = {
         "assets": [
-            {
-                "name": "PBKittyConfigStudio-1.2.3-linux-x86_64",
-                "browser_download_url": "u1",
-            },
-        ]
-    }
-    asset = _find_asset(release, "-linux-x86_64")
-    assert asset["browser_download_url"] == "u1"
-
-
-def test_find_asset_prefers_current_prefix_over_legacy_one():
-    release = {
-        "assets": [
-            {
-                "name": "PBKittyConfigStudio-1.2.3-linux-x86_64",
-                "browser_download_url": "legacy",
-            },
             {
                 "name": "pbkittyconfigstudio-1.2.3-linux-x86_64",
-                "browser_download_url": "current",
+                "browser_download_url": "old",
+            },
+            {
+                "name": "new-name-1.2.3-linux-x86_64",
+                "browser_download_url": "new",
             },
         ]
     }
     asset = _find_asset(release, "-linux-x86_64")
-    assert asset["browser_download_url"] == "current"
+    assert asset["browser_download_url"] == "new"
 
 
 # -- _fetch_latest_release / _download -----------------------------------------
@@ -146,7 +136,7 @@ def test_fetch_latest_release_parses_json_response(monkeypatch):
     monkeypatch.setattr(
         auto_update_module.urllib.request,
         "urlopen",
-        lambda req, timeout=None: _FakeResponse(payload),
+        lambda req, timeout=None, context=None: _FakeResponse(payload),
     )
     assert auto_update_module._fetch_latest_release() == {"tag_name": "v1.2.3"}
 
@@ -155,11 +145,43 @@ def test_download_writes_response_body_to_dest(monkeypatch, tmp_path):
     monkeypatch.setattr(
         auto_update_module.urllib.request,
         "urlopen",
-        lambda req, timeout=None: _FakeResponse(b"binary-content"),
+        lambda req, timeout=None, context=None: _FakeResponse(b"binary-content"),
     )
     dest = tmp_path / "out.bin"
     auto_update_module._download("https://example.invalid/asset", dest)
     assert dest.read_bytes() == b"binary-content"
+
+
+# -- _ssl_context ---------------------------------------------------------------
+
+
+def test_ssl_context_returns_none_when_not_frozen(monkeypatch):
+    monkeypatch.setattr(sys, "frozen", False, raising=False)
+    assert auto_update_module._ssl_context() is None
+
+
+def test_ssl_context_returns_none_when_bundle_missing(monkeypatch, tmp_path):
+    monkeypatch.setattr(sys, "frozen", True, raising=False)
+    monkeypatch.setattr(sys, "_MEIPASS", str(tmp_path), raising=False)
+    assert auto_update_module._ssl_context() is None
+
+
+def test_ssl_context_uses_bundled_cacert_when_frozen(monkeypatch, tmp_path):
+    monkeypatch.setattr(sys, "frozen", True, raising=False)
+    monkeypatch.setattr(sys, "_MEIPASS", str(tmp_path), raising=False)
+    cacert = tmp_path / "cacert.pem"
+    cacert.write_text("fake cert", encoding="utf-8")
+    captured = {}
+
+    def _fake_create_default_context(cafile=None):
+        captured["cafile"] = cafile
+        return "sentinel-ctx"
+
+    monkeypatch.setattr(
+        auto_update_module.ssl, "create_default_context", _fake_create_default_context
+    )
+    assert auto_update_module._ssl_context() == "sentinel-ctx"
+    assert captured["cafile"] == str(cacert)
 
 
 # -- perform_auto_update --------------------------------------------------------
@@ -206,7 +228,7 @@ def test_perform_auto_update_reports_already_up_to_date(monkeypatch):
             "tag_name": "v1.0.0",
             "assets": [
                 {
-                    "name": f"PBKittyConfigStudio-1.0.0{suffix}",
+                    "name": f"pbkittyconfigstudio-1.0.0{suffix}",
                     "browser_download_url": "u",
                 }
             ],
@@ -222,7 +244,7 @@ def test_perform_auto_update_downloads_and_replaces_executable(monkeypatch, tmp_
     monkeypatch.setattr(sys, "platform", "linux")
     monkeypatch.setattr(auto_update_module, "__version__", "1.0.0")
 
-    fake_exe = tmp_path / "PBKittyConfigStudio-1.0.0-linux-x86_64"
+    fake_exe = tmp_path / "pbkittyconfigstudio-1.0.0-linux-x86_64"
     fake_exe.write_bytes(b"old")
     monkeypatch.setattr(sys, "executable", str(fake_exe))
 
@@ -234,7 +256,7 @@ def test_perform_auto_update_downloads_and_replaces_executable(monkeypatch, tmp_
             "tag_name": "v2.0.0",
             "assets": [
                 {
-                    "name": f"PBKittyConfigStudio-2.0.0{suffix}",
+                    "name": f"pbkittyconfigstudio-2.0.0{suffix}",
                     "browser_download_url": "https://example.invalid/asset",
                 }
             ],
@@ -266,7 +288,7 @@ def test_perform_auto_update_reports_download_failure(monkeypatch):
             "tag_name": "v2.0.0",
             "assets": [
                 {
-                    "name": f"PBKittyConfigStudio-2.0.0{suffix}",
+                    "name": f"pbkittyconfigstudio-2.0.0{suffix}",
                     "browser_download_url": "u",
                 }
             ],
@@ -288,7 +310,7 @@ def test_perform_auto_update_reports_when_app_bundle_not_found(monkeypatch, tmp_
     monkeypatch.setattr(sys, "platform", "darwin")
     monkeypatch.setattr(auto_update_module, "__version__", "1.0.0")
 
-    fake_exe = tmp_path / "somewhere" / "PBKittyConfigStudio"
+    fake_exe = tmp_path / "somewhere" / "pbkittyconfigstudio"
     fake_exe.parent.mkdir(parents=True)
     fake_exe.write_bytes(b"")
     monkeypatch.setattr(sys, "executable", str(fake_exe))
@@ -301,7 +323,7 @@ def test_perform_auto_update_reports_when_app_bundle_not_found(monkeypatch, tmp_
             "tag_name": "v2.0.0",
             "assets": [
                 {
-                    "name": f"PBKittyConfigStudio-2.0.0{suffix}",
+                    "name": f"pbkittyconfigstudio-2.0.0{suffix}",
                     "browser_download_url": "u",
                 }
             ],
@@ -373,8 +395,8 @@ def test_windows_updater_replace_ignores_failure_to_delete_old_file(
 
 
 def test_mac_updater_resolve_target_finds_the_enclosing_app_bundle(tmp_path):
-    app_root = tmp_path / "PBKittyConfigStudio-1.0.0-macos-arm64.app"
-    executable = app_root / "Contents" / "MacOS" / "PBKittyConfigStudio"
+    app_root = tmp_path / "pbkittyconfigstudio-1.0.0-macos-arm64.app"
+    executable = app_root / "Contents" / "MacOS" / "pbkittyconfigstudio"
     executable.parent.mkdir(parents=True)
     executable.write_bytes(b"")
 
@@ -385,7 +407,7 @@ def test_mac_updater_resolve_target_finds_the_enclosing_app_bundle(tmp_path):
 
 
 def test_mac_updater_resolve_target_raises_without_an_app_bundle(tmp_path):
-    executable = tmp_path / "somewhere" / "PBKittyConfigStudio"
+    executable = tmp_path / "somewhere" / "pbkittyconfigstudio"
     executable.parent.mkdir(parents=True)
     executable.write_bytes(b"")
 
@@ -394,11 +416,11 @@ def test_mac_updater_resolve_target_raises_without_an_app_bundle(tmp_path):
 
 
 def test_mac_updater_replace_extracts_zip_and_swaps_app_bundle(tmp_path):
-    target = tmp_path / "PBKittyConfigStudio-1.0.0-macos-arm64.app"
+    target = tmp_path / "pbkittyconfigstudio-1.0.0-macos-arm64.app"
     target.mkdir()
     (target / "marker-old").write_text("old")
 
-    new_app = tmp_path / "staging" / "PBKittyConfigStudio-2.0.0-macos-arm64.app"
+    new_app = tmp_path / "staging" / "pbkittyconfigstudio-2.0.0-macos-arm64.app"
     (new_app / "Contents").mkdir(parents=True)
     (new_app / "Contents" / "marker-new").write_text("new")
 
@@ -415,15 +437,15 @@ def test_mac_updater_replace_extracts_zip_and_swaps_app_bundle(tmp_path):
 
 
 def test_mac_updater_replace_removes_a_leftover_old_bundle_first(tmp_path):
-    target = tmp_path / "PBKittyConfigStudio-1.0.0-macos-arm64.app"
+    target = tmp_path / "pbkittyconfigstudio-1.0.0-macos-arm64.app"
     target.mkdir()
     (target / "marker-old").write_text("old")
 
-    leftover_old = tmp_path / "PBKittyConfigStudio-1.0.0-macos-arm64.app.old"
+    leftover_old = tmp_path / "pbkittyconfigstudio-1.0.0-macos-arm64.app.old"
     leftover_old.mkdir()
     (leftover_old / "stale-marker").write_text("stale")
 
-    new_app = tmp_path / "staging" / "PBKittyConfigStudio-2.0.0-macos-arm64.app"
+    new_app = tmp_path / "staging" / "pbkittyconfigstudio-2.0.0-macos-arm64.app"
     (new_app / "Contents").mkdir(parents=True)
     (new_app / "Contents" / "marker-new").write_text("new")
 
@@ -439,11 +461,11 @@ def test_mac_updater_replace_removes_a_leftover_old_bundle_first(tmp_path):
 
 
 def test_mac_updater_replace_restores_original_on_failure(monkeypatch, tmp_path):
-    target = tmp_path / "PBKittyConfigStudio-1.0.0-macos-arm64.app"
+    target = tmp_path / "pbkittyconfigstudio-1.0.0-macos-arm64.app"
     target.mkdir()
     (target / "marker-old").write_text("old")
 
-    new_app = tmp_path / "staging" / "PBKittyConfigStudio-2.0.0-macos-arm64.app"
+    new_app = tmp_path / "staging" / "pbkittyconfigstudio-2.0.0-macos-arm64.app"
     (new_app / "Contents").mkdir(parents=True)
     (new_app / "Contents" / "marker-new").write_text("new")
 
@@ -465,7 +487,7 @@ def test_mac_updater_replace_restores_original_on_failure(monkeypatch, tmp_path)
 
 
 def test_mac_updater_replace_rejects_a_zip_without_exactly_one_app_bundle(tmp_path):
-    target = tmp_path / "PBKittyConfigStudio-1.0.0-macos-arm64.app"
+    target = tmp_path / "pbkittyconfigstudio-1.0.0-macos-arm64.app"
     target.mkdir()
 
     zip_path = tmp_path / "release.zip"

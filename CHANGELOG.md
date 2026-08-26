@@ -5,6 +5,48 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+
+- `--auto-update`'s release-asset lookup no longer falls back to the old
+  PascalCase `PBKittyConfigStudio-` prefix — that fallback was added when
+  the executable was renamed to lowercase, but no lowercase-named release
+  had been published yet at that point, so there was no pre-rename install
+  it could ever have helped. `_ASSET_PREFIXES` keeps the ordered-list
+  lookup mechanism (a future rename can still prepend its new prefix ahead
+  of the current one), just with a single entry for now.
+
+### Fixed
+
+- Saving a setting could silently kill the running PyInstaller-built
+  executable instead of reloading kitty: the hot-reload signal was sent
+  with `pkill -USR1 kitty`, which matches by substring against the
+  process name by default — `pbkittyconfigstudio` truncates to
+  `pbkittyconfigst` on Linux (15-character `comm` limit), which itself
+  contains `kitty`, so the app also signalled itself. `SIGUSR1` has no
+  handler installed and terminates a process by default, producing "User
+  defined signal 1" and exiting. `reload_kitty()` now uses `pkill -USR1 -x
+  kitty` (exact name match).
+- `--auto-update` failed to validate GitHub's TLS certificate on any
+  machine other than the one it was built on:
+  `ssl.get_default_verify_paths()` resolves to a CA bundle path hardcoded
+  into the build machine's conda environment at OpenSSL compile time
+  (e.g. `.../envs/default/ssl/cert.pem`), which doesn't exist elsewhere,
+  and `SSL_CERT_FILE`/`SSL_CERT_DIR` aren't set to compensate. `certifi`'s
+  CA bundle is now bundled as a data file and used explicitly to build the
+  SSL context for every HTTPS request in `platform/auto_update.py`,
+  independent of the target machine's own certificate store.
+- Linux PyInstaller builds could print fontconfig's "Unable to revert
+  mtime" warning on every single launch instead of just the first: the
+  runtime hook's generated `fonts.conf` never declared a `<cachedir>`, so
+  fontconfig fell back to its own default cache location (typically the
+  root-owned `/var/cache/fontconfig`, not writable), forcing a full
+  re-scan of every font directory — including read-only, root-owned ones
+  such as distro-packaged `msttcorefonts` — on every run instead of
+  reusing a persisted cache. The generated `fonts.conf` now points
+  `<cachedir>` at `$XDG_CACHE_HOME/fontconfig` (or `~/.cache/fontconfig`).
+
 ## [0.3.0] - 2026-08-25
 
 ### Changed

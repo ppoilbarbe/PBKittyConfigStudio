@@ -96,6 +96,10 @@ pyside6                = "*"
 # Bundled into PyInstaller builds for identical, portable font rendering
 # across machines — see hooks/pyi_rth_fonts.py and PBKittyConfigStudio.spec.
 fonts-conda-ecosystem  = "*"
+# certifi's CA bundle is bundled into PyInstaller builds so --auto-update's
+# HTTPS requests can validate GitHub's certificate on any machine — see
+# platform/auto_update.py and PBKittyConfigStudio.spec.
+certifi                = "*"
 pytest                 = "*"
 pytest-qt              = "*"
 pytest-cov             = "*"
