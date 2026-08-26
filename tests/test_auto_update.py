@@ -1,7 +1,7 @@
 from __future__ import annotations
 
-import json
 import sys
+import urllib.error
 import zipfile
 from pathlib import Path
 
@@ -10,9 +10,9 @@ import pytest
 import pb_kitty_config_studio.platform.auto_update as auto_update_module
 from pb_kitty_config_studio.platform.auto_update import (
     _arch_tag,
-    _find_asset,
     _LinuxUpdater,
     _MacUpdater,
+    _release_asset_url,
     _updater_for_platform,
     _WindowsUpdater,
     perform_auto_update,
@@ -22,9 +22,10 @@ from pb_kitty_config_studio.platform.auto_update import (
 class _FakeResponse:
     """A urlopen()-shaped context manager, EOF after one read()."""
 
-    def __init__(self, data: bytes) -> None:
+    def __init__(self, data: bytes = b"", url: str = "") -> None:
         self._data = data
         self._sent = False
+        self._url = url
 
     def __enter__(self):
         return self
@@ -37,6 +38,9 @@ class _FakeResponse:
             return b""
         self._sent = True
         return self._data
+
+    def geturl(self):
+        return self._url
 
 
 # -- _arch_tag / _updater_for_platform ---------------------------------------
@@ -82,63 +86,83 @@ def test_base_updater_replace_is_not_implemented(tmp_path):
         _BaseUpdater().replace(tmp_path / "target", tmp_path / "downloaded")
 
 
-# -- _find_asset ---------------------------------------------------------------
+# -- _fetch_latest_tag ----------------------------------------------------------
 
 
-def test_find_asset_matches_name_prefix_and_suffix():
-    release = {
-        "assets": [
-            {
-                "name": "pbkittyconfigstudio-1.2.3-linux-x86_64",
-                "browser_download_url": "u1",
-            },
-            {
-                "name": "pbkittyconfigstudio-1.2.3-macos-arm64.zip",
-                "browser_download_url": "u2",
-            },
-        ]
-    }
-    asset = _find_asset(release, "-linux-x86_64")
-    assert asset["browser_download_url"] == "u1"
+def test_fetch_latest_tag_reads_tag_off_the_redirected_url(monkeypatch):
+    monkeypatch.setattr(
+        auto_update_module.urllib.request,
+        "urlopen",
+        lambda req, timeout=None, context=None: _FakeResponse(
+            url="https://github.com/ppoilbarbe/PBKittyConfigStudio/releases/tag/v1.2.3"
+        ),
+    )
+    assert auto_update_module._fetch_latest_tag() == "v1.2.3"
 
 
-def test_find_asset_returns_none_when_no_match():
-    assert _find_asset({"assets": []}, "-linux-x86_64") is None
+def test_fetch_latest_tag_sends_a_head_request(monkeypatch):
+    captured = {}
+
+    def _fake_urlopen(req, timeout=None, context=None):
+        captured["method"] = req.get_method()
+        return _FakeResponse(url="https://github.com/x/y/releases/tag/v1.0.0")
+
+    monkeypatch.setattr(auto_update_module.urllib.request, "urlopen", _fake_urlopen)
+    auto_update_module._fetch_latest_tag()
+    assert captured["method"] == "HEAD"
 
 
-def test_find_asset_prefers_earlier_prefix_when_several_are_configured(monkeypatch):
+# -- _release_asset_url ----------------------------------------------------------
+
+
+def test_release_asset_url_returns_url_when_head_succeeds(monkeypatch):
+    monkeypatch.setattr(
+        auto_update_module.urllib.request,
+        "urlopen",
+        lambda req, timeout=None, context=None: _FakeResponse(),
+    )
+    url = _release_asset_url("v1.2.3", "-linux-x86_64")
+    assert url == (
+        "https://github.com/ppoilbarbe/PBKittyConfigStudio/releases/download/"
+        "v1.2.3/pbkittyconfigstudio-1.2.3-linux-x86_64"
+    )
+
+
+def test_release_asset_url_returns_none_when_all_prefixes_404(monkeypatch):
+    def _raise_404(req, timeout=None, context=None):
+        raise urllib.error.HTTPError(req.full_url, 404, "not found", {}, None)
+
+    monkeypatch.setattr(auto_update_module.urllib.request, "urlopen", _raise_404)
+    assert _release_asset_url("v1.2.3", "-linux-x86_64") is None
+
+
+def test_release_asset_url_tries_prefixes_in_order(monkeypatch):
     # _ASSET_PREFIXES is tried in order so a future rename can list its new
     # prefix ahead of the current one without breaking pre-rename installs.
     monkeypatch.setattr(
         auto_update_module, "_ASSET_PREFIXES", ("new-name-", "pbkittyconfigstudio-")
     )
-    release = {
-        "assets": [
-            {
-                "name": "pbkittyconfigstudio-1.2.3-linux-x86_64",
-                "browser_download_url": "old",
-            },
-            {
-                "name": "new-name-1.2.3-linux-x86_64",
-                "browser_download_url": "new",
-            },
-        ]
-    }
-    asset = _find_asset(release, "-linux-x86_64")
-    assert asset["browser_download_url"] == "new"
+
+    def _fake_urlopen(req, timeout=None, context=None):
+        if "new-name-" in req.full_url:
+            raise urllib.error.HTTPError(req.full_url, 404, "not found", {}, None)
+        return _FakeResponse()
+
+    monkeypatch.setattr(auto_update_module.urllib.request, "urlopen", _fake_urlopen)
+    url = _release_asset_url("v1.2.3", "-linux-x86_64")
+    assert url.endswith("pbkittyconfigstudio-1.2.3-linux-x86_64")
 
 
-# -- _fetch_latest_release / _download -----------------------------------------
+def test_release_asset_url_propagates_non_404_errors(monkeypatch):
+    def _raise_500(req, timeout=None, context=None):
+        raise urllib.error.HTTPError(req.full_url, 500, "server error", {}, None)
+
+    monkeypatch.setattr(auto_update_module.urllib.request, "urlopen", _raise_500)
+    with pytest.raises(urllib.error.HTTPError):
+        _release_asset_url("v1.2.3", "-linux-x86_64")
 
 
-def test_fetch_latest_release_parses_json_response(monkeypatch):
-    payload = json.dumps({"tag_name": "v1.2.3"}).encode("utf-8")
-    monkeypatch.setattr(
-        auto_update_module.urllib.request,
-        "urlopen",
-        lambda req, timeout=None, context=None: _FakeResponse(payload),
-    )
-    assert auto_update_module._fetch_latest_release() == {"tag_name": "v1.2.3"}
+# -- _download --------------------------------------------------------------------
 
 
 def test_download_writes_response_body_to_dest(monkeypatch, tmp_path):
@@ -200,7 +224,7 @@ def test_perform_auto_update_reports_network_failure(monkeypatch):
     def _raise():
         raise OSError("network down")
 
-    monkeypatch.setattr(auto_update_module, "_fetch_latest_release", _raise)
+    monkeypatch.setattr(auto_update_module, "_fetch_latest_tag", _raise)
     ok, message = perform_auto_update()
     assert ok is False
     assert "could not reach GitHub" in message
@@ -208,8 +232,9 @@ def test_perform_auto_update_reports_network_failure(monkeypatch):
 
 def test_perform_auto_update_reports_missing_asset(monkeypatch):
     monkeypatch.setattr(sys, "frozen", True, raising=False)
+    monkeypatch.setattr(auto_update_module, "_fetch_latest_tag", lambda: "v1.0.0")
     monkeypatch.setattr(
-        auto_update_module, "_fetch_latest_release", lambda: {"assets": []}
+        auto_update_module, "_release_asset_url", lambda tag, suffix: None
     )
     ok, message = perform_auto_update()
     assert ok is False
@@ -220,19 +245,9 @@ def test_perform_auto_update_reports_already_up_to_date(monkeypatch):
     monkeypatch.setattr(sys, "frozen", True, raising=False)
     monkeypatch.setattr(sys, "platform", "linux")
     monkeypatch.setattr(auto_update_module, "__version__", "1.0.0")
-    suffix = _LinuxUpdater().asset_suffix(_arch_tag())
+    monkeypatch.setattr(auto_update_module, "_fetch_latest_tag", lambda: "v1.0.0")
     monkeypatch.setattr(
-        auto_update_module,
-        "_fetch_latest_release",
-        lambda: {
-            "tag_name": "v1.0.0",
-            "assets": [
-                {
-                    "name": f"pbkittyconfigstudio-1.0.0{suffix}",
-                    "browser_download_url": "u",
-                }
-            ],
-        },
+        auto_update_module, "_release_asset_url", lambda tag, suffix: "u"
     )
     ok, message = perform_auto_update()
     assert ok is True
@@ -248,19 +263,11 @@ def test_perform_auto_update_downloads_and_replaces_executable(monkeypatch, tmp_
     fake_exe.write_bytes(b"old")
     monkeypatch.setattr(sys, "executable", str(fake_exe))
 
-    suffix = _LinuxUpdater().asset_suffix(_arch_tag())
+    monkeypatch.setattr(auto_update_module, "_fetch_latest_tag", lambda: "v2.0.0")
     monkeypatch.setattr(
         auto_update_module,
-        "_fetch_latest_release",
-        lambda: {
-            "tag_name": "v2.0.0",
-            "assets": [
-                {
-                    "name": f"pbkittyconfigstudio-2.0.0{suffix}",
-                    "browser_download_url": "https://example.invalid/asset",
-                }
-            ],
-        },
+        "_release_asset_url",
+        lambda tag, suffix: "https://example.invalid/asset",
     )
     monkeypatch.setattr(
         auto_update_module,
@@ -280,19 +287,9 @@ def test_perform_auto_update_reports_download_failure(monkeypatch):
     monkeypatch.setattr(sys, "platform", "linux")
     monkeypatch.setattr(auto_update_module, "__version__", "1.0.0")
 
-    suffix = _LinuxUpdater().asset_suffix(_arch_tag())
+    monkeypatch.setattr(auto_update_module, "_fetch_latest_tag", lambda: "v2.0.0")
     monkeypatch.setattr(
-        auto_update_module,
-        "_fetch_latest_release",
-        lambda: {
-            "tag_name": "v2.0.0",
-            "assets": [
-                {
-                    "name": f"pbkittyconfigstudio-2.0.0{suffix}",
-                    "browser_download_url": "u",
-                }
-            ],
-        },
+        auto_update_module, "_release_asset_url", lambda tag, suffix: "u"
     )
 
     def _raise(url, dest):
@@ -315,19 +312,9 @@ def test_perform_auto_update_reports_when_app_bundle_not_found(monkeypatch, tmp_
     fake_exe.write_bytes(b"")
     monkeypatch.setattr(sys, "executable", str(fake_exe))
 
-    suffix = _MacUpdater().asset_suffix(_arch_tag())
+    monkeypatch.setattr(auto_update_module, "_fetch_latest_tag", lambda: "v2.0.0")
     monkeypatch.setattr(
-        auto_update_module,
-        "_fetch_latest_release",
-        lambda: {
-            "tag_name": "v2.0.0",
-            "assets": [
-                {
-                    "name": f"pbkittyconfigstudio-2.0.0{suffix}",
-                    "browser_download_url": "u",
-                }
-            ],
-        },
+        auto_update_module, "_release_asset_url", lambda tag, suffix: "u"
     )
 
     ok, message = perform_auto_update()

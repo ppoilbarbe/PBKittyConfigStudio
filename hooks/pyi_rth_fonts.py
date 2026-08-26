@@ -10,6 +10,8 @@ This hook runs at frozen-app startup, before Qt initialises. It:
   2. Sets FONTCONFIG_FILE so that fontconfig picks up this file.
   3. Points its cache at a writable, per-user directory instead of leaving
      it to fontconfig's own defaults — see the comment below.
+  4. Silences stderr around the forced FcInit() re-scan — see the comment
+     below for why this is necessary and safe.
 """
 
 import os
@@ -53,11 +55,36 @@ else:
         # its compile-time defaults (hardcoded to the build machine's conda path)
         # before this hook ran.  FcFini() + FcInit() resets it so it re-reads
         # FONTCONFIG_FILE before Qt's QFontDatabase is populated.
+        #
+        # FcInit() eagerly scans every configured <dir>, including
+        # /usr/share/fonts. Read-only, root-owned subdirectories there (e.g.
+        # distro-packaged msttcorefonts) can't have their per-directory .uuid
+        # cache marker (re)written by fontconfig running as a regular user —
+        # a mismatch between our bundled fontconfig's cache format (conda-forge,
+        # newer) and the one that originally created that marker (the distro's
+        # system fontconfig) makes fontconfig think it needs to. The write
+        # fails, and so does fontconfig's attempt to revert the directory's
+        # mtime afterwards, which is what prints "Unable to revert mtime" —
+        # harmless (fonts in that directory still load correctly; only the
+        # cosmetic warning and a per-directory cache write are skipped) but
+        # printed on every single launch, since the write can never succeed
+        # without ownership of that directory.
+        # <cachedir> above avoids needless *full* rescans; it can't avoid this,
+        # because the marker lives inside the scanned directory itself, not in
+        # <cachedir>. Silencing stderr for this one call is the pragmatic fix.
         try:
             import ctypes
 
             _fc = ctypes.CDLL("libfontconfig.so.1")
             _fc.FcFini()
-            _fc.FcInit()
+            _devnull_fd = os.open(os.devnull, os.O_WRONLY)
+            _saved_stderr_fd = os.dup(2)
+            try:
+                os.dup2(_devnull_fd, 2)
+                _fc.FcInit()
+            finally:
+                os.dup2(_saved_stderr_fd, 2)
+                os.close(_saved_stderr_fd)
+                os.close(_devnull_fd)
         except OSError:
             pass

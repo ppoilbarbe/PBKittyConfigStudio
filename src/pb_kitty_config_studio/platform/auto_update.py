@@ -12,7 +12,6 @@ Dispatches to the right implementation based on ``sys.platform``:
 
 from __future__ import annotations
 
-import json
 import os
 import platform
 import shutil
@@ -27,7 +26,7 @@ from pathlib import Path
 from pb_kitty_config_studio import __version__
 
 _REPO = "ppoilbarbe/PBKittyConfigStudio"
-_API_URL = f"https://api.github.com/repos/{_REPO}/releases/latest"
+_RELEASES_LATEST_URL = f"https://github.com/{_REPO}/releases/latest"
 _TIMEOUT = 30
 
 # Mirrors the arch mapping in PBKittyConfigStudio.spec.
@@ -204,14 +203,25 @@ def _ssl_context() -> ssl.SSLContext | None:
     return ssl.create_default_context(cafile=str(cafile))
 
 
-def _fetch_latest_release() -> dict:
-    req = urllib.request.Request(
-        _API_URL, headers={"Accept": "application/vnd.github+json"}
-    )
+def _fetch_latest_tag() -> str:
+    """Resolve the latest release's tag without calling the GitHub API.
+
+    ``api.github.com`` caps anonymous requests at 60/hour, shared across
+    everyone behind the same source IP (a NAT'd office network, a shared
+    CI runner, ...) — trivial to exhaust with occasional --auto-update
+    checks from several installs, and there's no per-user token to raise
+    it for a consumer desktop app. ``github.com/<repo>/releases/latest``
+    isn't subject to that limit: it 302-redirects to
+    ``github.com/<repo>/releases/tag/<tag>``, and a HEAD request is enough
+    to read the resolved tag off the final URL without downloading the
+    release page itself.
+    """
+    req = urllib.request.Request(_RELEASES_LATEST_URL, method="HEAD")
     with urllib.request.urlopen(  # noqa: S310
         req, timeout=_TIMEOUT, context=_ssl_context()
     ) as resp:
-        return json.load(resp)
+        final_url = resp.geturl()
+    return final_url.rstrip("/").rsplit("/", 1)[-1]
 
 
 # Tried in order against release asset names. A list (rather than a single
@@ -221,13 +231,29 @@ def _fetch_latest_release() -> dict:
 _ASSET_PREFIXES = ("pbkittyconfigstudio-",)
 
 
-def _find_asset(release: dict, suffix: str) -> dict | None:
-    assets = release.get("assets", [])
+def _release_asset_url(tag: str, suffix: str) -> str | None:
+    """Return the direct download URL for this platform's asset in *tag*'s
+    release, or None if no configured prefix has a matching file.
+
+    Release assets are downloadable at a predictable
+    ``github.com/<repo>/releases/download/<tag>/<name>`` URL, so — like
+    ``_fetch_latest_tag`` — this probes github.com directly (HEAD, to avoid
+    downloading the asset itself just to check it exists) instead of
+    listing assets via the api.github.com JSON endpoint.
+    """
+    version = tag.lstrip("v")
     for prefix in _ASSET_PREFIXES:
-        for asset in assets:
-            name = asset.get("name", "")
-            if name.startswith(prefix) and name.endswith(suffix):
-                return asset
+        name = f"{prefix}{version}{suffix}"
+        url = f"https://github.com/{_REPO}/releases/download/{tag}/{name}"
+        req = urllib.request.Request(url, method="HEAD")
+        try:
+            with urllib.request.urlopen(  # noqa: S310
+                req, timeout=_TIMEOUT, context=_ssl_context()
+            ):
+                return url
+        except urllib.error.HTTPError as exc:
+            if exc.code != 404:
+                raise
     return None
 
 
@@ -263,18 +289,18 @@ def perform_auto_update() -> tuple[bool, str]:
     suffix = updater.asset_suffix(arch)
 
     try:
-        release = _fetch_latest_release()
-    except (OSError, urllib.error.URLError, json.JSONDecodeError) as exc:
+        tag = _fetch_latest_tag()
+        asset_url = _release_asset_url(tag, suffix)
+    except (OSError, urllib.error.URLError) as exc:
         return False, f"error: could not reach GitHub: {exc}"
 
-    asset = _find_asset(release, suffix)
-    if asset is None:
+    if asset_url is None:
         return False, (
             f"error: no release asset found for this platform ({updater.os_tag}-{arch})"
         )
 
-    tag = str(release.get("tag_name", "")).lstrip("v")
-    if tag and tag == __version__:
+    version = tag.lstrip("v")
+    if version and version == __version__:
         return True, f"Already running the latest version ({__version__})."
 
     executable = Path(sys.executable).resolve()
@@ -290,14 +316,14 @@ def perform_auto_update() -> tuple[bool, str]:
         )
         os.close(fd)
         tmp_path = Path(tmp_name)
-        _download(asset["browser_download_url"], tmp_path)
+        _download(asset_url, tmp_path)
         updater.replace(target, tmp_path)
     except (OSError, zipfile.BadZipFile, RuntimeError) as exc:
         if tmp_path is not None:
             tmp_path.unlink(missing_ok=True)
         return False, f"error: update failed: {exc}"
 
-    new_version = tag or "latest"
+    new_version = version or "latest"
     return True, (
         f"Updated to version {new_version}. Restart PBKittyConfigStudio to use it."
     )

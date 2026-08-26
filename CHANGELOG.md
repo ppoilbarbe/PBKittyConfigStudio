@@ -5,6 +5,35 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+
+- `--auto-update` no longer queries the `api.github.com` JSON API to find
+  the latest release, which is capped at 60 anonymous requests/hour shared
+  across everyone behind the same source IP and easy to exhaust with no
+  per-user token to raise it. It now resolves the latest tag via the
+  redirect on `github.com/<repo>/releases/latest` (not subject to that
+  limit) and constructs the asset download URL directly from the known
+  `pbkittyconfigstudio-<version>-<os>-<arch>` naming convention, probed
+  with a `HEAD` request instead of listed from the API response.
+
+### Fixed
+
+- Linux PyInstaller builds still printed fontconfig's "Unable to revert
+  mtime" warning on every launch after 0.4.0's `<cachedir>` fix, for
+  read-only, root-owned font directories such as distro-packaged
+  `msttcorefonts`: the warning comes from a separate mechanism — a
+  per-directory `.uuid` cache-key marker file that fontconfig writes
+  *inside* the scanned directory itself (not in `<cachedir>`), then tries
+  to revert that directory's mtime afterwards. The bundled fontconfig
+  (conda-forge, newer) treats the marker already written there by the
+  distro's own (older) fontconfig as stale and retries writing it on every
+  launch, failing every time since the app has no write access to a
+  root-owned directory. The runtime hook now silences stderr around the
+  forced `FcInit()` re-scan that triggers this, since it's cosmetic and
+  can't be fixed without ownership of the directory.
+
 ## [0.4.0] - 2026-08-26
 
 ### Changed
