@@ -58,6 +58,10 @@ msgid "PySide6 version:"
 msgstr "Versione di PySide6:"
 
 # ==AUTO== Automatically translated
+msgid "Settings based on kitty:"
+msgstr "Impostazioni basate su kitty:"
+
+# ==AUTO== Automatically translated
 msgid "Revert to saved value"
 msgstr "Ripristina il valore salvato"
 
@@ -74,16 +78,68 @@ msgid "modified"
 msgstr "modificato"
 
 # ==AUTO== Automatically translated
+msgid "Add…"
+msgstr "Aggiungi…"
+
+# ==AUTO== Automatically translated
+msgid "Edit…"
+msgstr "Modifica…"
+
+# ==AUTO== Automatically translated
+msgid "Remove"
+msgstr "Rimuovi"
+
+# ==AUTO== Automatically translated
+msgid "Default Bindings…"
+msgstr "Associazioni predefinite…"
+
+# ==AUTO== Automatically translated
+msgid "(unbind)"
+msgstr "(non associato)"
+
+# ==AUTO== Automatically translated
+msgid "(no action)"
+msgstr "(nessuna azione)"
+
+# ==AUTO== Automatically translated
+msgid "kitty Default Bindings"
+msgstr "Associazioni predefinite di kitty"
+
+# ==AUTO== Automatically translated
+msgid "Keyboard Shortcuts"
+msgstr "Scorciatoie da tastiera"
+
+# ==AUTO== Automatically translated
+msgid "Mouse"
+msgstr "Mouse"
+
+# ==AUTO== Automatically translated
+msgid "Actions"
+msgstr "Azioni"
+
+# ==AUTO== Automatically translated
 msgid "PBKittyConfigStudio"
 msgstr "PBKittyConfigStudio"
+
+# ==AUTO== Automatically translated
+msgid "Options"
+msgstr "Opzioni"
+
+# ==AUTO== Automatically translated
+msgid "Mappings"
+msgstr "Mappature"
+
+# ==AUTO== Automatically translated
+msgid "Ready"
+msgstr "Pronto"
 
 # ==AUTO== Automatically translated
 msgid "Search settings…"
 msgstr "Cerca un'impostazione…"
 
 # ==AUTO== Automatically translated
-msgid "Ready"
-msgstr "Pronto"
+msgid "Could not fetch kitty defaults"
+msgstr "Impossibile recuperare i valori predefiniti di kitty"
 
 # ==AUTO== Automatically translated
 msgid "&File"
@@ -215,24 +271,118 @@ msgid "Schema not curated"
 msgstr "Schema non curato"
 
 # ==AUTO== Automatically translated
+msgid ""
+"The kitty action to run. Pick a suggestion or type any action name — not "
+"limited to this list."
+msgstr ""
+"L'azione kitty da eseguire. Scegli un suggerimento o digita un qualsiasi "
+"nome di azione: l'elenco non è esaustivo."
+
+# ==AUTO== Automatically translated
+msgid ""
+"Arguments for the action, exactly as they would appear after the action "
+"name on the map/mouse_map line."
+msgstr ""
+"Argomenti dell'azione, esattamente come apparirebbero dopo il nome "
+"dell'azione sulla riga map/mouse_map."
+
+# ==AUTO== Automatically translated
+msgid "Action:"
+msgstr "Azione:"
+
+# ==AUTO== Automatically translated
+msgid "Arguments:"
+msgstr "Argomenti:"
+
+# ==AUTO== Automatically translated
+msgid "Edit Key Mapping"
+msgstr "Modifica scorciatoia da tastiera"
+
+# ==AUTO== Automatically translated
+msgid "Add Key Mapping"
+msgstr "Aggiungi scorciatoia da tastiera"
+
+# ==AUTO== Automatically translated
+msgid ""
+"Key combination as kitty expects it, e.g. ctrl+shift+t or "
+"kitty_mod+enter. Chain combinations with '>' for a multi-key sequence, "
+"e.g. ctrl+x>ctrl+s."
+msgstr ""
+"Combinazione di tasti come richiesta da kitty, ad es. ctrl+shift+t o "
+"kitty_mod+enter. Concatena le combinazioni con '>' per una sequenza "
+"multi-tasto, ad es. ctrl+x>ctrl+s."
+
+# ==AUTO== Automatically translated
+msgid "This doesn't look like a valid key combination — it will be saved as-is."
+msgstr ""
+"Questa non sembra una combinazione di tasti valida, verrà comunque "
+"salvata così com'è."
+
+# ==AUTO== Automatically translated
+msgid "Key:"
+msgstr "Tasto:"
+
+# ==AUTO== Automatically translated
+msgid "Edit Mouse Mapping"
+msgstr "Modifica mappatura del mouse"
+
+# ==AUTO== Automatically translated
+msgid "Add Mouse Mapping"
+msgstr "Aggiungi mappatura del mouse"
+
+# ==AUTO== Automatically translated
+msgid "Mouse button, optionally prefixed with modifiers, e.g. left or shift+left."
+msgstr ""
+"Pulsante del mouse, eventualmente preceduto da modificatori, ad es. left "
+"o shift+left."
+
+# ==AUTO== Automatically translated
+msgid "Which mouse event triggers the action."
+msgstr "Quale evento del mouse attiva l'azione."
+
+# ==AUTO== Automatically translated
+msgid "Grabbed"
+msgstr "Catturato"
+
+# ==AUTO== Automatically translated
+msgid ""
+"Apply this mapping even when the program running in the terminal (e.g. "
+"vim, tmux) has grabbed mouse input."
+msgstr ""
+"Applica questa mappatura anche quando il programma in esecuzione nel "
+"terminale (ad es. vim, tmux) ha catturato il mouse."
+
+# ==AUTO== Automatically translated
+msgid "Ungrabbed"
+msgstr "Non catturato"
+
+# ==AUTO== Automatically translated
+msgid ""
+"Apply this mapping when the mouse is not grabbed by the program running "
+"in the terminal — kitty itself handles it."
+msgstr ""
+"Applica questa mappatura quando il mouse non è catturato dal programma in"
+" esecuzione nel terminale: è kitty stesso a gestirlo."
+
+# ==AUTO== Automatically translated
+msgid "Button:"
+msgstr "Pulsante:"
+
+# ==AUTO== Automatically translated
+msgid "Event type:"
+msgstr "Tipo di evento:"
+
+# ==AUTO== Automatically translated
+msgid "Modes:"
+msgstr "Modalità:"
+
+# ==AUTO== Automatically translated
 msgid "Enabled"
 msgstr "Abilitato"
 
 # ==AUTO== Automatically translated
 msgid "Disabled"
 msgstr "Disabilitato"
-
-# ==AUTO== Automatically translated
-msgid "Add…"
-msgstr "Aggiungi…"
-
-# ==AUTO== Automatically translated
-msgid "Edit…"
-msgstr "Modifica…"
-
-# ==AUTO== Automatically translated
-msgid "Remove"
-msgstr "Rimuovi"
 
 # ==AUTO== Automatically translated
 msgid "Add line"
@@ -475,10 +625,6 @@ msgstr "Scorrimento al pixel"
 # ==AUTO== Automatically translated
 msgid "Momentum Scroll"
 msgstr "Scorrimento con inerzia"
-
-# ==AUTO== Automatically translated
-msgid "Mouse"
-msgstr "Mouse"
 
 # ==AUTO== Automatically translated
 msgid "Mouse Hide Wait"

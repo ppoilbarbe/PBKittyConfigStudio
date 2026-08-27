@@ -6,6 +6,8 @@ import pb_kitty_config_studio.config as config_module
 from pb_kitty_config_studio.config import (
     SchemaNotCuratedError,
     iter_settings,
+    load_default_config_text,
+    load_kitty_version,
     load_schema,
 )
 
@@ -111,3 +113,20 @@ def test_load_schema_raises_for_unknown_fields_anywhere_in_the_tree(
         load_schema()
 
     assert excinfo.value.paths == ["groups[0] > icon"]
+
+
+def test_load_default_config_text_reads_from_the_default_config_path(
+    monkeypatch, tmp_path
+):
+    fake_path = tmp_path / "kitty_default.conf"
+    fake_path.write_text("# font_size 11.0\n", encoding="utf-8")
+    monkeypatch.setattr(config_module, "_DEFAULT_CONFIG_PATH", fake_path)
+    assert load_default_config_text() == "# font_size 11.0\n"
+
+
+def test_load_kitty_version_reads_from_the_version_path(monkeypatch, tmp_path):
+    fake_version = {"version": "0.48.2", "revision": "6d5d0c440"}
+    fake_path = tmp_path / "kitty_version.json"
+    fake_path.write_text(json.dumps(fake_version), encoding="utf-8")
+    monkeypatch.setattr(config_module, "_VERSION_PATH", fake_path)
+    assert load_kitty_version() == fake_version

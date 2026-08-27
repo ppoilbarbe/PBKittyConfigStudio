@@ -33,6 +33,19 @@ re-parsing it, so it stays correct across kitty's own DSL changes.
    `config/schema.json` (`merge_schema.py`), and overwrites that file —
    after backing up the previous version alongside it
    (`schema.json.bak_<ISO date>`, gitignored).
+4. Run `build_actions.py`, which imports the real `kitty.actions` module
+   (`get_all_actions()` + its `groups` title dict), turns it into
+   `config/actions.json` (`extract_actions.py`) — the data behind the
+   Mappings tab's "Default Bindings…" window's "Actions" tab. No merge, no
+   backup: every field comes straight from kitty, nothing to curate.
+5. Run `build_default_config.py`, which imports the real
+   `kitty.config.commented_out_default_config()` and
+   `kitty.constants.str_version`, writing `config/kitty_default.conf`
+   (kitty's pristine example config — used by "Restore Default
+   Configuration…" and the "Default Bindings…" window's keyboard/mouse
+   tabs) and `config/kitty_version.json` (`{"version", "revision"}`, the
+   latter from `git rev-parse --short HEAD` on `kitty_source` — shown in
+   the About dialog). Same no-merge, no-backup deal as `actions.json`.
 
 Only `Option`/`MultiOption` items (plain settings) are included; key/mouse
 bindings (`Mapping`/`ShortcutMapping`/`MouseMapping`) don't fit a simple
@@ -73,4 +86,5 @@ label. See `../CODING.md` for the full curation workflow and the
 Only validated on Linux. On macOS, kitty's own build needs far fewer system
 dependencies (see `kitty_source/docs/build.rst` once cloned) — just run
 `kitty_source/dev.sh build` directly instead of using `pixi.toml` here, then
-`python3 build_schema.py`.
+`python3 build_schema.py`, `python3 build_actions.py` and
+`python3 build_default_config.py`.

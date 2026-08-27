@@ -5,9 +5,11 @@ build artifacts (see `make translate`). Without this hook, a wheel built for
 PyPI would ship no .mo files and the app would silently fall back to English
 (see i18n.py: available_languages() discovers languages by globbing *.mo).
 
-It also force-includes ``config/schema.json``: unlike the old ``schema.py``,
-a JSON data file isn't picked up automatically by hatchling's normal
-"package code" inclusion.
+It also force-includes the four files ``schema_builder`` generates
+(``config/schema.json``, ``config/actions.json``, ``config/kitty_default.conf``,
+``config/kitty_version.json``): unlike the old ``schema.py``, data files
+aren't picked up automatically by hatchling's normal "package code"
+inclusion.
 """
 
 from __future__ import annotations
@@ -41,13 +43,13 @@ class TranslationsBuildHook(BuildHookInterface):
                 "pb_kitty_config_studio.mo"
             )
 
-        schema_path = (
-            Path(self.root)
-            / "src"
-            / "pb_kitty_config_studio"
-            / "config"
-            / "schema.json"
-        )
-        build_data["force_include"][str(schema_path)] = (
-            "pb_kitty_config_studio/config/schema.json"
-        )
+        config_dir = Path(self.root) / "src" / "pb_kitty_config_studio" / "config"
+        for filename in (
+            "schema.json",
+            "actions.json",
+            "kitty_default.conf",
+            "kitty_version.json",
+        ):
+            build_data["force_include"][str(config_dir / filename)] = (
+                f"pb_kitty_config_studio/config/{filename}"
+            )

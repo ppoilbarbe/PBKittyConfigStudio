@@ -5,6 +5,94 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- New **Mappings** tab, alongside the existing Options tab: lists the
+  active `map`/`mouse_map` lines from `kitty.conf` (`core/mappings.py`:
+  `parse_key_mappings()`/`parse_mouse_mappings()`,
+  `apply_key_mappings()`/`apply_mouse_mappings()`), with Add…/Edit…/Remove
+  buttons opening specialized dialogs (`ui/mapping_dialogs.py`:
+  `KeyMappingDialog`/`MouseMappingDialog`) instead of the generic
+  multi-line text editor used for other repeatable settings — a key-combo
+  field with non-blocking syntax hinting
+  (`mappings.looks_like_key_spec()`), an editable action-name combo box
+  pre-filled with common kitty actions, tooltips on every field, and a
+  "Help" button opening kitty's actions documentation.
+- "Default Bindings…" button on each Mappings sub-page, opening a single
+  non-modal, singleton reference window (`ui/main_window.py`:
+  `_DefaultBindingsWindow`) with three tabs: **Keyboard Shortcuts** and
+  **Mouse** (kitty's compiled-in default bindings, parsed from the
+  commented example config into real, copy-pasteable HTML —
+  `core/mappings.py:default_bindings_html()`) and **Actions** (every
+  kitty action's description, from a new
+  `schema_builder/build_actions.py` pipeline — see below —
+  `core/actions.py:actions_reference_html()`).
+- `schema_builder/extract_actions.py` / `build_actions.py`: a third
+  generated data file, `config/actions.json` (142 actions across 11
+  groups on the kitty revision this was generated from), extracted from
+  kitty's own `kitty.actions.get_all_actions()` registry, RST-cleaned to
+  HTML at generation time (`rst_clean.clean_long_text()`) so the runtime
+  app never has to parse RST.
+- `schema_builder/build_default_config.py`: a fourth generated file,
+  `config/kitty_default.conf` — kitty's own pristine, fully-commented
+  example `kitty.conf` (`kitty.config.commented_out_default_config()`),
+  captured once at schema-generation time instead of queried from an
+  installed `kitty` at runtime (see "Changed" below). The same script also
+  writes `config/kitty_version.json` (`{"version", "revision"}`, from
+  `kitty.constants.str_version` and a `git rev-parse --short HEAD` on
+  `kitty_source`) — the exact kitty revision `schema.json`/`actions.json`/
+  `kitty_default.conf` were all generated from, so the three can never
+  drift apart by having been captured from different kitty versions.
+- About dialog: a "Settings based on kitty:" row showing that version and
+  revision (e.g. "0.48.2 (6d5d0c440)").
+- `schema_builder/kitty_python.py`: the re-exec-under-kitty's-bundled-
+  Python logic, extracted out of `build_schema.py` and shared with the two
+  new `build_actions.py`/`build_default_config.py` scripts.
+
+### Changed
+
+- `core/kitty_conf.py:generate_default_config()` no longer queries an
+  installed `kitty` at runtime at all (previously: a throwaway `kitty`
+  window driven over remote control, then later `kitty +runpy`) — it now
+  reads the `config/kitty_default.conf` file bundled at build time (see
+  "Added" above), read once per process and cached. Both "Restore Default
+  Configuration…" and the Mappings tab's "Default Bindings…" window are
+  therefore no longer gated on a locally installed `kitty` and are always
+  enabled.
+- The revert-to-saved-value/reset-to-default icon buttons on each setting
+  row are larger (14×14 → 24×24 icons) for legibility.
+- `MainWindow`'s minimum width is now computed from the actual rendered
+  width every settings row needs to show its label and status/key badges
+  without a horizontal scrollbar (`_apply_minimum_window_width()`,
+  measured from real widget metrics at first show — font/DPI/style/
+  translation-aware, not a hardcoded pixel guess), capped at 75% of the
+  screen's available width (`_MAX_MINIMUM_WIDTH_SCREEN_FRACTION`) so an
+  unusually long translation can't demand a window wider than the screen.
+
+### Fixed
+
+- A setting row's key/status badges stretched taller than their natural
+  height whenever that row's revert/reset buttons were visible (the
+  `QHBoxLayout` header stretched every child to the row's tallest item) —
+  now vertically centered instead.
+- A long, unwrappable `<pre>` block in a setting's description (e.g.
+  `scrollback_pager`'s neovim example) forced its `QLabel`'s
+  `minimumSizeHint()` to ~900px despite word-wrap being enabled (which
+  `minimumSizeHint()` ignores), which in turn forced the *entire*
+  scrollable settings page never to shrink narrower than that — every
+  other row's buttons/badges got clipped off the visible edge on a
+  narrower window even though there was visible space for them. The
+  description label now uses an `Ignored` horizontal size policy so long
+  content wraps within whatever width it's actually given instead of
+  dictating it.
+
+### Removed
+
+- `core/kitty_conf.py:kitty_available()` — no longer needed now that
+  nothing queries an installed `kitty` at runtime.
+
 ## [0.4.1] - 2026-08-26
 
 ### Changed

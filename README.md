@@ -47,7 +47,7 @@ Built with Python and PySide6 (Qt6), the app needs nothing else.
 - **Hot reload** — best-effort `SIGUSR1` to running kitty instances after a
   save.
 - **Restore default configuration** — regenerates kitty's own pristine,
-  fully-commented example `kitty.conf` (via a throwaway `kitty` instance)
+  fully-commented example `kitty.conf` (bundled at build time, see below)
   and overwrites the current file, behind a confirmation dialog and the
   usual timestamped backup.
 - **Translated UI** — English and many other languages out of the box (see
@@ -59,8 +59,15 @@ Built with Python and PySide6 (Qt6), the app needs nothing else.
 ## Requirements
 
 - Python 3.12+
-- [kitty](https://github.com/kovidgoyal/kitty) terminal
 - [pixi](https://pixi.sh) (recommended) to manage the development environment
+
+[kitty](https://github.com/kovidgoyal/kitty) itself is **not** required to
+run this app: the settings schema, action reference and default
+configuration are all generated once at build time from kitty's own source
+(see [CODING.md](CODING.md)) and bundled with the app, so it never queries
+an installed kitty. You'll obviously want kitty installed to actually use
+the `kitty.conf` you edit with it, and running for hot reload after a save
+to take effect.
 
 ## Quick Start
 

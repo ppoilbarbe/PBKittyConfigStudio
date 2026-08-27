@@ -65,13 +65,26 @@ _datas = [
     for mo in sorted(_locale_root.glob("*/LC_MESSAGES/pb_kitty_config_studio.mo"))
 ]
 
-# The bundled app icon, plus the settings schema — a JSON data file
-# (config/schema.json), not part of the package's code, so it needs an
-# explicit data entry.
+# The bundled app icon, plus the schema_builder-generated data files
+# (config/schema.json, config/actions.json, config/kitty_default.conf,
+# config/kitty_version.json), not part of the package's code, so they need
+# explicit data entries.
 _datas += [
     ("src/pb_kitty_config_studio/resources", "pb_kitty_config_studio/resources"),
     (
         "src/pb_kitty_config_studio/config/schema.json",
+        "pb_kitty_config_studio/config",
+    ),
+    (
+        "src/pb_kitty_config_studio/config/actions.json",
+        "pb_kitty_config_studio/config",
+    ),
+    (
+        "src/pb_kitty_config_studio/config/kitty_default.conf",
+        "pb_kitty_config_studio/config",
+    ),
+    (
+        "src/pb_kitty_config_studio/config/kitty_version.json",
         "pb_kitty_config_studio/config",
     ),
 ]

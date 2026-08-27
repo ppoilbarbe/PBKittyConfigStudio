@@ -49,6 +49,9 @@ msgstr "Version de Python :"
 msgid "PySide6 version:"
 msgstr "Version de PySide6 :"
 
+msgid "Settings based on kitty:"
+msgstr "Réglages basés sur kitty :"
+
 msgid "Revert to saved value"
 msgstr "Revenir à la valeur enregistrée"
 
@@ -61,14 +64,53 @@ msgstr "défaut"
 msgid "modified"
 msgstr "modifié"
 
+msgid "Add…"
+msgstr "Ajouter…"
+
+msgid "Edit…"
+msgstr "Modifier…"
+
+msgid "Remove"
+msgstr "Supprimer"
+
+msgid "Default Bindings…"
+msgstr "Raccourcis par défaut…"
+
+msgid "(unbind)"
+msgstr "(désactivé)"
+
+msgid "(no action)"
+msgstr "(aucune action)"
+
+msgid "kitty Default Bindings"
+msgstr "Raccourcis par défaut de kitty"
+
+msgid "Keyboard Shortcuts"
+msgstr "Raccourcis clavier"
+
+msgid "Mouse"
+msgstr "Souris"
+
+msgid "Actions"
+msgstr "Actions"
+
 msgid "PBKittyConfigStudio"
 msgstr "PBKittyConfigStudio"
+
+msgid "Options"
+msgstr "Options"
+
+msgid "Mappings"
+msgstr "Mappages"
+
+msgid "Ready"
+msgstr "Prêt"
 
 msgid "Search settings…"
 msgstr "Rechercher un réglage…"
 
-msgid "Ready"
-msgstr "Prêt"
+msgid "Could not fetch kitty defaults"
+msgstr "Impossible de récupérer les valeurs par défaut de kitty"
 
 msgid "&File"
 msgstr "&Fichier"
@@ -173,20 +215,97 @@ msgstr "Configuration par défaut restaurée"
 msgid "Schema not curated"
 msgstr "Schéma non curé"
 
+msgid ""
+"The kitty action to run. Pick a suggestion or type any action name — not "
+"limited to this list."
+msgstr ""
+"L'action kitty à exécuter. Choisissez une suggestion ou saisissez "
+"n'importe quel nom d'action : la liste n'est pas limitative."
+
+msgid ""
+"Arguments for the action, exactly as they would appear after the action "
+"name on the map/mouse_map line."
+msgstr ""
+"Arguments de l'action, exactement comme ils apparaîtraient après le nom "
+"de l'action sur la ligne map/mouse_map."
+
+msgid "Action:"
+msgstr "Action :"
+
+msgid "Arguments:"
+msgstr "Arguments :"
+
+msgid "Edit Key Mapping"
+msgstr "Modifier le raccourci clavier"
+
+msgid "Add Key Mapping"
+msgstr "Ajouter un raccourci clavier"
+
+msgid ""
+"Key combination as kitty expects it, e.g. ctrl+shift+t or "
+"kitty_mod+enter. Chain combinations with '>' for a multi-key sequence, "
+"e.g. ctrl+x>ctrl+s."
+msgstr ""
+"Combinaison de touches telle que kitty l'attend, par exemple ctrl+shift+t"
+" ou kitty_mod+enter. Enchaînez les combinaisons avec « > » pour une "
+"séquence multi-touches, par exemple ctrl+x>ctrl+s."
+
+msgid "This doesn't look like a valid key combination — it will be saved as-is."
+msgstr ""
+"Ceci ne ressemble pas à une combinaison de touches valide : elle sera "
+"tout de même enregistrée telle quelle."
+
+msgid "Key:"
+msgstr "Touche :"
+
+msgid "Edit Mouse Mapping"
+msgstr "Modifier le mappage souris"
+
+msgid "Add Mouse Mapping"
+msgstr "Ajouter un mappage souris"
+
+msgid "Mouse button, optionally prefixed with modifiers, e.g. left or shift+left."
+msgstr ""
+"Bouton de la souris, éventuellement précédé de modificateurs, par exemple"
+" left ou shift+left."
+
+msgid "Which mouse event triggers the action."
+msgstr "Événement souris qui déclenche l'action."
+
+msgid "Grabbed"
+msgstr "Capturé"
+
+msgid ""
+"Apply this mapping even when the program running in the terminal (e.g. "
+"vim, tmux) has grabbed mouse input."
+msgstr ""
+"Applique ce mappage même quand le programme lancé dans le terminal (par "
+"exemple vim, tmux) a capturé la souris."
+
+msgid "Ungrabbed"
+msgstr "Non capturé"
+
+msgid ""
+"Apply this mapping when the mouse is not grabbed by the program running "
+"in the terminal — kitty itself handles it."
+msgstr ""
+"Applique ce mappage quand la souris n'est pas capturée par le programme "
+"lancé dans le terminal : c'est kitty lui-même qui la gère."
+
+msgid "Button:"
+msgstr "Bouton :"
+
+msgid "Event type:"
+msgstr "Type d'événement :"
+
+msgid "Modes:"
+msgstr "Modes :"
+
 msgid "Enabled"
 msgstr "Activé"
 
 msgid "Disabled"
 msgstr "Désactivé"
-
-msgid "Add…"
-msgstr "Ajouter…"
-
-msgid "Edit…"
-msgstr "Modifier…"
-
-msgid "Remove"
-msgstr "Supprimer"
 
 msgid "Add line"
 msgstr "Ajouter une ligne"
@@ -369,9 +488,6 @@ msgstr "Défilement au pixel"
 
 msgid "Momentum Scroll"
 msgstr "Défilement avec inertie"
-
-msgid "Mouse"
-msgstr "Souris"
 
 msgid "Mouse Hide Wait"
 msgstr "Délai avant masquage de la souris"

@@ -1,0 +1,780 @@
+{
+  "groups": [
+    {
+      "code": "cp",
+      "title": "Copy/paste",
+      "actions": [
+        {
+          "name": "clear_selection",
+          "short_help_html": "<p>Clear the current selection</p>",
+          "long_help_html": ""
+        },
+        {
+          "name": "copy_and_clear_or_interrupt",
+          "short_help_html": "<p>Copy the selected text from the active window to the clipboard and clear selection, if no selection, send SIGINT (aka <kbd>ctrl+c</kbd>)</p>",
+          "long_help_html": ""
+        },
+        {
+          "name": "copy_ansi_to_clipboard",
+          "short_help_html": "<p>Copy the selected text from the active window to the clipboard with ANSI formatting codes</p>",
+          "long_help_html": ""
+        },
+        {
+          "name": "copy_last_command_output",
+          "short_help_html": "<p>Copy the last non-empty output from a shell command to the clipboard</p>",
+          "long_help_html": "<p>Requires shell_integration to work</p>"
+        },
+        {
+          "name": "copy_or_interrupt",
+          "short_help_html": "<p>Copy the selected text from the active window to the clipboard, if no selection, send SIGINT (aka <kbd>ctrl+c</kbd>)</p>",
+          "long_help_html": ""
+        },
+        {
+          "name": "copy_or_noop",
+          "short_help_html": "<p>Copy the selected text from the active window to the clipboard, if no selection, pass the key through to the application running in the terminal.</p>",
+          "long_help_html": ""
+        },
+        {
+          "name": "copy_selection_or_last_command_output",
+          "short_help_html": "<p>Copy the selected text from the active window to the clipboard, if no selection, copy the last command output (requires shell integration to work)</p>",
+          "long_help_html": ""
+        },
+        {
+          "name": "copy_to_clipboard",
+          "short_help_html": "<p>Copy the selected text from the active window to the clipboard</p>",
+          "long_help_html": ""
+        },
+        {
+          "name": "pass_selection_to_program",
+          "short_help_html": "<p>Pass the selected text from the active window to the specified program</p>",
+          "long_help_html": ""
+        },
+        {
+          "name": "paste",
+          "short_help_html": "<p>Paste the specified text into the current window. ANSI C escapes are decoded.</p>",
+          "long_help_html": ""
+        },
+        {
+          "name": "copy_to_buffer",
+          "short_help_html": "<p>Copy the selection from the active window to the specified buffer</p>",
+          "long_help_html": "<p>See cpbuf for details.</p>"
+        },
+        {
+          "name": "paste_from_buffer",
+          "short_help_html": "<p>Paste from the specified buffer to the active window</p>",
+          "long_help_html": "<p>See cpbuf for details.</p>"
+        },
+        {
+          "name": "paste_from_clipboard",
+          "short_help_html": "<p>Paste from the clipboard to the active window</p>",
+          "long_help_html": ""
+        },
+        {
+          "name": "paste_from_selection",
+          "short_help_html": "<p>Paste from the primary selection, if present, otherwise the clipboard to the active window</p>",
+          "long_help_html": ""
+        }
+      ]
+    },
+    {
+      "code": "sc",
+      "title": "Scrolling",
+      "actions": [
+        {
+          "name": "scroll_end",
+          "short_help_html": "<p>Scroll to the bottom of the scrollback buffer when in main screen</p>",
+          "long_help_html": ""
+        },
+        {
+          "name": "scroll_home",
+          "short_help_html": "<p>Scroll to the top of the scrollback buffer when in main screen</p>",
+          "long_help_html": ""
+        },
+        {
+          "name": "scroll_line_down",
+          "short_help_html": "<p>Scroll down by one line when in main screen. To scroll by different amounts, you can map the remote_control</p>",
+          "long_help_html": "<p>scroll-window action. Pass the <code>smooth</code> argument to have the scrolling be animated. For example:</p>\n<pre><code>map kitty_mod+down scroll_line_down smooth</code></pre>"
+        },
+        {
+          "name": "scroll_line_up",
+          "short_help_html": "<p>Scroll up by one line when in main screen. To scroll by different amounts, you can map the remote_control</p>",
+          "long_help_html": "<p>scroll-window action. Pass the <code>smooth</code> argument to have the scrolling be animated. For example:</p>\n<pre><code>map kitty_mod+up scroll_line_up smooth</code></pre>"
+        },
+        {
+          "name": "scroll_page_down",
+          "short_help_html": "<p>Scroll down by one page when in main screen. To scroll by different amounts, you can map the remote_control scroll-window action.</p>",
+          "long_help_html": ""
+        },
+        {
+          "name": "scroll_page_up",
+          "short_help_html": "<p>Scroll up by one page when in main screen. To scroll by different amounts, you can map the remote_control scroll-window action.</p>",
+          "long_help_html": ""
+        },
+        {
+          "name": "scroll_prompt_to_bottom",
+          "short_help_html": "<p>Scroll prompt to the bottom of the screen, filling in extra lines from the scrollback buffer, when in main screen</p>",
+          "long_help_html": ""
+        },
+        {
+          "name": "scroll_prompt_to_top",
+          "short_help_html": "<p>Scroll prompt to the top of the screen, filling screen with empty lines, when in main screen. To avoid putting the lines above the prompt into the scrollback use scroll_prompt_to_top y</p>",
+          "long_help_html": ""
+        },
+        {
+          "name": "scroll_to_prompt",
+          "short_help_html": "<p>Scroll to the previous/next shell command prompt</p>",
+          "long_help_html": "<p>Allows easy jumping from one command to the next. Requires working shell_integration. Takes two optional numbers as arguments:</p>\n<p>The first is the number of prompts to jump; negative values jump up and positive values jump down. A value of zero will jump to the last prompt visited by this action. Defaults to -1</p>\n<p>The second is the number of lines to show above the prompt that was jumped to. This is somewhat like `less`'s `--jump-target` option or vim's `scrolloff` setting. Defaults to 0.</p>\n<p>For example:</p>\n<pre><code>map ctrl+p scroll_to_prompt -1 3  # jump to previous, showing 3 lines prior\nmap ctrl+n scroll_to_prompt 1     # jump to next\nmap ctrl+o scroll_to_prompt 0     # jump to last visited</code></pre>"
+        },
+        {
+          "name": "search_scrollback",
+          "short_help_html": "<p>Search scrollback in a pager like less. If there is selected text, it is automatically searched for.</p>",
+          "long_help_html": "<p>Note that this assumes that pressing the / key triggers search mode in the page configured as the scrollback pager.</p>"
+        },
+        {
+          "name": "show_first_command_output_on_screen",
+          "short_help_html": "<p>Show output from the first shell command on screen in a pager like less</p>",
+          "long_help_html": "<p>Requires shell_integration to work</p>"
+        },
+        {
+          "name": "show_last_command_output",
+          "short_help_html": "<p>Show output from the last shell command in a pager like less</p>",
+          "long_help_html": "<p>Requires shell_integration to work</p>"
+        },
+        {
+          "name": "show_last_non_empty_command_output",
+          "short_help_html": "<p>Show the last non-empty output from a shell command in a pager like less</p>",
+          "long_help_html": "<p>Requires shell_integration to work</p>"
+        },
+        {
+          "name": "show_last_visited_command_output",
+          "short_help_html": "<p>Show the first command output below the last scrolled position via scroll_to_prompt</p>",
+          "long_help_html": "<p>or the last mouse clicked command output in a pager like less</p>\n<p>Requires shell_integration to work</p>"
+        },
+        {
+          "name": "show_scrollback",
+          "short_help_html": "<p>Show scrollback in a pager like less</p>",
+          "long_help_html": ""
+        }
+      ]
+    },
+    {
+      "code": "win",
+      "title": "Window management",
+      "actions": [
+        {
+          "name": "set_window_title",
+          "short_help_html": "<p>Change the title of the active window interactively, by typing in the new title.</p>",
+          "long_help_html": "<p>If you specify an argument to this action then that is used as the title instead of asking for it. Use the empty string (\"\") to reset the title to default. Use a space (\" \") to indicate that the prompt should not be pre-filled. For example:</p>\n<pre><code># interactive usage\nmap f1 set_window_title\n# set a specific title\nmap f2 set_window_title some title\n# reset to default\nmap f3 set_window_title \"\"\n# interactive usage without prefilled prompt\nmap f3 set_window_title \" \"</code></pre>"
+        },
+        {
+          "name": "close_other_windows_in_tab",
+          "short_help_html": "<p>Close all windows in the tab other than the currently active window</p>",
+          "long_help_html": ""
+        },
+        {
+          "name": "eighth_window",
+          "short_help_html": "<p>Focus the eighth window</p>",
+          "long_help_html": ""
+        },
+        {
+          "name": "fifth_window",
+          "short_help_html": "<p>Focus the fifth window</p>",
+          "long_help_html": ""
+        },
+        {
+          "name": "first_window",
+          "short_help_html": "<p>Focus the first window</p>",
+          "long_help_html": ""
+        },
+        {
+          "name": "focus_visible_window",
+          "short_help_html": "<p>Focus a visible window by pressing the number of the window. Window numbers are displayed</p>",
+          "long_help_html": "<p>over the windows for easy selection in this mode. See <code>visual_window_select_characters</code>.</p>"
+        },
+        {
+          "name": "fourth_window",
+          "short_help_html": "<p>Focus the fourth window</p>",
+          "long_help_html": ""
+        },
+        {
+          "name": "move_window",
+          "short_help_html": "<p>Move the window in the specified direction</p>",
+          "long_help_html": "<p>For example:</p>\n<pre><code>map ctrl+left move_window left\nmap ctrl+down move_window bottom</code></pre>"
+        },
+        {
+          "name": "move_window_backward",
+          "short_help_html": "<p>Move active window backward (swap it with the previous window)</p>",
+          "long_help_html": ""
+        },
+        {
+          "name": "move_window_forward",
+          "short_help_html": "<p>Move active window forward (swap it with the next window)</p>",
+          "long_help_html": ""
+        },
+        {
+          "name": "move_window_to_top",
+          "short_help_html": "<p>Move active window to the top (make it the first window)</p>",
+          "long_help_html": ""
+        },
+        {
+          "name": "neighboring_window",
+          "short_help_html": "<p>Focus the neighboring window in the current tab</p>",
+          "long_help_html": "<p>For example:</p>\n<pre><code>map ctrl+left neighboring_window left\nmap ctrl+down neighboring_window bottom</code></pre>"
+        },
+        {
+          "name": "next_window",
+          "short_help_html": "<p>Focus the next window in the current tab. Does not traverse overlay windows.</p>",
+          "long_help_html": ""
+        },
+        {
+          "name": "ninth_window",
+          "short_help_html": "<p>Focus the ninth window</p>",
+          "long_help_html": ""
+        },
+        {
+          "name": "nth_window",
+          "short_help_html": "<p>Focus the nth window if positive or the previously active windows if negative. When the number is larger</p>",
+          "long_help_html": "<p>than the number of windows focus the last window. For example:</p>\n<pre><code># focus the previously active window\nmap ctrl+p nth_window -1\n# focus the first window\nmap ctrl+1 nth_window 0</code></pre>"
+        },
+        {
+          "name": "previous_window",
+          "short_help_html": "<p>Focus the previous window in the current tab. Does not traverse overlay windows.</p>",
+          "long_help_html": ""
+        },
+        {
+          "name": "reset_window_sizes",
+          "short_help_html": "<p>Reset window sizes undoing any dynamic resizing of windows</p>",
+          "long_help_html": ""
+        },
+        {
+          "name": "resize_window",
+          "short_help_html": "<p>Resize the active window by the specified amount</p>",
+          "long_help_html": "<p>See window_resizing for details.</p>"
+        },
+        {
+          "name": "second_window",
+          "short_help_html": "<p>Focus the second window</p>",
+          "long_help_html": ""
+        },
+        {
+          "name": "seventh_window",
+          "short_help_html": "<p>Focus the seventh window</p>",
+          "long_help_html": ""
+        },
+        {
+          "name": "sixth_window",
+          "short_help_html": "<p>Focus the sixth window</p>",
+          "long_help_html": ""
+        },
+        {
+          "name": "swap_with_window",
+          "short_help_html": "<p>Swap the current window with another window in the current tab, selected visually. See <code>visual_window_select_characters</code></p>",
+          "long_help_html": ""
+        },
+        {
+          "name": "tenth_window",
+          "short_help_html": "<p>Focus the tenth window</p>",
+          "long_help_html": ""
+        },
+        {
+          "name": "third_window",
+          "short_help_html": "<p>Focus the third window</p>",
+          "long_help_html": ""
+        },
+        {
+          "name": "close_os_window",
+          "short_help_html": "<p>Close the currently active OS Window</p>",
+          "long_help_html": ""
+        },
+        {
+          "name": "close_other_os_windows",
+          "short_help_html": "<p>Close all other OS Windows other than the OS Window containing the currently active window</p>",
+          "long_help_html": ""
+        },
+        {
+          "name": "close_window",
+          "short_help_html": "<p>Close the currently active window</p>",
+          "long_help_html": ""
+        },
+        {
+          "name": "close_window_with_confirmation",
+          "short_help_html": "<p>Close window with confirmation</p>",
+          "long_help_html": "<p>Asks for confirmation before closing the window. If you don't want the confirmation when the window is sitting at a shell prompt (requires shell_integration), use:</p>\n<pre><code>map f1 close_window_with_confirmation ignore-shell</code></pre>"
+        },
+        {
+          "name": "detach_window",
+          "short_help_html": "<p>Detach a window, moving it to another tab or OS Window</p>",
+          "long_help_html": "<p>See detaching windows for details.</p>"
+        },
+        {
+          "name": "new_os_window",
+          "short_help_html": "<p>New OS Window</p>",
+          "long_help_html": ""
+        },
+        {
+          "name": "new_os_window_with_cwd",
+          "short_help_html": "<p>New OS Window with the same working directory as the currently active window.</p>",
+          "long_help_html": "<p>The new OS Window is added to the currently active session, if any.</p>"
+        },
+        {
+          "name": "new_window",
+          "short_help_html": "<p>Create a new window</p>",
+          "long_help_html": ""
+        },
+        {
+          "name": "new_window_with_cwd",
+          "short_help_html": "<p>Create a new window with working directory same as that of the active window.</p>",
+          "long_help_html": "<p>The new window will belong to the active session if any.</p>"
+        },
+        {
+          "name": "nth_os_window",
+          "short_help_html": "<p>Focus the nth OS window if positive or the previously active OS windows if negative. When the number is larger</p>",
+          "long_help_html": "<p>than the number of OS windows focus the last OS window. A value of zero will refocus the currently focused OS window, this is useful if focus is not on any kitty OS window at all, however, it will only work if the window manager allows applications to grab focus. For example:</p>\n<pre><code># focus the previously active kitty OS window\nmap ctrl+p nth_os_window -1\n# focus the current kitty OS window (grab focus)\nmap ctrl+0 nth_os_window 0\n# focus the first kitty OS window\nmap ctrl+1 nth_os_window 1\n# focus the last kitty OS window\nmap ctrl+1 nth_os_window 999</code></pre>"
+        },
+        {
+          "name": "quit",
+          "short_help_html": "<p>Quit, closing all windows</p>",
+          "long_help_html": ""
+        },
+        {
+          "name": "set_background_opacity",
+          "short_help_html": "<p>Set the background opacity for the active OS Window</p>",
+          "long_help_html": "<p>For example:</p>\n<pre><code>map f1 set_background_opacity +0.1\nmap f2 set_background_opacity -0.1\nmap f3 set_background_opacity 0.5</code></pre>"
+        },
+        {
+          "name": "start_resizing_window",
+          "short_help_html": "<p>Resize the active window interactively</p>",
+          "long_help_html": "<p>See window_resizing for details.</p>"
+        },
+        {
+          "name": "toggle_fullscreen",
+          "short_help_html": "<p>Toggle the fullscreen status of the active OS Window</p>",
+          "long_help_html": ""
+        },
+        {
+          "name": "toggle_maximized",
+          "short_help_html": "<p>Toggle the maximized status of the active OS Window</p>",
+          "long_help_html": ""
+        },
+        {
+          "name": "toggle_tab",
+          "short_help_html": "<p>Toggle to the tab matching the specified expression</p>",
+          "long_help_html": "<p>Switches to the matching tab if another tab is current, otherwise switches to the last used tab. Useful to easily switch to and back from a tab using a single shortcut. Note that toggling works only between tabs in the same OS window. See search_syntax for details on the match expression. For example:</p>\n<pre><code>map f1 toggle_tab title:mytab</code></pre>"
+        },
+        {
+          "name": "toggle_window_title_bars",
+          "short_help_html": "<p>Temporarily show window title bars to allow drag-to-reorder</p>",
+          "long_help_html": "<p>When window title bars are hidden (because <code>window_title_bar_min_windows</code> is not met), this action forces them temporarily visible so that they can be dragged to reorder windows. After any drag operation completes, the bars are automatically hidden again. Press again to cancel before dragging.</p>\n<p>Has no effect on tabs where title bars are already naturally visible.</p>\n<p>Map an action to this, then press it before dragging a window title bar.</p>"
+        }
+      ]
+    },
+    {
+      "code": "tab",
+      "title": "Tab management",
+      "actions": [
+        {
+          "name": "close_other_tabs_in_os_window",
+          "short_help_html": "<p>Close all the tabs in the current OS window other than the currently active tab</p>",
+          "long_help_html": ""
+        },
+        {
+          "name": "close_tab",
+          "short_help_html": "<p>Close the current tab</p>",
+          "long_help_html": ""
+        },
+        {
+          "name": "detach_tab",
+          "short_help_html": "<p>Detach a tab, moving it to another OS Window. You can also use drag and drop to detach tabs.</p>",
+          "long_help_html": "<p>See detaching windows for details.</p>"
+        },
+        {
+          "name": "goto_tab",
+          "short_help_html": "<p>Go to the specified tab, by number, starting with 1</p>",
+          "long_help_html": "<p>Zero and negative numbers go to previously active tabs. Use the <code>select_tab</code> action to interactively select a tab to go to.</p>"
+        },
+        {
+          "name": "move_tab_backward",
+          "short_help_html": "<p>Move the active tab backward. You can also use drag and drop to re-arrange tabs.</p>",
+          "long_help_html": ""
+        },
+        {
+          "name": "move_tab_forward",
+          "short_help_html": "<p>Move the active tab forward. You can also use drag and drop to re-arrange tabs.</p>",
+          "long_help_html": ""
+        },
+        {
+          "name": "new_tab",
+          "short_help_html": "<p>Create a new tab</p>",
+          "long_help_html": ""
+        },
+        {
+          "name": "new_tab_with_cwd",
+          "short_help_html": "<p>Create a new tab with working directory for the window in it set to the same as the active window.</p>",
+          "long_help_html": "<p>The tab is added to the currently active session, if any.</p>"
+        },
+        {
+          "name": "next_tab",
+          "short_help_html": "<p>Make the next tab active</p>",
+          "long_help_html": ""
+        },
+        {
+          "name": "previous_tab",
+          "short_help_html": "<p>Make the previous tab active</p>",
+          "long_help_html": ""
+        },
+        {
+          "name": "select_tab",
+          "short_help_html": "<p>Interactively select a tab to switch to</p>",
+          "long_help_html": ""
+        },
+        {
+          "name": "set_tab_title",
+          "short_help_html": "<p>Change the title of the active tab interactively, by typing in the new title.</p>",
+          "long_help_html": "<p>If you specify an argument to this action then that is used as the title instead of asking for it. Use the empty string (\"\") to reset the title to default. Use a space (\" \") to indicate that the prompt should not be pre-filled. For example:</p>\n<pre><code># interactive usage\nmap f1 set_tab_title\n# set a specific title\nmap f2 set_tab_title some title\n# reset to default\nmap f3 set_tab_title \"\"\n# interactive usage without prefilled prompt\nmap f3 set_tab_title \" \"</code></pre>"
+        }
+      ]
+    },
+    {
+      "code": "fs",
+      "title": "Font sizes",
+      "actions": [
+        {
+          "name": "change_font_size",
+          "short_help_html": "<p>Change the font size for the current or all OS Windows</p>",
+          "long_help_html": "<p>See conf-kitty-shortcuts.fonts for details.</p>"
+        }
+      ]
+    },
+    {
+      "code": "mouse",
+      "title": "Mouse actions",
+      "actions": [
+        {
+          "name": "mouse_click_url",
+          "short_help_html": "<p>Click the URL under the mouse</p>",
+          "long_help_html": ""
+        },
+        {
+          "name": "mouse_click_url_or_select",
+          "short_help_html": "<p>Click the URL under the mouse only if the screen has no selection</p>",
+          "long_help_html": ""
+        },
+        {
+          "name": "mouse_handle_click",
+          "short_help_html": "<p>Handle a mouse click</p>",
+          "long_help_html": "<p>Try to perform the specified actions one after the other till one of them is successful. Supported actions are:</p>\n<pre><code>selection - check for a selection and if one exists abort processing\nlink - if a link exists under the mouse, click it\nprompt - if the mouse click happens at a shell prompt move the cursor to the mouse location</code></pre>\n<p>For examples, see conf-kitty-mouse.mousemap</p>"
+        },
+        {
+          "name": "mouse_select_command_output",
+          "short_help_html": "<p>Select clicked command output</p>",
+          "long_help_html": "<p>Requires shell_integration to work</p>"
+        },
+        {
+          "name": "mouse_selection",
+          "short_help_html": "<p>Manipulate the selection based on the current mouse position</p>",
+          "long_help_html": "<p>For examples, see conf-kitty-mouse.mousemap</p>"
+        },
+        {
+          "name": "mouse_show_command_output",
+          "short_help_html": "<p>Show clicked command output in a pager like less</p>",
+          "long_help_html": "<p>Requires shell_integration to work</p>"
+        },
+        {
+          "name": "paste_selection",
+          "short_help_html": "<p>Paste the current primary selection</p>",
+          "long_help_html": ""
+        },
+        {
+          "name": "paste_selection_or_clipboard",
+          "short_help_html": "<p>Paste the current primary selection or the clipboard if no selection is present</p>",
+          "long_help_html": ""
+        }
+      ]
+    },
+    {
+      "code": "mk",
+      "title": "Marks",
+      "actions": [
+        {
+          "name": "remove_marker",
+          "short_help_html": "<p>Remove a previously created marker</p>",
+          "long_help_html": ""
+        },
+        {
+          "name": "scroll_to_mark",
+          "short_help_html": "<p>Scroll to the next or previous mark of the specified type</p>",
+          "long_help_html": ""
+        },
+        {
+          "name": "toggle_marker",
+          "short_help_html": "<p>Toggle the current marker on/off</p>",
+          "long_help_html": ""
+        },
+        {
+          "name": "create_marker",
+          "short_help_html": "<p>Create a new marker</p>",
+          "long_help_html": ""
+        }
+      ]
+    },
+    {
+      "code": "lay",
+      "title": "Layouts",
+      "actions": [
+        {
+          "name": "goto_layout",
+          "short_help_html": "<p>Switch to the named layout</p>",
+          "long_help_html": "<p>In case there are multiple layouts with the same name and different options, specify the full layout definition or a unique prefix of the full definition.</p>\n<p>For example:</p>\n<pre><code>map f1 goto_layout tall\nmap f2 goto_layout fat:bias=20</code></pre>"
+        },
+        {
+          "name": "last_used_layout",
+          "short_help_html": "<p>Go to the previously used layout</p>",
+          "long_help_html": ""
+        },
+        {
+          "name": "layout_action",
+          "short_help_html": "<p>Perform a layout specific action. See layouts for details</p>",
+          "long_help_html": ""
+        },
+        {
+          "name": "next_layout",
+          "short_help_html": "<p>Go to the next enabled layout. Can optionally supply an integer to jump by the specified number.</p>",
+          "long_help_html": ""
+        },
+        {
+          "name": "toggle_layout",
+          "short_help_html": "<p>Toggle the named layout</p>",
+          "long_help_html": "<p>Switches to the named layout if another layout is current, otherwise switches to the last used layout. Useful to \"zoom\" a window temporarily by switching to the stack layout. See also <code>scrollback_fill_enlarged_window</code> if you would like content from the scrollback buffer to scroll down into the zoomed window. For example:</p>\n<pre><code>map f1 toggle_layout stack</code></pre>"
+        }
+      ]
+    },
+    {
+      "code": "misc",
+      "title": "Miscellaneous",
+      "actions": [
+        {
+          "name": "send_key",
+          "short_help_html": "<p>Send the specified keys to the active window.</p>",
+          "long_help_html": "<p>Note that the key will be sent only if the current keyboard mode of the program running in the terminal supports it. Both key press and key release are sent. First presses for all specified keys and then releases in reverse order. To send a pattern of press and release for multiple keys use the <code>combine</code> action. For example:</p>\n<pre><code>map f1 send_key ctrl+x alt+y\nmap f1 combine : send_key ctrl+x : send_key alt+y</code></pre>"
+        },
+        {
+          "name": "send_text",
+          "short_help_html": "<p>Send the specified text to the active window</p>",
+          "long_help_html": "<p>See <code>send_text</code> for details.</p>"
+        },
+        {
+          "name": "show_kitty_doc",
+          "short_help_html": "<p>Display the specified kitty documentation, preferring a local copy, if found.</p>",
+          "long_help_html": "<p>For example:</p>\n<pre><code># show the config docs\nmap f1 show_kitty_doc conf\n# show the ssh kitten docs\nmap f1 show_kitty_doc kittens/ssh</code></pre>"
+        },
+        {
+          "name": "signal_child",
+          "short_help_html": "<p>Send the specified SIGNAL to the foreground process in the active window</p>",
+          "long_help_html": "<p>For example:</p>\n<pre><code>map f1 signal_child SIGTERM</code></pre>"
+        },
+        {
+          "name": "clear_terminal",
+          "short_help_html": "<p>Clear the terminal</p>",
+          "long_help_html": "<p>See <code>reset_terminal</code> for details. For example:</p>\n<pre><code># Reset the terminal\nmap f1 clear_terminal reset active\n# Clear the terminal screen by erasing all contents\nmap f1 clear_terminal clear active\n# Clear the terminal scrollback by erasing it\nmap f1 clear_terminal scrollback active\n# Scroll the contents of the screen into the scrollback\nmap f1 clear_terminal scroll active\n# Clear everything on screen up to the line with the cursor or the start of the current prompt (needs shell integration)\n# Useful for clearing the screen up to the shell prompt and moving the shell prompt to the top of the screen.\nmap f1 clear_terminal to_cursor active\n# Same as above except cleared lines are moved into scrollback\nmap f1 clear_terminal to_cursor_scroll active\n# Erase the last command and its output (needs shell integration to work)\nmap f1 clear_terminal last_command active</code></pre>"
+        },
+        {
+          "name": "combine",
+          "short_help_html": "<p>Combine multiple actions and map to a single keypress</p>",
+          "long_help_html": "<p>The syntax is:</p>\n<pre><code>map key combine &lt;separator&gt; action1 &lt;separator&gt; action2 &lt;separator&gt; action3 ...</code></pre>\n<p>For example:</p>\n<pre><code>map kitty_mod+e combine : new_window : next_layout\nmap kitty_mod+e combine | new_tab | goto_tab -1</code></pre>"
+        },
+        {
+          "name": "command_palette",
+          "short_help_html": "<p>Browse and trigger keyboard shortcuts and actions in a searchable overlay (/kittens/command-palette)</p>",
+          "long_help_html": ""
+        },
+        {
+          "name": "disable_ligatures_in",
+          "short_help_html": "<p>Turn on/off ligatures in the specified window</p>",
+          "long_help_html": "<p>See <code>disable_ligatures</code> for details</p>"
+        },
+        {
+          "name": "discard_event",
+          "short_help_html": "<p>Discard this event completely ignoring it</p>",
+          "long_help_html": ""
+        },
+        {
+          "name": "edit_config_file",
+          "short_help_html": "<p>Edit the kitty.conf config file in your favorite text editor</p>",
+          "long_help_html": ""
+        },
+        {
+          "name": "grab_keyboard",
+          "short_help_html": "<p>Grab the keyboard. This means global shortcuts defined in the OS will be passed to kitty instead. Useful if</p>",
+          "long_help_html": "<p>you want to create an OS modal window. How well this works depends on the OS/window manager/desktop environment. On Wayland it works only if the compositor implements the <a href=\"https://wayland.app/protocols/keyboard-shortcuts-inhibit-unstable-v1\" target=\"_blank\" rel=\"noopener\">inhibit-keyboard-shortcuts protocol</a>. On macOS Apple doesn't allow applications to grab the keyboard without special permissions, so it doesn't work.</p>"
+        },
+        {
+          "name": "hide_macos_app",
+          "short_help_html": "<p>Hide macOS kitty application</p>",
+          "long_help_html": ""
+        },
+        {
+          "name": "hide_macos_other_apps",
+          "short_help_html": "<p>Hide macOS other applications</p>",
+          "long_help_html": ""
+        },
+        {
+          "name": "input_unicode_character",
+          "short_help_html": "<p>Input an arbitrary unicode character. See /kittens/unicode_input for details.</p>",
+          "long_help_html": ""
+        },
+        {
+          "name": "kitten",
+          "short_help_html": "<p>Run the specified kitten. See /kittens/custom for details</p>",
+          "long_help_html": ""
+        },
+        {
+          "name": "kitty_shell",
+          "short_help_html": "<p>Run the kitty shell to control kitty with commands</p>",
+          "long_help_html": ""
+        },
+        {
+          "name": "launch",
+          "short_help_html": "<p>Launch the specified program in a new window/tab/etc.</p>",
+          "long_help_html": "<p>See launch for details</p>"
+        },
+        {
+          "name": "load_config_file",
+          "short_help_html": "<p>Reload the config file</p>",
+          "long_help_html": "<p>If mapped without arguments reloads the default config file, otherwise loads the specified config files, in order. Loading a config file <em>replaces</em> all config options. For example:</p>\n<pre><code>map f5 load_config_file /path/to/some/kitty.conf</code></pre>"
+        },
+        {
+          "name": "macos_cycle_through_os_windows",
+          "short_help_html": "<p>Cycle through OS windows on macOS</p>",
+          "long_help_html": ""
+        },
+        {
+          "name": "macos_cycle_through_os_windows_backwards",
+          "short_help_html": "<p>Cycle through OS windows backwards on macOS</p>",
+          "long_help_html": ""
+        },
+        {
+          "name": "minimize_macos_window",
+          "short_help_html": "<p>Minimize macOS window</p>",
+          "long_help_html": ""
+        },
+        {
+          "name": "open_url",
+          "short_help_html": "<p>Open the specified URL</p>",
+          "long_help_html": ""
+        },
+        {
+          "name": "open_url_with_hints",
+          "short_help_html": "<p>Click a URL using the keyboard</p>",
+          "long_help_html": ""
+        },
+        {
+          "name": "pop_keyboard_mode",
+          "short_help_html": "<p>End the current keyboard mode switching to the previous mode.</p>",
+          "long_help_html": ""
+        },
+        {
+          "name": "push_keyboard_mode",
+          "short_help_html": "<p>Switch to the specified keyboard mode, pushing it onto the stack of keyboard modes.</p>",
+          "long_help_html": ""
+        },
+        {
+          "name": "remote_control",
+          "short_help_html": "<p>Run a remote control command without needing to allow remote control</p>",
+          "long_help_html": "<p>For example:</p>\n<pre><code>map f1 remote_control set-spacing margin=30</code></pre>\n<p>See rc_mapping for details.</p>"
+        },
+        {
+          "name": "remote_control_script",
+          "short_help_html": "<p>Run a remote control script without needing to allow remote control</p>",
+          "long_help_html": "<p>For example:</p>\n<pre><code>map f1 remote_control_script /path/to/script arg1 arg2 ...</code></pre>\n<p>See rc_mapping for details. Relative paths are resolved with respect to the kitty config directory.</p>"
+        },
+        {
+          "name": "set_colors",
+          "short_help_html": "<p>Change colors in the specified windows</p>",
+          "long_help_html": "<p>For details, see at-set-colors. For example:</p>\n<pre><code>map f5 set_colors --configured /path/to/some/config/file/colors.conf</code></pre>"
+        },
+        {
+          "name": "show_error",
+          "short_help_html": "<p>Show an error message with the specified title and text</p>",
+          "long_help_html": ""
+        },
+        {
+          "name": "sleep",
+          "short_help_html": "<p>Sleep for the specified time period. Suffix can be s for seconds, m, for minutes, h for hours and d for days. The time can be fractional.</p>",
+          "long_help_html": ""
+        },
+        {
+          "name": "toggle_macos_secure_keyboard_entry",
+          "short_help_html": "<p>Toggle macOS secure keyboard entry</p>",
+          "long_help_html": ""
+        },
+        {
+          "name": "ungrab_keyboard",
+          "short_help_html": "<p>Ungrab the keyboard if it was previously grabbed</p>",
+          "long_help_html": ""
+        },
+        {
+          "name": "no_op",
+          "short_help_html": "<p>Unbind a shortcut</p>",
+          "long_help_html": "<p>Mapping a shortcut to no_op causes kitty to not intercept the key stroke anymore, instead passing it to the program running inside it.</p>"
+        }
+      ]
+    },
+    {
+      "code": "debug",
+      "title": "Debugging",
+      "actions": [
+        {
+          "name": "dump_lines_with_attrs",
+          "short_help_html": "<p>Show a dump of the current lines in the scrollback + screen with their line attributes</p>",
+          "long_help_html": ""
+        },
+        {
+          "name": "close_shared_ssh_connections",
+          "short_help_html": "<p>Close all shared SSH connections</p>",
+          "long_help_html": "<p>See <code>share_connections</code> for details.</p>"
+        },
+        {
+          "name": "debug_config",
+          "short_help_html": "<p>Show the effective configuration kitty is running with</p>",
+          "long_help_html": ""
+        },
+        {
+          "name": "show_kitty_env_vars",
+          "short_help_html": "<p>Show the environment variables that the kitty process sees</p>",
+          "long_help_html": ""
+        },
+        {
+          "name": "simulate_color_scheme_preference_change",
+          "short_help_html": "<p>Simulate a change in OS color scheme preference</p>",
+          "long_help_html": ""
+        },
+        {
+          "name": "test_dragging",
+          "short_help_html": "<p>Start a test drag operation, for use with mouse_map</p>",
+          "long_help_html": ""
+        }
+      ]
+    },
+    {
+      "code": "session",
+      "title": "Sessions",
+      "actions": [
+        {
+          "name": "close_session",
+          "short_help_html": "<p>Close a session, that is, close all windows that belong to the session.</p>",
+          "long_help_html": "<p>Examples:</p>\n<pre><code># Ask for the session to close\nmap f1 close_session\n# Close the currently active session\nmap f1 close_session .\n# Close session by name\nmap f1 close_session \"my session\"\n# Close session by path to session file\nmap f1 close_session \"/path/to/session/file.kitty-session\"</code></pre>"
+        },
+        {
+          "name": "goto_session",
+          "short_help_html": "<p>Switch to the specified session, creating it if not already present. See goto_session.</p>",
+          "long_help_html": ""
+        },
+        {
+          "name": "save_as_session",
+          "short_help_html": "<p>Save the current kitty state as a session file. See save_as_session.</p>",
+          "long_help_html": ""
+        }
+      ]
+    }
+  ]
+}

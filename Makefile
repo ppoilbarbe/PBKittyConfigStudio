@@ -232,7 +232,7 @@ verify-testpypi: ## Install the latest TestPyPI package into a throwaway venv, s
 
 # ── Schema maintenance ───────────────────────────────────────────────────────
 
-kitty-schema-skeleton: ## Clone/build kitty and extract its config-option skeleton (schema_builder/)
+kitty-schema-skeleton: ## Clone/build kitty and extract its config-option skeleton + action registry (schema_builder/)
 	@bash schema_builder/build_kitty.sh
 
 # ── Versioning ────────────────────────────────────────────────────────────────

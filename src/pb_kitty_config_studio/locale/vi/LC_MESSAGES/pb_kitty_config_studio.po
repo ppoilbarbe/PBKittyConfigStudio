@@ -58,6 +58,10 @@ msgid "PySide6 version:"
 msgstr "Phiên bản PySide6:"
 
 # ==AUTO== Automatically translated
+msgid "Settings based on kitty:"
+msgstr "Cài đặt dựa trên kitty:"
+
+# ==AUTO== Automatically translated
 msgid "Revert to saved value"
 msgstr "Khôi phục giá trị đã lưu"
 
@@ -74,16 +78,68 @@ msgid "modified"
 msgstr "đã thay đổi"
 
 # ==AUTO== Automatically translated
+msgid "Add…"
+msgstr "Thêm…"
+
+# ==AUTO== Automatically translated
+msgid "Edit…"
+msgstr "Sửa…"
+
+# ==AUTO== Automatically translated
+msgid "Remove"
+msgstr "Xóa"
+
+# ==AUTO== Automatically translated
+msgid "Default Bindings…"
+msgstr "Ánh xạ mặc định…"
+
+# ==AUTO== Automatically translated
+msgid "(unbind)"
+msgstr "(bỏ gán)"
+
+# ==AUTO== Automatically translated
+msgid "(no action)"
+msgstr "(không có hành động)"
+
+# ==AUTO== Automatically translated
+msgid "kitty Default Bindings"
+msgstr "Ánh xạ mặc định của kitty"
+
+# ==AUTO== Automatically translated
+msgid "Keyboard Shortcuts"
+msgstr "Phím tắt"
+
+# ==AUTO== Automatically translated
+msgid "Mouse"
+msgstr "Chuột"
+
+# ==AUTO== Automatically translated
+msgid "Actions"
+msgstr "Hành động"
+
+# ==AUTO== Automatically translated
 msgid "PBKittyConfigStudio"
 msgstr "PBKittyConfigStudio"
+
+# ==AUTO== Automatically translated
+msgid "Options"
+msgstr "Tùy chọn"
+
+# ==AUTO== Automatically translated
+msgid "Mappings"
+msgstr "Ánh xạ"
+
+# ==AUTO== Automatically translated
+msgid "Ready"
+msgstr "Sẵn sàng"
 
 # ==AUTO== Automatically translated
 msgid "Search settings…"
 msgstr "Tìm kiếm thiết lập…"
 
 # ==AUTO== Automatically translated
-msgid "Ready"
-msgstr "Sẵn sàng"
+msgid "Could not fetch kitty defaults"
+msgstr "Không thể lấy giá trị mặc định của kitty"
 
 # ==AUTO== Automatically translated
 msgid "&File"
@@ -214,24 +270,116 @@ msgid "Schema not curated"
 msgstr "Lược đồ chưa được biên soạn"
 
 # ==AUTO== Automatically translated
+msgid ""
+"The kitty action to run. Pick a suggestion or type any action name — not "
+"limited to this list."
+msgstr ""
+"Hành động kitty sẽ chạy. Chọn một gợi ý hoặc nhập bất kỳ tên hành động "
+"nào — danh sách này không giới hạn."
+
+# ==AUTO== Automatically translated
+msgid ""
+"Arguments for the action, exactly as they would appear after the action "
+"name on the map/mouse_map line."
+msgstr ""
+"Đối số cho hành động, đúng như chúng sẽ xuất hiện sau tên hành động trên "
+"dòng map/mouse_map."
+
+# ==AUTO== Automatically translated
+msgid "Action:"
+msgstr "Hành động:"
+
+# ==AUTO== Automatically translated
+msgid "Arguments:"
+msgstr "Đối số:"
+
+# ==AUTO== Automatically translated
+msgid "Edit Key Mapping"
+msgstr "Sửa ánh xạ phím"
+
+# ==AUTO== Automatically translated
+msgid "Add Key Mapping"
+msgstr "Thêm ánh xạ phím"
+
+# ==AUTO== Automatically translated
+msgid ""
+"Key combination as kitty expects it, e.g. ctrl+shift+t or "
+"kitty_mod+enter. Chain combinations with '>' for a multi-key sequence, "
+"e.g. ctrl+x>ctrl+s."
+msgstr ""
+"Tổ hợp phím theo đúng định dạng kitty yêu cầu, ví dụ ctrl+shift+t hoặc "
+"kitty_mod+enter. Nối các tổ hợp bằng '>' để tạo chuỗi nhiều phím, ví dụ "
+"ctrl+x>ctrl+s."
+
+# ==AUTO== Automatically translated
+msgid "This doesn't look like a valid key combination — it will be saved as-is."
+msgstr "Tổ hợp phím này có vẻ không hợp lệ, nhưng vẫn sẽ được lưu nguyên trạng."
+
+# ==AUTO== Automatically translated
+msgid "Key:"
+msgstr "Phím:"
+
+# ==AUTO== Automatically translated
+msgid "Edit Mouse Mapping"
+msgstr "Sửa ánh xạ chuột"
+
+# ==AUTO== Automatically translated
+msgid "Add Mouse Mapping"
+msgstr "Thêm ánh xạ chuột"
+
+# ==AUTO== Automatically translated
+msgid "Mouse button, optionally prefixed with modifiers, e.g. left or shift+left."
+msgstr ""
+"Nút chuột, có thể kèm theo phím bổ trợ ở trước, ví dụ left hoặc "
+"shift+left."
+
+# ==AUTO== Automatically translated
+msgid "Which mouse event triggers the action."
+msgstr "Sự kiện chuột nào sẽ kích hoạt hành động."
+
+# ==AUTO== Automatically translated
+msgid "Grabbed"
+msgstr "Đã chiếm"
+
+# ==AUTO== Automatically translated
+msgid ""
+"Apply this mapping even when the program running in the terminal (e.g. "
+"vim, tmux) has grabbed mouse input."
+msgstr ""
+"Áp dụng ánh xạ này ngay cả khi chương trình đang chạy trong terminal (ví "
+"dụ vim, tmux) đã chiếm quyền điều khiển chuột."
+
+# ==AUTO== Automatically translated
+msgid "Ungrabbed"
+msgstr "Chưa chiếm"
+
+# ==AUTO== Automatically translated
+msgid ""
+"Apply this mapping when the mouse is not grabbed by the program running "
+"in the terminal — kitty itself handles it."
+msgstr ""
+"Áp dụng ánh xạ này khi chuột không bị chương trình đang chạy trong "
+"terminal chiếm quyền — khi đó chính kitty sẽ xử lý."
+
+# ==AUTO== Automatically translated
+msgid "Button:"
+msgstr "Nút:"
+
+# ==AUTO== Automatically translated
+msgid "Event type:"
+msgstr "Loại sự kiện:"
+
+# ==AUTO== Automatically translated
+msgid "Modes:"
+msgstr "Chế độ:"
+
+# ==AUTO== Automatically translated
 msgid "Enabled"
 msgstr "Đã bật"
 
 # ==AUTO== Automatically translated
 msgid "Disabled"
 msgstr "Đã tắt"
-
-# ==AUTO== Automatically translated
-msgid "Add…"
-msgstr "Thêm…"
-
-# ==AUTO== Automatically translated
-msgid "Edit…"
-msgstr "Sửa…"
-
-# ==AUTO== Automatically translated
-msgid "Remove"
-msgstr "Xóa"
 
 # ==AUTO== Automatically translated
 msgid "Add line"
@@ -472,10 +620,6 @@ msgstr "Cuộn theo pixel"
 # ==AUTO== Automatically translated
 msgid "Momentum Scroll"
 msgstr "Cuộn có quán tính"
-
-# ==AUTO== Automatically translated
-msgid "Mouse"
-msgstr "Chuột"
 
 # ==AUTO== Automatically translated
 msgid "Mouse Hide Wait"

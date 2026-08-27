@@ -19,42 +19,17 @@ that and transparently re-execs itself under that interpreter.
 from __future__ import annotations
 
 import json
-import os
 import sys
 from datetime import datetime
 from pathlib import Path
+
+from kitty_python import reexec_under_bundled_python
 
 HERE = Path(__file__).resolve().parent
 KITTY_SRC = HERE / "kitty_source"
 APP_SCHEMA_PATH = (
     HERE.parent / "src" / "pb_kitty_config_studio" / "config" / "schema.json"
 )
-
-
-def _bundled_python() -> Path | None:
-    dep_dir = KITTY_SRC / "dependencies"
-    if not dep_dir.is_dir():
-        return None
-    # The directory name encodes platform/arch (e.g. "linux-amd64"); dev.sh
-    # only ever downloads the one matching the host, so just take it.
-    for candidate in sorted(dep_dir.iterdir()):
-        py = candidate / "bin" / "python3"
-        if py.is_file():
-            return py
-    return None
-
-
-def _reexec_under_bundled_python() -> None:
-    bundled = _bundled_python()
-    if bundled is None:
-        sys.exit(f"kitty_source is not built yet. Run {HERE / 'build_kitty.sh'} first.")
-    if Path(sys.executable).resolve() == bundled.resolve():
-        return
-    env = dict(os.environ)
-    lib_dir = str(bundled.parent.parent / "lib")
-    existing = env.get("LD_LIBRARY_PATH", "")
-    env["LD_LIBRARY_PATH"] = f"{lib_dir}{os.pathsep}{existing}" if existing else lib_dir
-    os.execve(str(bundled), [str(bundled), __file__, *sys.argv[1:]], env)
 
 
 def _backup(path: Path) -> Path | None:
@@ -74,7 +49,7 @@ def _backup(path: Path) -> Path | None:
 
 
 def main() -> None:
-    _reexec_under_bundled_python()
+    reexec_under_bundled_python(__file__)
 
     sys.path.insert(0, str(KITTY_SRC))
     sys.path.insert(0, str(HERE))

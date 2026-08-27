@@ -49,6 +49,9 @@ msgstr "Python version:"
 msgid "PySide6 version:"
 msgstr "PySide6 version:"
 
+msgid "Settings based on kitty:"
+msgstr "Settings based on kitty:"
+
 msgid "Revert to saved value"
 msgstr "Revert to saved value"
 
@@ -61,14 +64,53 @@ msgstr "default"
 msgid "modified"
 msgstr "modified"
 
+msgid "Add…"
+msgstr "Add…"
+
+msgid "Edit…"
+msgstr "Edit…"
+
+msgid "Remove"
+msgstr "Remove"
+
+msgid "Default Bindings…"
+msgstr "Default Bindings…"
+
+msgid "(unbind)"
+msgstr "(unbind)"
+
+msgid "(no action)"
+msgstr "(no action)"
+
+msgid "kitty Default Bindings"
+msgstr "kitty Default Bindings"
+
+msgid "Keyboard Shortcuts"
+msgstr "Keyboard Shortcuts"
+
+msgid "Mouse"
+msgstr "Mouse"
+
+msgid "Actions"
+msgstr "Actions"
+
 msgid "PBKittyConfigStudio"
 msgstr "PBKittyConfigStudio"
+
+msgid "Options"
+msgstr "Options"
+
+msgid "Mappings"
+msgstr "Mappings"
+
+msgid "Ready"
+msgstr "Ready"
 
 msgid "Search settings…"
 msgstr "Search settings…"
 
-msgid "Ready"
-msgstr "Ready"
+msgid "Could not fetch kitty defaults"
+msgstr "Could not fetch kitty defaults"
 
 msgid "&File"
 msgstr "&File"
@@ -170,20 +212,93 @@ msgstr "Default configuration restored"
 msgid "Schema not curated"
 msgstr "Schema not curated"
 
+msgid ""
+"The kitty action to run. Pick a suggestion or type any action name — not "
+"limited to this list."
+msgstr ""
+"The kitty action to run. Pick a suggestion or type any action name — not "
+"limited to this list."
+
+msgid ""
+"Arguments for the action, exactly as they would appear after the action "
+"name on the map/mouse_map line."
+msgstr ""
+"Arguments for the action, exactly as they would appear after the action "
+"name on the map/mouse_map line."
+
+msgid "Action:"
+msgstr "Action:"
+
+msgid "Arguments:"
+msgstr "Arguments:"
+
+msgid "Edit Key Mapping"
+msgstr "Edit Key Mapping"
+
+msgid "Add Key Mapping"
+msgstr "Add Key Mapping"
+
+msgid ""
+"Key combination as kitty expects it, e.g. ctrl+shift+t or "
+"kitty_mod+enter. Chain combinations with '>' for a multi-key sequence, "
+"e.g. ctrl+x>ctrl+s."
+msgstr ""
+"Key combination as kitty expects it, e.g. ctrl+shift+t or "
+"kitty_mod+enter. Chain combinations with '>' for a multi-key sequence, "
+"e.g. ctrl+x>ctrl+s."
+
+msgid "This doesn't look like a valid key combination — it will be saved as-is."
+msgstr "This doesn't look like a valid key combination — it will be saved as-is."
+
+msgid "Key:"
+msgstr "Key:"
+
+msgid "Edit Mouse Mapping"
+msgstr "Edit Mouse Mapping"
+
+msgid "Add Mouse Mapping"
+msgstr "Add Mouse Mapping"
+
+msgid "Mouse button, optionally prefixed with modifiers, e.g. left or shift+left."
+msgstr "Mouse button, optionally prefixed with modifiers, e.g. left or shift+left."
+
+msgid "Which mouse event triggers the action."
+msgstr "Which mouse event triggers the action."
+
+msgid "Grabbed"
+msgstr "Grabbed"
+
+msgid ""
+"Apply this mapping even when the program running in the terminal (e.g. "
+"vim, tmux) has grabbed mouse input."
+msgstr ""
+"Apply this mapping even when the program running in the terminal (e.g. "
+"vim, tmux) has grabbed mouse input."
+
+msgid "Ungrabbed"
+msgstr "Ungrabbed"
+
+msgid ""
+"Apply this mapping when the mouse is not grabbed by the program running "
+"in the terminal — kitty itself handles it."
+msgstr ""
+"Apply this mapping when the mouse is not grabbed by the program running "
+"in the terminal — kitty itself handles it."
+
+msgid "Button:"
+msgstr "Button:"
+
+msgid "Event type:"
+msgstr "Event type:"
+
+msgid "Modes:"
+msgstr "Modes:"
+
 msgid "Enabled"
 msgstr "Enabled"
 
 msgid "Disabled"
 msgstr "Disabled"
-
-msgid "Add…"
-msgstr "Add…"
-
-msgid "Edit…"
-msgstr "Edit…"
-
-msgid "Remove"
-msgstr "Remove"
 
 msgid "Add line"
 msgstr "Add line"
@@ -364,9 +479,6 @@ msgstr "Pixel Scroll"
 
 msgid "Momentum Scroll"
 msgstr "Momentum Scroll"
-
-msgid "Mouse"
-msgstr "Mouse"
 
 msgid "Mouse Hide Wait"
 msgstr "Mouse Hide Wait"

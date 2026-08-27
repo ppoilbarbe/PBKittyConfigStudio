@@ -76,9 +76,10 @@ extend-select = [
 [tool.ruff.lint.per-file-ignores]
 # _() is installed into builtins by gettext at runtime — not a real F821
 "src/pb_kitty_config_studio/i18n.py"            = ["F821"]
-"src/pb_kitty_config_studio/ui/about_dialog.py" = ["F821"]
-"src/pb_kitty_config_studio/ui/main_window.py"  = ["F821"]
-"src/pb_kitty_config_studio/ui/widgets.py"      = ["F821"]
+"src/pb_kitty_config_studio/ui/about_dialog.py"     = ["F821"]
+"src/pb_kitty_config_studio/ui/main_window.py"      = ["F821"]
+"src/pb_kitty_config_studio/ui/mapping_dialogs.py"  = ["F821"]
+"src/pb_kitty_config_studio/ui/widgets.py"          = ["F821"]
 
 [tool.ruff.format]
 quote-style               = "double"

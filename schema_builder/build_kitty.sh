@@ -71,3 +71,11 @@ fi
 echo
 echo "Extracting the configuration option skeleton..."
 python3 "$HERE/build_schema.py" "$@"
+
+echo
+echo "Extracting the action registry..."
+python3 "$HERE/build_actions.py"
+
+echo
+echo "Extracting the default configuration and kitty version..."
+python3 "$HERE/build_default_config.py"

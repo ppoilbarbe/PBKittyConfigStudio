@@ -70,6 +70,18 @@ def test_about_dialog_thanks_kovid_goyal_and_the_kitty_team(qtbot):
     )
 
 
+def test_about_dialog_shows_the_kitty_version_it_was_built_against(qtbot, monkeypatch):
+    monkeypatch.setattr(
+        about_dialog_module,
+        "load_kitty_version",
+        lambda: {"version": "0.48.2", "revision": "6d5d0c440"},
+    )
+    dialog = AboutDialog()
+    qtbot.addWidget(dialog)
+    labels = dialog.findChildren(about_dialog_module.QLabel)
+    assert any(label.text() == "0.48.2 (6d5d0c440)" for label in labels)
+
+
 def test_about_dialog_shows_the_application_window_icon(qtbot, qapp):
     from PySide6.QtGui import QIcon, QPixmap
 

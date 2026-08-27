@@ -22,6 +22,7 @@ from PySide6.QtWidgets import (
 )
 
 from pb_kitty_config_studio import __version__
+from pb_kitty_config_studio.config import load_kitty_version
 
 
 class AboutDialog(QDialog):
@@ -124,6 +125,12 @@ class AboutDialog(QDialog):
 
         pyside_version_label = QLabel(_pyside_version, frame)
         form.addRow(_("PySide6 version:"), pyside_version_label)
+
+        kitty_version = load_kitty_version()
+        kitty_version_label = QLabel(
+            f"{kitty_version['version']} ({kitty_version['revision']})", frame
+        )
+        form.addRow(_("Settings based on kitty:"), kitty_version_label)
 
         frame_layout.addLayout(form)
 

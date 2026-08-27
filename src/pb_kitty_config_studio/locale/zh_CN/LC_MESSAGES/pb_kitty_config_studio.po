@@ -57,6 +57,10 @@ msgid "PySide6 version:"
 msgstr "PySide6 版本："
 
 # ==AUTO== Automatically translated
+msgid "Settings based on kitty:"
+msgstr "设置基于 kitty："
+
+# ==AUTO== Automatically translated
 msgid "Revert to saved value"
 msgstr "恢复为已保存的值"
 
@@ -73,16 +77,68 @@ msgid "modified"
 msgstr "已修改"
 
 # ==AUTO== Automatically translated
+msgid "Add…"
+msgstr "添加…"
+
+# ==AUTO== Automatically translated
+msgid "Edit…"
+msgstr "编辑…"
+
+# ==AUTO== Automatically translated
+msgid "Remove"
+msgstr "移除"
+
+# ==AUTO== Automatically translated
+msgid "Default Bindings…"
+msgstr "默认绑定…"
+
+# ==AUTO== Automatically translated
+msgid "(unbind)"
+msgstr "(解除绑定)"
+
+# ==AUTO== Automatically translated
+msgid "(no action)"
+msgstr "(无动作)"
+
+# ==AUTO== Automatically translated
+msgid "kitty Default Bindings"
+msgstr "kitty 默认绑定"
+
+# ==AUTO== Automatically translated
+msgid "Keyboard Shortcuts"
+msgstr "键盘快捷键"
+
+# ==AUTO== Automatically translated
+msgid "Mouse"
+msgstr "鼠标"
+
+# ==AUTO== Automatically translated
+msgid "Actions"
+msgstr "操作"
+
+# ==AUTO== Automatically translated
 msgid "PBKittyConfigStudio"
 msgstr "PBKittyConfigStudio"
+
+# ==AUTO== Automatically translated
+msgid "Options"
+msgstr "选项"
+
+# ==AUTO== Automatically translated
+msgid "Mappings"
+msgstr "映射"
+
+# ==AUTO== Automatically translated
+msgid "Ready"
+msgstr "就绪"
 
 # ==AUTO== Automatically translated
 msgid "Search settings…"
 msgstr "搜索设置…"
 
 # ==AUTO== Automatically translated
-msgid "Ready"
-msgstr "就绪"
+msgid "Could not fetch kitty defaults"
+msgstr "无法获取 kitty 的默认值"
 
 # ==AUTO== Automatically translated
 msgid "&File"
@@ -212,24 +268,105 @@ msgid "Schema not curated"
 msgstr "架构尚未整理完成"
 
 # ==AUTO== Automatically translated
+msgid ""
+"The kitty action to run. Pick a suggestion or type any action name — not "
+"limited to this list."
+msgstr "要执行的 kitty 动作。可选择建议项，也可输入任意动作名称，此列表并不限于此。"
+
+# ==AUTO== Automatically translated
+msgid ""
+"Arguments for the action, exactly as they would appear after the action "
+"name on the map/mouse_map line."
+msgstr "该动作的参数，与其在 map/mouse_map 行中动作名称之后出现的形式完全一致。"
+
+# ==AUTO== Automatically translated
+msgid "Action:"
+msgstr "动作："
+
+# ==AUTO== Automatically translated
+msgid "Arguments:"
+msgstr "参数："
+
+# ==AUTO== Automatically translated
+msgid "Edit Key Mapping"
+msgstr "编辑按键映射"
+
+# ==AUTO== Automatically translated
+msgid "Add Key Mapping"
+msgstr "添加按键映射"
+
+# ==AUTO== Automatically translated
+msgid ""
+"Key combination as kitty expects it, e.g. ctrl+shift+t or "
+"kitty_mod+enter. Chain combinations with '>' for a multi-key sequence, "
+"e.g. ctrl+x>ctrl+s."
+msgstr ""
+"kitty 所要求的按键组合格式，例如 ctrl+shift+t 或 kitty_mod+enter。使用「>」连接多个组合以构成多键序列，例如 "
+"ctrl+x>ctrl+s。"
+
+# ==AUTO== Automatically translated
+msgid "This doesn't look like a valid key combination — it will be saved as-is."
+msgstr "这看起来不是有效的按键组合，仍会按原样保存。"
+
+# ==AUTO== Automatically translated
+msgid "Key:"
+msgstr "按键："
+
+# ==AUTO== Automatically translated
+msgid "Edit Mouse Mapping"
+msgstr "编辑鼠标映射"
+
+# ==AUTO== Automatically translated
+msgid "Add Mouse Mapping"
+msgstr "添加鼠标映射"
+
+# ==AUTO== Automatically translated
+msgid "Mouse button, optionally prefixed with modifiers, e.g. left or shift+left."
+msgstr "鼠标按钮，前面可加修饰键，例如 left 或 shift+left。"
+
+# ==AUTO== Automatically translated
+msgid "Which mouse event triggers the action."
+msgstr "哪种鼠标事件会触发该动作。"
+
+# ==AUTO== Automatically translated
+msgid "Grabbed"
+msgstr "已捕获"
+
+# ==AUTO== Automatically translated
+msgid ""
+"Apply this mapping even when the program running in the terminal (e.g. "
+"vim, tmux) has grabbed mouse input."
+msgstr "即使终端中运行的程序(例如 vim、tmux)已捕获鼠标，也应用此映射。"
+
+# ==AUTO== Automatically translated
+msgid "Ungrabbed"
+msgstr "未捕获"
+
+# ==AUTO== Automatically translated
+msgid ""
+"Apply this mapping when the mouse is not grabbed by the program running "
+"in the terminal — kitty itself handles it."
+msgstr "当鼠标未被终端中运行的程序捕获时应用此映射，此时由 kitty 自行处理。"
+
+# ==AUTO== Automatically translated
+msgid "Button:"
+msgstr "按钮："
+
+# ==AUTO== Automatically translated
+msgid "Event type:"
+msgstr "事件类型："
+
+# ==AUTO== Automatically translated
+msgid "Modes:"
+msgstr "模式："
+
+# ==AUTO== Automatically translated
 msgid "Enabled"
 msgstr "已启用"
 
 # ==AUTO== Automatically translated
 msgid "Disabled"
 msgstr "已禁用"
-
-# ==AUTO== Automatically translated
-msgid "Add…"
-msgstr "添加…"
-
-# ==AUTO== Automatically translated
-msgid "Edit…"
-msgstr "编辑…"
-
-# ==AUTO== Automatically translated
-msgid "Remove"
-msgstr "移除"
 
 # ==AUTO== Automatically translated
 msgid "Add line"
@@ -470,10 +607,6 @@ msgstr "按像素滚动"
 # ==AUTO== Automatically translated
 msgid "Momentum Scroll"
 msgstr "惯性滚动"
-
-# ==AUTO== Automatically translated
-msgid "Mouse"
-msgstr "鼠标"
 
 # ==AUTO== Automatically translated
 msgid "Mouse Hide Wait"

@@ -9,16 +9,17 @@ is located and rewritten with a targeted regex so that the rest of the file
 
 from __future__ import annotations
 
+import functools
 import logging
 import os
 import re
 import shutil
 import subprocess
-import tempfile
-import time
 from datetime import datetime
 from pathlib import Path
 from typing import Any
+
+from pb_kitty_config_studio.config import load_default_config_text
 
 _log = logging.getLogger(__name__)
 
@@ -268,83 +269,18 @@ def reload_kitty() -> bool:
         return False
 
 
-def kitty_available() -> bool:
-    """True if a ``kitty`` executable can be found on ``PATH``."""
-    return shutil.which("kitty") is not None
-
-
-def generate_default_config(timeout: float = 10.0) -> str:
+@functools.lru_cache(maxsize=1)
+def generate_default_config() -> str:
     """Return kitty's own pristine, fully-commented example ``kitty.conf``.
 
-    kitty writes this template itself the first time it needs to edit a
-    config file that doesn't exist yet — the same thing that happens when
-    the user presses Ctrl+Shift+F2 inside kitty. There is no library call
-    or CLI flag that produces it directly, so this launches a throwaway
-    kitty instance pointed at an empty, temporary config directory,
-    triggers that same ``edit_config_file`` action over kitty's
-    remote-control protocol, and reads back what it wrote. ``EDITOR`` is
-    pointed at a no-op so the editor kitty opens exits immediately without
-    touching the freshly-written file.
-
-    Raises FileNotFoundError if kitty isn't installed, and RuntimeError if
-    it doesn't play along within *timeout* seconds.
+    Bundled at build time (``schema_builder/build_default_config.py``, from
+    the same kitty_source checkout ``schema.json``/``actions.json`` are
+    generated from — see ``CODING.md``) rather than fetched from an
+    installed kitty at runtime, so the app needs no real kitty installation
+    for this, and the three generated files can never drift apart by
+    having been captured from different kitty versions. Read once per
+    process and cached — shared by both "Restore Default Configuration"
+    and the Mappings tab's "Default Bindings…" reference window
+    (``core/mappings.py``'s ``default_bindings_html()``).
     """
-    if not kitty_available():
-        raise FileNotFoundError("kitty executable not found on PATH")
-    noop_editor = shutil.which("true") or "/bin/true"
-
-    with tempfile.TemporaryDirectory(prefix="pbkittyconfigstudio-") as tmp:
-        conf_dir = Path(tmp) / "config"
-        conf_dir.mkdir()
-        socket_path = Path(tmp) / "kitty.sock"
-        env = os.environ | {
-            "KITTY_CONFIG_DIRECTORY": str(conf_dir),
-            "EDITOR": noop_editor,
-        }
-
-        kitty = subprocess.Popen(
-            [
-                "kitty",
-                "--start-as",
-                "minimized",
-                "--listen-on",
-                f"unix:{socket_path}",
-                "-o",
-                "allow_remote_control=yes",
-            ],
-            env=env,
-        )
-        try:
-            deadline = time.monotonic() + timeout
-            while not socket_path.exists():
-                if time.monotonic() > deadline:
-                    raise RuntimeError(
-                        "kitty did not create its control socket in time"
-                    )
-                time.sleep(0.05)
-
-            subprocess.run(
-                [
-                    "kitty",
-                    "@",
-                    "--to",
-                    f"unix:{socket_path}",
-                    "action",
-                    "edit_config_file",
-                ],
-                check=True,
-                capture_output=True,
-                timeout=timeout,
-            )
-        finally:
-            kitty.terminate()
-            try:
-                kitty.wait(timeout=5)
-            except subprocess.TimeoutExpired:
-                kitty.kill()
-                kitty.wait(timeout=5)
-
-        generated = conf_dir / "kitty.conf"
-        if not generated.is_file():
-            raise RuntimeError("kitty did not write a kitty.conf")
-        return generated.read_text(encoding="utf-8")
+    return load_default_config_text()

@@ -4,23 +4,38 @@ from __future__ import annotations
 
 import logging
 import subprocess
+from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
 from PySide6.QtCore import QSize, Qt, QUrl
-from PySide6.QtGui import QAction, QActionGroup, QDesktopServices, QIcon, QKeySequence
+from PySide6.QtGui import (
+    QAction,
+    QActionGroup,
+    QDesktopServices,
+    QIcon,
+    QKeySequence,
+    QShowEvent,
+)
 from PySide6.QtWidgets import (
     QFileDialog,
     QFrame,
     QHBoxLayout,
     QLabel,
     QLineEdit,
+    QListWidget,
+    QListWidgetItem,
     QMainWindow,
     QMenu,
     QMessageBox,
+    QPushButton,
     QScrollArea,
+    QSizePolicy,
     QStackedWidget,
     QStatusBar,
+    QStyle,
+    QTabWidget,
+    QTextBrowser,
     QToolButton,
     QTreeWidget,
     QTreeWidgetItem,
@@ -30,7 +45,7 @@ from PySide6.QtWidgets import (
 
 from pb_kitty_config_studio import i18n
 from pb_kitty_config_studio.config import SchemaNotCuratedError, load_schema
-from pb_kitty_config_studio.core import kitty_conf
+from pb_kitty_config_studio.core import actions, kitty_conf, mappings
 from pb_kitty_config_studio.resources import (
     cancel_icon_path,
     clear_config_icon_path,
@@ -42,12 +57,22 @@ from pb_kitty_config_studio.resources import (
     save_icon_path,
 )
 from pb_kitty_config_studio.ui.about_dialog import AboutDialog
+from pb_kitty_config_studio.ui.mapping_dialogs import (
+    KeyMappingDialog,
+    MouseMappingDialog,
+)
 from pb_kitty_config_studio.ui.widgets import build_setting_widget
 
 _log = logging.getLogger(__name__)
 
 _KITTY_DOCS_URL = "https://sw.kovidgoyal.net/kitty"
 _KITTY_OPTIONS_URL = "https://sw.kovidgoyal.net/kitty/conf"
+
+# Ceiling for the computed minimum window width (see
+# MainWindow._apply_minimum_window_width()), as a fraction of the screen's
+# available width — a translation whose labels run unusually long shouldn't
+# be able to demand a minimum wider than the screen itself.
+_MAX_MINIMUM_WIDTH_SCREEN_FRACTION = 0.75
 
 
 def _has_options(group: dict[str, Any]) -> bool:
@@ -91,7 +116,7 @@ class _SettingRow(QFrame):
         self._revert_button = QToolButton()
         self._revert_button.setAutoRaise(True)
         self._revert_button.setToolTip(_("Revert to saved value"))
-        self._revert_button.setIconSize(QSize(14, 14))
+        self._revert_button.setIconSize(QSize(24, 24))
         icon_path = previous_icon_path()
         if icon_path is not None:
             self._revert_button.setIcon(QIcon(str(icon_path)))
@@ -101,19 +126,19 @@ class _SettingRow(QFrame):
         self._reset_button = QToolButton()
         self._reset_button.setAutoRaise(True)
         self._reset_button.setToolTip(_("Reset to default"))
-        self._reset_button.setIconSize(QSize(14, 14))
+        self._reset_button.setIconSize(QSize(24, 24))
         icon_path = cancel_icon_path()
         if icon_path is not None:
             self._reset_button.setIcon(QIcon(str(icon_path)))
         self._reset_button.clicked.connect(self._reset_to_default)
         self._reset_button.setVisible(False)
 
-        header.addWidget(label)
+        header.addWidget(label, 0, Qt.AlignmentFlag.AlignVCenter)
         header.addStretch(1)
         header.addWidget(self._revert_button)
         header.addWidget(self._reset_button)
-        header.addWidget(self._status_badge)
-        header.addWidget(badge)
+        header.addWidget(self._status_badge, 0, Qt.AlignmentFlag.AlignVCenter)
+        header.addWidget(badge, 0, Qt.AlignmentFlag.AlignVCenter)
 
         self.widget = build_setting_widget(setting)
         self._saved_value = self.widget.value()
@@ -128,6 +153,20 @@ class _SettingRow(QFrame):
             desc_label = QLabel(description)
             desc_label.setTextFormat(Qt.TextFormat.RichText)
             desc_label.setWordWrap(True)
+            # A QLabel's minimumSizeHint() is its unwrapped single-line
+            # width, ignoring setWordWrap() entirely — for descriptions
+            # containing a long <pre> block (e.g. scrollback_pager's neovim
+            # example) that's ~900px, forcing the whole scrollable page (and
+            # every other row in it) to never shrink narrower than that
+            # (setMinimumWidth(0) doesn't help: Qt's layout only honors an
+            # explicit minimum size when it's *larger* than the size hint,
+            # never smaller). An Ignored horizontal size policy makes Qt
+            # drop the hint from the minimum-size computation entirely, so
+            # the label just wraps within whatever width the row ends up
+            # getting instead of dictating it.
+            desc_label.setSizePolicy(
+                QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Preferred
+            )
             desc_label.setOpenExternalLinks(True)
             desc_label.setStyleSheet(
                 "color: #4338ca; font-size: 11px; font-style: italic;"
@@ -177,6 +216,153 @@ class _SettingRow(QFrame):
         self._revert_button.setVisible(False)
 
 
+class _MappingListPage(QWidget):
+    """One Mappings-tab sub-page: a list of parsed mapping dataclasses (each
+    item carries its dataclass via ``Qt.ItemDataRole.UserRole``) plus
+    Add…/Edit…/Remove buttons opening *dialog_cls* — the same
+    add/edit/remove shape as ``widgets.MultiLineSettingWidget``, but backed
+    by a structured dataclass and a specialized dialog instead of raw text
+    and ``QInputDialog``.
+    """
+
+    def __init__(
+        self,
+        dialog_cls,
+        summary: Any,
+        directive: str,
+        on_show_defaults: Callable[[str], None],
+        parent: QWidget | None = None,
+    ) -> None:
+        super().__init__(parent)
+        self._dialog_cls = dialog_cls
+        self._summary = summary
+        self._directive = directive
+
+        self._list = QListWidget()
+        self._list.itemDoubleClicked.connect(lambda _item: self._on_edit())
+        self._list.currentItemChanged.connect(
+            lambda *_args: self._update_button_states()
+        )
+
+        add_button = QPushButton(_("Add…"))
+        add_button.clicked.connect(self._on_add)
+        self._edit_button = QPushButton(_("Edit…"))
+        self._edit_button.clicked.connect(self._on_edit)
+        self._remove_button = QPushButton(_("Remove"))
+        self._remove_button.clicked.connect(self._on_remove)
+
+        self._defaults_button = QPushButton(_("Default Bindings…"))
+        self._defaults_button.clicked.connect(lambda: on_show_defaults(self._directive))
+
+        buttons = QHBoxLayout()
+        buttons.addWidget(add_button)
+        buttons.addWidget(self._edit_button)
+        buttons.addWidget(self._remove_button)
+        buttons.addStretch(1)
+        buttons.addWidget(self._defaults_button)
+
+        layout = QVBoxLayout(self)
+        layout.addWidget(self._list, 1)
+        layout.addLayout(buttons)
+
+        self._update_button_states()
+
+    def _update_button_states(self) -> None:
+        has_selection = self._list.currentItem() is not None
+        self._edit_button.setEnabled(has_selection)
+        self._remove_button.setEnabled(has_selection)
+
+    def set_mappings(self, items: list) -> None:
+        self._list.clear()
+        for item in items:
+            self._add_item(item)
+        self._update_button_states()
+
+    def mappings(self) -> list:
+        return [
+            self._list.item(i).data(Qt.ItemDataRole.UserRole)
+            for i in range(self._list.count())
+        ]
+
+    def _add_item(self, mapping: Any) -> QListWidgetItem:
+        list_item = QListWidgetItem(self._summary(mapping))
+        list_item.setData(Qt.ItemDataRole.UserRole, mapping)
+        self._list.addItem(list_item)
+        return list_item
+
+    def _on_add(self) -> None:
+        mapping = self._dialog_cls.get_mapping(self)
+        if mapping is not None:
+            item = self._add_item(mapping)
+            self._list.setCurrentItem(item)
+
+    def _on_edit(self) -> None:
+        item = self._list.currentItem()
+        if item is None:
+            return
+        existing = item.data(Qt.ItemDataRole.UserRole)
+        mapping = self._dialog_cls.get_mapping(self, existing)
+        if mapping is not None:
+            item.setData(Qt.ItemDataRole.UserRole, mapping)
+            item.setText(self._summary(mapping))
+
+    def _on_remove(self) -> None:
+        row = self._list.currentRow()
+        if row >= 0:
+            self._list.takeItem(row)
+        self._update_button_states()
+
+
+def _key_mapping_summary(mapping: mappings.KeyMapping) -> str:
+    action = mapping.action_line or _("(unbind)")
+    return f"{mapping.key}  →  {action}"
+
+
+def _mouse_mapping_summary(mapping: mappings.MouseMapping) -> str:
+    action = mapping.action_line or _("(no action)")
+    return f"{mapping.button} {mapping.event} {mapping.modes}  →  {action}"
+
+
+class _DefaultBindingsWindow(QWidget):
+    """Non-modal, singleton reference window: kitty's compiled-in default
+    ``map``/``mouse_map`` bindings (real, copy-pasteable examples — see
+    ``mappings.default_bindings_html()``) plus a full action reference (see
+    ``core.actions.actions_reference_html()``) — the first two tabs use the
+    same labels as the Mappings tab's own sub-tabs so the two stay
+    recognizable as showing the same two categories.
+    """
+
+    def __init__(self, parent: QWidget | None = None) -> None:
+        super().__init__(parent, Qt.WindowType.Window)
+        self.setWindowTitle(_("kitty Default Bindings"))
+        self.resize(760, 640)
+
+        self._tabs = QTabWidget()
+        self._tabs.addTab(self._build_browser("map"), _("Keyboard Shortcuts"))
+        self._tabs.addTab(self._build_browser("mouse_map"), _("Mouse"))
+        self._tabs.addTab(self._build_actions_browser(), _("Actions"))
+
+        layout = QVBoxLayout(self)
+        layout.addWidget(self._tabs)
+
+    @staticmethod
+    def _build_browser(directive: str) -> QTextBrowser:
+        browser = QTextBrowser()
+        browser.setOpenExternalLinks(False)
+        browser.setHtml(mappings.default_bindings_html(directive))
+        return browser
+
+    @staticmethod
+    def _build_actions_browser() -> QTextBrowser:
+        browser = QTextBrowser()
+        browser.setOpenExternalLinks(False)
+        browser.setHtml(actions.actions_reference_html())
+        return browser
+
+    def show_directive(self, directive: str) -> None:
+        self._tabs.setCurrentIndex(0 if directive == "map" else 1)
+
+
 class MainWindow(QMainWindow):
     def __init__(
         self, config_path: Path | None = None, parent: QWidget | None = None
@@ -186,6 +372,8 @@ class MainWindow(QMainWindow):
         self._schema = load_schema()
         self._rows: dict[str, _SettingRow] = {}
         self._sidebar_categories: list[tuple[QTreeWidgetItem, dict]] = []
+        self._defaults_window: _DefaultBindingsWindow | None = None
+        self._minimum_width_applied = False
 
         self.setWindowTitle(_("PBKittyConfigStudio"))
         self.resize(1200, 800)
@@ -194,6 +382,16 @@ class MainWindow(QMainWindow):
         self._build_menu()
         self._load_config()
 
+    def showEvent(self, event: QShowEvent) -> None:  # noqa: N802 (Qt override)
+        super().showEvent(event)
+        # Deferred to first show rather than done in __init__: every child
+        # widget needs a real, laid-out geometry for minimumSizeHint() to
+        # be meaningful (see _apply_minimum_window_width()'s docstring),
+        # which isn't the case yet right after construction.
+        if not self._minimum_width_applied:
+            self._apply_minimum_window_width()
+            self._minimum_width_applied = True
+
     # -- UI construction ----------------------------------------------------
 
     def _build_ui(self) -> None:
@@ -201,8 +399,83 @@ class MainWindow(QMainWindow):
         self.setCentralWidget(central)
         root = QVBoxLayout(central)
 
-        body = QHBoxLayout()
-        root.addLayout(body, 1)
+        tabs = QTabWidget()
+        root.addWidget(tabs, 1)
+        tabs.addTab(self._build_options_tab(), _("Options"))
+        tabs.addTab(self._build_mappings_tab(), _("Mappings"))
+
+        footer = QHBoxLayout()
+        self._count_label = QLabel()
+        footer.addWidget(self._count_label)
+        footer.addStretch(1)
+        self._file_path_label = QLabel()
+        self._file_path_label.setStyleSheet("color: #6b7280;")
+        footer.addWidget(self._file_path_label)
+        root.addLayout(footer)
+
+        self.setStatusBar(QStatusBar())
+        self._set_status(_("Ready"))
+
+    def _apply_minimum_window_width(self) -> None:
+        """Refuse to resize narrower than the widest settings row needs to
+        show its full label + status/key badges without a horizontal
+        scrollbar — a fixed pixel guess would drift with font/DPI/style
+        (and with translated label lengths); this measures it instead.
+
+        ``QScrollArea.minimumSizeHint()`` doesn't reflect its content's
+        width by design (that's the whole point of a scroll area: content
+        can exceed the viewport), so Qt's normal size-hint propagation
+        from `_pages` up to the window never sees it either — each
+        category page's actual content widget has to be measured directly.
+
+        A page that has never been the *current* one in `_pages` (a
+        `QStackedWidget`) reports a smaller, not-yet-accurate
+        `minimumSizeHint()` — its layout hasn't actually run yet. Cycling
+        through every page first forces that, same as a user clicking
+        through the sidebar would; this all happens before the window's
+        first paint, so it isn't visible.
+
+        Capped at `_MAX_MINIMUM_WIDTH_SCREEN_FRACTION` of the current
+        screen's available width, so an unusually long translation can't
+        demand a minimum wider than the screen itself — past that point a
+        horizontal scrollbar is the lesser evil.
+        """
+        original_index = self._pages.currentIndex()
+        content_min_width = 0
+        for i in range(self._pages.count()):
+            self._pages.setCurrentIndex(i)
+            page = self._pages.widget(i)
+            content = page.widget() if isinstance(page, QScrollArea) else None
+            if content is not None:
+                content_min_width = max(
+                    content_min_width, content.minimumSizeHint().width()
+                )
+        self._pages.setCurrentIndex(original_index)
+        if content_min_width == 0:
+            return
+
+        scrollbar_extent = self.style().pixelMetric(
+            QStyle.PixelMetric.PM_ScrollBarExtent
+        )
+        # Everything besides the page content, at the window's current
+        # width (the sidebar, layout spacing/margins around it), stays
+        # constant as the window resizes — measuring it once here is exact
+        # rather than re-deriving every margin by hand.
+        chrome_width = self.width() - self._pages.width()
+        minimum_width = chrome_width + content_min_width + scrollbar_extent
+
+        screen = self.screen()
+        if screen is not None:
+            max_width = round(
+                screen.availableGeometry().width() * _MAX_MINIMUM_WIDTH_SCREEN_FRACTION
+            )
+            minimum_width = min(minimum_width, max_width)
+
+        self.setMinimumWidth(minimum_width)
+
+    def _build_options_tab(self) -> QWidget:
+        options_tab = QWidget()
+        body = QHBoxLayout(options_tab)
 
         sidebar_box = QVBoxLayout()
         self._search_edit = QLineEdit()
@@ -227,17 +500,44 @@ class MainWindow(QMainWindow):
         if self._sidebar_categories:
             self._sidebar.setCurrentItem(self._sidebar_categories[0][0])
 
-        footer = QHBoxLayout()
-        self._count_label = QLabel()
-        footer.addWidget(self._count_label)
-        footer.addStretch(1)
-        self._file_path_label = QLabel()
-        self._file_path_label.setStyleSheet("color: #6b7280;")
-        footer.addWidget(self._file_path_label)
-        root.addLayout(footer)
+        return options_tab
 
-        self.setStatusBar(QStatusBar())
-        self._set_status(_("Ready"))
+    def _build_mappings_tab(self) -> QWidget:
+        mappings_tab = QWidget()
+        layout = QVBoxLayout(mappings_tab)
+
+        sub_tabs = QTabWidget()
+        layout.addWidget(sub_tabs)
+
+        self._key_mapping_page = _MappingListPage(
+            KeyMappingDialog, _key_mapping_summary, "map", self._show_default_bindings
+        )
+        sub_tabs.addTab(self._key_mapping_page, _("Keyboard Shortcuts"))
+
+        self._mouse_mapping_page = _MappingListPage(
+            MouseMappingDialog,
+            _mouse_mapping_summary,
+            "mouse_map",
+            self._show_default_bindings,
+        )
+        sub_tabs.addTab(self._mouse_mapping_page, _("Mouse"))
+
+        return mappings_tab
+
+    def _show_default_bindings(self, directive: str) -> None:
+        if self._defaults_window is None:
+            try:
+                self._defaults_window = _DefaultBindingsWindow(self)
+            except (OSError, subprocess.SubprocessError) as exc:
+                _log.exception("Failed to fetch kitty's default bindings")
+                QMessageBox.critical(
+                    self, _("Could not fetch kitty defaults"), str(exc)
+                )
+                return
+        self._defaults_window.show_directive(directive)
+        self._defaults_window.show()
+        self._defaults_window.raise_()
+        self._defaults_window.activateWindow()
 
     def _add_sidebar_node(
         self, parent_item: QTreeWidgetItem | None, group: dict, *, top_level: bool
@@ -321,7 +621,6 @@ class MainWindow(QMainWindow):
             clear_config_icon_path(),
             _("Restore &Default Configuration…"),
         )
-        restore_defaults_action.setEnabled(kitty_conf.kitty_available())
         restore_defaults_action.triggered.connect(self._on_restore_defaults)
 
         file_menu.addSeparator()
@@ -436,6 +735,8 @@ class MainWindow(QMainWindow):
         values = kitty_conf.parse_config(raw, self._schema)
         for key, row in self._rows.items():
             row.set_saved_value(values.get(key, ""))
+        self._key_mapping_page.set_mappings(mappings.parse_key_mappings(raw))
+        self._mouse_mapping_page.set_mappings(mappings.parse_mouse_mappings(raw))
         self._count_label.setText(
             _("{count} settings loaded").format(count=len(self._rows))
         )
@@ -465,6 +766,12 @@ class MainWindow(QMainWindow):
             kitty_conf.backup(path)
             raw = kitty_conf.read_raw(path)
             new_text = kitty_conf.apply_settings(raw, settings, self._schema)
+            new_text = mappings.apply_key_mappings(
+                new_text, self._key_mapping_page.mappings()
+            )
+            new_text = mappings.apply_mouse_mappings(
+                new_text, self._mouse_mapping_page.mappings()
+            )
             kitty_conf.write_config(path, new_text)
             reloaded = kitty_conf.reload_kitty()
         except OSError as exc:

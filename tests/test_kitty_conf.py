@@ -1,4 +1,3 @@
-import subprocess
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -344,133 +343,36 @@ def test_reload_kitty_returns_false_when_pkill_is_unavailable(monkeypatch):
     assert kitty_conf.reload_kitty() is False
 
 
-def test_kitty_available_true_when_which_finds_it(monkeypatch):
+@pytest.fixture(autouse=True)
+def _clear_default_config_cache():
+    """``generate_default_config()`` is process-wide cached
+    (``functools.lru_cache``) — clear it before and after every test in
+    this module so one test's monkeypatched loader can never leak its
+    cached result into another."""
+    kitty_conf.generate_default_config.cache_clear()
+    yield
+    kitty_conf.generate_default_config.cache_clear()
+
+
+def test_generate_default_config_reads_the_bundled_default_config(monkeypatch):
     monkeypatch.setattr(
-        kitty_conf.shutil,
-        "which",
-        lambda name: "/usr/bin/kitty" if name == "kitty" else None,
+        kitty_conf,
+        "load_default_config_text",
+        lambda: "# some comment\nfont_size 11.0\n",
     )
-    assert kitty_conf.kitty_available() is True
+    assert kitty_conf.generate_default_config() == "# some comment\nfont_size 11.0\n"
 
 
-def test_kitty_available_false_when_which_finds_nothing(monkeypatch):
-    monkeypatch.setattr(kitty_conf.shutil, "which", lambda name: None)
-    assert kitty_conf.kitty_available() is False
+def test_generate_default_config_only_reads_the_file_once_per_session(monkeypatch):
+    calls = []
 
+    def _fake_load():
+        calls.append(1)
+        return "font_size 11.0\n"
 
-def test_generate_default_config_raises_when_kitty_missing(monkeypatch):
-    monkeypatch.setattr(kitty_conf, "kitty_available", lambda: False)
-    with pytest.raises(FileNotFoundError):
-        kitty_conf.generate_default_config()
+    monkeypatch.setattr(kitty_conf, "load_default_config_text", _fake_load)
 
-
-def test_generate_default_config_reads_back_kittys_output(monkeypatch):
-    monkeypatch.setattr(kitty_conf, "kitty_available", lambda: True)
-    monkeypatch.setattr(
-        kitty_conf.shutil, "which", lambda name: "/bin/true" if name == "true" else None
-    )
-    written: dict[str, Path] = {}
-
-    class _FakePopen:
-        def __init__(self, cmd, env=None):
-            written["conf_dir"] = Path(env["KITTY_CONFIG_DIRECTORY"])
-            socket_arg = next(a for a in cmd if a.startswith("unix:"))
-            Path(socket_arg.removeprefix("unix:")).touch()
-
-        def terminate(self):
-            pass
-
-        def wait(self, timeout=None):
-            pass
-
-    def _fake_run(cmd, **kwargs):
-        (written["conf_dir"] / "kitty.conf").write_text(
-            "# some comment\nfont_size 11.0\n", encoding="utf-8"
-        )
-        return SimpleNamespace(returncode=0)
-
-    monkeypatch.setattr(kitty_conf.subprocess, "Popen", _FakePopen)
-    monkeypatch.setattr(kitty_conf.subprocess, "run", _fake_run)
-
-    result = kitty_conf.generate_default_config(timeout=1.0)
-    assert "font_size 11.0" in result
-
-
-def test_generate_default_config_kills_kitty_if_it_ignores_terminate(monkeypatch):
-    monkeypatch.setattr(kitty_conf, "kitty_available", lambda: True)
-    monkeypatch.setattr(
-        kitty_conf.shutil, "which", lambda name: "/bin/true" if name == "true" else None
-    )
-    written: dict[str, Path] = {}
-
-    class _FakePopen:
-        def __init__(self, cmd, env=None):
-            written["conf_dir"] = Path(env["KITTY_CONFIG_DIRECTORY"])
-            socket_arg = next(a for a in cmd if a.startswith("unix:"))
-            Path(socket_arg.removeprefix("unix:")).touch()
-            self._waited = False
-
-        def terminate(self):
-            pass
-
-        def wait(self, timeout=None):
-            if not self._waited:
-                self._waited = True
-                raise subprocess.TimeoutExpired(cmd="kitty", timeout=timeout)
-
-        def kill(self):
-            pass
-
-    def _fake_run(cmd, **kwargs):
-        (written["conf_dir"] / "kitty.conf").write_text(
-            "font_size 11.0\n", encoding="utf-8"
-        )
-        return SimpleNamespace(returncode=0)
-
-    monkeypatch.setattr(kitty_conf.subprocess, "Popen", _FakePopen)
-    monkeypatch.setattr(kitty_conf.subprocess, "run", _fake_run)
-
-    result = kitty_conf.generate_default_config(timeout=1.0)
-    assert "font_size 11.0" in result
-
-
-def test_generate_default_config_raises_if_socket_never_appears(monkeypatch):
-    monkeypatch.setattr(kitty_conf, "kitty_available", lambda: True)
-    monkeypatch.setattr(kitty_conf.shutil, "which", lambda name: None)
-
-    class _FakePopen:
-        def __init__(self, cmd, env=None):
-            pass
-
-        def terminate(self):
-            pass
-
-        def wait(self, timeout=None):
-            pass
-
-    monkeypatch.setattr(kitty_conf.subprocess, "Popen", _FakePopen)
-
-    with pytest.raises(RuntimeError):
-        kitty_conf.generate_default_config(timeout=0.1)
-
-
-def test_generate_default_config_raises_if_kitty_writes_nothing(monkeypatch):
-    monkeypatch.setattr(kitty_conf, "kitty_available", lambda: True)
-    monkeypatch.setattr(kitty_conf.shutil, "which", lambda name: None)
-
-    class _FakePopen:
-        def __init__(self, cmd, env=None):
-            socket_arg = next(a for a in cmd if a.startswith("unix:"))
-            Path(socket_arg.removeprefix("unix:")).touch()
-
-        def terminate(self):
-            pass
-
-        def wait(self, timeout=None):
-            pass
-
-    monkeypatch.setattr(kitty_conf.subprocess, "Popen", _FakePopen)
-    monkeypatch.setattr(kitty_conf.subprocess, "run", lambda cmd, **kwargs: None)
-
-    with pytest.raises(RuntimeError):
-        kitty_conf.generate_default_config(timeout=1.0)
+    first = kitty_conf.generate_default_config()
+    second = kitty_conf.generate_default_config()
+    assert first == second == "font_size 11.0\n"
+    assert len(calls) == 1
