@@ -14,13 +14,13 @@ import locale
 import os
 from pathlib import Path
 
-from PySide6.QtCore import QLibraryInfo, QSettings, QTranslator
+from PySide6.QtCore import QLibraryInfo, QTranslator
 from PySide6.QtWidgets import QApplication
+
+from pb_kitty_config_studio import app_settings
 
 _DOMAIN = "pb_kitty_config_studio"
 _LOCALE_DIR = Path(__file__).parent / "locale"
-_ORG = "cardolan"
-_APP = "PBKittyConfigStudio"
 _SETTINGS_KEY = "language/override"
 
 
@@ -61,8 +61,8 @@ def available_languages() -> list[tuple[str, str]]:
     return result
 
 
-def _settings() -> QSettings:
-    return QSettings(QSettings.Format.IniFormat, QSettings.Scope.UserScope, _ORG, _APP)
+def _settings():
+    return app_settings.settings()
 
 
 def get_language_override() -> str:

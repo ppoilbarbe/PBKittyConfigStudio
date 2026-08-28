@@ -118,8 +118,44 @@ msgid "Actions"
 msgstr "Hành động"
 
 # ==AUTO== Automatically translated
+msgid "Search…"
+msgstr "Tìm kiếm…"
+
+# ==AUTO== Automatically translated
+msgid "Search"
+msgstr "Tìm kiếm"
+
+# ==AUTO== Automatically translated
+msgid "Previous match"
+msgstr "Kết quả trước"
+
+# ==AUTO== Automatically translated
+msgid "Next match"
+msgstr "Kết quả tiếp theo"
+
+# ==AUTO== Automatically translated
+msgid "Not Found"
+msgstr "Không tìm thấy"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "No match found for \"{text}\"."
+msgstr "Không tìm thấy kết quả nào cho \"{text}\"."
+
+# ==AUTO== Automatically translated
 msgid "PBKittyConfigStudio"
 msgstr "PBKittyConfigStudio"
+
+# ==AUTO== Automatically translated
+msgid "Unsaved changes"
+msgstr "Thay đổi chưa lưu"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "Some settings have been changed but not saved to {path}. Quit anyway?"
+msgstr ""
+"Một số thiết lập đã được thay đổi nhưng chưa được lưu vào {path}. Vẫn "
+"thoát?"
 
 # ==AUTO== Automatically translated
 msgid "Options"
@@ -162,12 +198,12 @@ msgid "Restore &Default Configuration…"
 msgstr "Khôi phục cấu hình &mặc định…"
 
 # ==AUTO== Automatically translated
-msgid "&Quit"
-msgstr "T&hoát"
+msgid "&Preferences…"
+msgstr "Tùy &chọn…"
 
 # ==AUTO== Automatically translated
-msgid "&Language"
-msgstr "&Ngôn ngữ"
+msgid "&Quit"
+msgstr "T&hoát"
 
 # ==AUTO== Automatically translated
 msgid "&Help"
@@ -186,16 +222,12 @@ msgid "&About"
 msgstr "&Giới thiệu"
 
 # ==AUTO== Automatically translated
-msgid "Language changed"
-msgstr "Đã đổi ngôn ngữ"
+msgid "File"
+msgstr "Tệp"
 
 # ==AUTO== Automatically translated
-msgid "Restart PBKittyConfigStudio for the new language to take effect."
-msgstr "Khởi động lại PBKittyConfigStudio để ngôn ngữ mới có hiệu lực."
-
-# ==AUTO== Automatically translated
-msgid "System default"
-msgstr "Theo hệ thống"
+msgid "Help"
+msgstr "Trợ giúp"
 
 # ==AUTO== Automatically translated
 #, python-brace-format
@@ -372,6 +404,30 @@ msgstr "Loại sự kiện:"
 # ==AUTO== Automatically translated
 msgid "Modes:"
 msgstr "Chế độ:"
+
+# ==AUTO== Automatically translated
+msgid "Preferences"
+msgstr "Tùy chọn"
+
+# ==AUTO== Automatically translated
+msgid "System default"
+msgstr "Theo hệ thống"
+
+# ==AUTO== Automatically translated
+msgid "Language:"
+msgstr "Ngôn ngữ:"
+
+# ==AUTO== Automatically translated
+msgid "Log level:"
+msgstr "Mức độ ghi nhật ký:"
+
+# ==AUTO== Automatically translated
+msgid "Language changed"
+msgstr "Đã đổi ngôn ngữ"
+
+# ==AUTO== Automatically translated
+msgid "Restart PBKittyConfigStudio for the new language to take effect."
+msgstr "Khởi động lại PBKittyConfigStudio để ngôn ngữ mới có hiệu lực."
 
 # ==AUTO== Automatically translated
 msgid "Enabled"

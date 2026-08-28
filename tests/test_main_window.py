@@ -1,8 +1,10 @@
 from __future__ import annotations
 
+import logging
+
 import pytest
 from PySide6.QtCore import QRect, Qt
-from PySide6.QtWidgets import QMenu, QMessageBox
+from PySide6.QtWidgets import QMessageBox, QToolBar
 
 from pb_kitty_config_studio.config import SchemaNotCuratedError
 from pb_kitty_config_studio.core.mappings import KeyMapping, MouseMapping
@@ -75,6 +77,15 @@ def schema():
 @pytest.fixture
 def window(qtbot, monkeypatch, schema, tmp_path):
     monkeypatch.setattr(mw, "load_schema", lambda: schema)
+    # Many tests leave the window with unsaved changes on purpose (that's
+    # what they're testing) and never call close() themselves — qtbot does,
+    # at teardown. Without this, MainWindow.closeEvent()'s real
+    # QMessageBox.warning() would block forever waiting for a click that
+    # never comes. A test that cares about the confirmation itself
+    # overrides this with its own monkeypatch.setattr(QMessageBox, ...).
+    monkeypatch.setattr(
+        QMessageBox, "warning", lambda *a, **k: QMessageBox.StandardButton.Yes
+    )
     win = mw.MainWindow(config_path=tmp_path / "kitty.conf")
     qtbot.addWidget(win)
     # isVisible() on a row/button reflects the whole ancestor chain, not just
@@ -292,6 +303,13 @@ def test_revert_button_restores_saved_value(window):
     assert not row._revert_button.isVisible()
 
 
+def test_revert_and_reset_buttons_use_the_toolbar_icon_size(window):
+    row = window._rows["font_size"]
+    expected = row.style().pixelMetric(mw.QStyle.PixelMetric.PM_ToolBarIconSize)
+    assert row._revert_button.iconSize() == mw.QSize(expected, expected)
+    assert row._reset_button.iconSize() == mw.QSize(expected, expected)
+
+
 def test_status_badge_reflects_default_vs_modified(window):
     row = window._rows["font_size"]
     row.set_value("11.0")
@@ -490,6 +508,8 @@ def test_help_menu_has_kitty_documentation_and_options_links(window, monkeypatch
     options_action = next(
         a for a in help_menu.actions() if "Options Reference" in a.text()
     )
+    assert docs_action.shortcut() == mw.QKeySequence("F1")
+    assert options_action.shortcut() == mw.QKeySequence("F2")
 
     opened = []
     monkeypatch.setattr(
@@ -501,37 +521,164 @@ def test_help_menu_has_kitty_documentation_and_options_links(window, monkeypatch
     assert opened == [mw._KITTY_DOCS_URL, mw._KITTY_OPTIONS_URL]
 
 
-def test_build_language_menu_marks_current_override(window, monkeypatch):
-    monkeypatch.setattr(mw.i18n, "get_language_override", lambda: "fr")
-    monkeypatch.setattr(
-        mw.i18n,
-        "available_languages",
-        lambda: [("en", "English"), ("fr", "Français")],
+def test_on_preferences_opens_preferences_dialog(window, monkeypatch):
+    opened = []
+    monkeypatch.setattr(mw.PreferencesDialog, "exec", lambda self: opened.append(True))
+    window._on_preferences()
+    assert opened == [True]
+
+
+def test_file_menu_has_preferences_action(window):
+    file_menu = next(
+        m for m in window.menuBar().findChildren(mw.QMenu) if m.title() == "&File"
     )
-    menu = QMenu()
-    window._build_language_menu(menu)
-    checked = {a.text(): a.isChecked() for a in menu.actions() if a.isCheckable()}
-    assert checked == {
-        "System default": False,
-        "English": False,
-        "Français": True,
-    }
+    action = next(a for a in file_menu.actions() if "Preferences" in a.text())
+    assert action.isEnabled()
+    assert action.shortcut() == mw.QKeySequence("Ctrl+,")
 
 
-def test_language_menu_action_persists_override(window, monkeypatch):
+# -- toolbars ---------------------------------------------------------------
+
+
+def _toolbar(window, object_name: str) -> QToolBar:
+    return next(
+        tb for tb in window.findChildren(QToolBar) if tb.objectName() == object_name
+    )
+
+
+def test_file_toolbar_has_the_requested_actions_in_order(window):
+    toolbar = _toolbar(window, "fileToolBar")
+    items = [
+        None if a.isSeparator() else a.text().replace("&", "")
+        for a in toolbar.actions()
+    ]
+    assert items == [
+        "Quit",
+        None,
+        "Save",
+        "Save As…",
+        None,
+        "Reread File",
+        "Restore Default Configuration…",
+        None,
+        "Preferences…",
+    ]
+
+
+def test_help_toolbar_has_the_requested_actions_in_order(window):
+    toolbar = _toolbar(window, "helpToolBar")
+    assert [a.text().replace("&", "") for a in toolbar.actions()] == [
+        "kitty Documentation",
+        "kitty Options Reference",
+    ]
+
+
+def test_toolbar_actions_are_the_same_objects_as_the_menu_actions(window):
+    file_menu = next(
+        m for m in window.menuBar().findChildren(mw.QMenu) if m.title() == "&File"
+    )
+    save_menu_action = next(
+        a for a in file_menu.actions() if "Save" == a.text().replace("&", "")
+    )
+    save_toolbar_action = next(
+        a
+        for a in _toolbar(window, "fileToolBar").actions()
+        if not a.isSeparator() and a.text().replace("&", "") == "Save"
+    )
+    assert save_menu_action is save_toolbar_action
+
+
+# -- unsaved-changes confirmation on quit -----------------------------------
+
+
+def test_has_unsaved_changes_is_false_right_after_loading(window):
+    assert not window._has_unsaved_changes()
+
+
+def test_has_unsaved_changes_true_after_editing_a_setting(window):
+    window._rows["font_size"].set_value("20.0")
+    assert window._has_unsaved_changes()
+
+
+def test_has_unsaved_changes_false_again_after_save(window, monkeypatch):
+    window._rows["font_size"].set_value("20.0")
+    monkeypatch.setattr(mw.kitty_conf, "reload_kitty", lambda: True)
+    window._on_save()
+    assert not window._has_unsaved_changes()
+
+
+def test_has_unsaved_changes_true_after_editing_a_mapping(window, monkeypatch):
+    monkeypatch.setattr(
+        mw.KeyMappingDialog,
+        "get_mapping",
+        staticmethod(lambda *a, **k: KeyMapping(key="a", action_line="new_tab")),
+    )
+    window._key_mapping_page._on_add()
+    assert window._has_unsaved_changes()
+
+
+def test_close_warns_when_there_are_unsaved_changes(window, monkeypatch):
+    window._rows["font_size"].set_value("20.0")
     calls = []
-    monkeypatch.setattr(mw.i18n, "get_language_override", lambda: "")
-    monkeypatch.setattr(mw.i18n, "available_languages", lambda: [("fr", "Français")])
     monkeypatch.setattr(
-        mw.i18n, "set_language_override", lambda code: calls.append(code)
+        QMessageBox,
+        "warning",
+        lambda *a, **k: (calls.append(True), QMessageBox.StandardButton.Yes)[1],
     )
-    monkeypatch.setattr(QMessageBox, "information", lambda *a, **k: None)
+    window.close()
+    assert calls == [True]
+    assert not window.isVisible()
 
-    menu = QMenu()
-    window._build_language_menu(menu)
-    next(a for a in menu.actions() if a.text() == "Français").trigger()
 
-    assert calls == ["fr"]
+def test_close_is_silent_when_nothing_changed(window, monkeypatch):
+    called = []
+    monkeypatch.setattr(QMessageBox, "warning", lambda *a, **k: called.append(True))
+    window.close()
+    assert called == []
+    assert not window.isVisible()
+
+
+def test_close_cancelled_keeps_window_open_and_skips_geometry_save(window, monkeypatch):
+    window._rows["font_size"].set_value("20.0")
+    monkeypatch.setattr(
+        QMessageBox, "warning", lambda *a, **k: QMessageBox.StandardButton.No
+    )
+    saved = []
+    monkeypatch.setattr(
+        mw.app_settings,
+        "save_window_geometry",
+        lambda key, geometry: saved.append(key),
+    )
+    window.close()
+    assert window.isVisible()
+    assert saved == []
+
+
+# -- window geometry persistence -------------------------------------------
+
+
+def test_close_saves_main_window_geometry(window, monkeypatch):
+    saved = {}
+    monkeypatch.setattr(
+        mw.app_settings,
+        "save_window_geometry",
+        lambda key, geometry: saved.setdefault(key, geometry),
+    )
+    window.close()
+    assert saved == {"main": window.geometry()}
+
+
+def test_init_restores_main_window_geometry(qtbot, monkeypatch, schema, tmp_path):
+    monkeypatch.setattr(mw, "load_schema", lambda: schema)
+    geometry = QRect(12, 34, 900, 700)
+    monkeypatch.setattr(
+        mw.app_settings,
+        "load_window_geometry",
+        lambda key: geometry if key == "main" else None,
+    )
+    win = mw.MainWindow(config_path=tmp_path / "kitty.conf")
+    qtbot.addWidget(win)
+    assert win.geometry() == geometry
 
 
 # -- try_load_main_window ------------------------------------------------
@@ -546,18 +693,18 @@ def test_try_load_main_window_returns_window_on_success(
     assert isinstance(win, mw.MainWindow)
 
 
-def test_try_load_main_window_exits_on_uncurated_schema(monkeypatch, capsys):
+def test_try_load_main_window_exits_on_uncurated_schema(monkeypatch, caplog):
     def _raise():
         raise SchemaNotCuratedError(["group > option"])
 
     monkeypatch.setattr(mw, "load_schema", _raise)
     monkeypatch.setattr(QMessageBox, "critical", lambda *a, **k: None)
 
-    with pytest.raises(SystemExit) as excinfo:
+    with caplog.at_level(logging.INFO), pytest.raises(SystemExit) as excinfo:
         mw.try_load_main_window()
 
     assert excinfo.value.code == 1
-    assert "group > option" in capsys.readouterr().err
+    assert "group > option" in caplog.text
 
 
 # -- Mappings tab ---------------------------------------------------------
@@ -718,6 +865,30 @@ def test_show_default_bindings_creates_window_and_selects_matching_tab(
     monkeypatch.setattr(mw.actions, "actions_reference_html", lambda: "<p>actions</p>")
     window._show_default_bindings("map")
     assert window._defaults_window is not None
+
+
+def test_default_bindings_window_has_no_qt_parent(window, monkeypatch):
+    # A Window-modal Add/Edit mapping dialog (see mapping_dialogs.py) blocks
+    # its parent window's whole owned sub-tree, not just that one window —
+    # parenting this window to MainWindow would put it right back in the
+    # blocked set it's meant to stay out of (see mapping_dialogs.py).
+    monkeypatch.setattr(
+        mw.mappings, "default_bindings_html", lambda directive: f"<p>{directive}</p>"
+    )
+    monkeypatch.setattr(mw.actions, "actions_reference_html", lambda: "<p>actions</p>")
+    window._show_default_bindings("map")
+    assert window._defaults_window.parent() is None
+
+
+def test_close_also_closes_the_default_bindings_window(window, monkeypatch):
+    monkeypatch.setattr(
+        mw.mappings, "default_bindings_html", lambda directive: f"<p>{directive}</p>"
+    )
+    monkeypatch.setattr(mw.actions, "actions_reference_html", lambda: "<p>actions</p>")
+    window._show_default_bindings("map")
+    defaults_window = window._defaults_window
+    window.close()
+    assert not defaults_window.isVisible()
     assert window._defaults_window._tabs.currentIndex() == 0
 
 
@@ -775,3 +946,208 @@ def test_default_bindings_button_click_opens_the_window(window, monkeypatch):
     window._key_mapping_page._defaults_button.setEnabled(True)
     window._key_mapping_page._defaults_button.click()
     assert window._defaults_window is not None
+
+
+def test_default_bindings_window_restores_saved_geometry(window, monkeypatch):
+    monkeypatch.setattr(
+        mw.mappings, "default_bindings_html", lambda directive: f"<p>{directive}</p>"
+    )
+    monkeypatch.setattr(mw.actions, "actions_reference_html", lambda: "<p>actions</p>")
+    geometry = QRect(5, 6, 500, 400)
+    monkeypatch.setattr(
+        mw.app_settings,
+        "load_window_geometry",
+        lambda key: geometry if key == "help" else None,
+    )
+    window._show_default_bindings("map")
+    assert window._defaults_window.geometry() == geometry
+
+
+def test_default_bindings_window_close_saves_geometry(window, monkeypatch):
+    monkeypatch.setattr(
+        mw.mappings, "default_bindings_html", lambda directive: f"<p>{directive}</p>"
+    )
+    monkeypatch.setattr(mw.actions, "actions_reference_html", lambda: "<p>actions</p>")
+    window._show_default_bindings("map")
+    saved = {}
+    monkeypatch.setattr(
+        mw.app_settings,
+        "save_window_geometry",
+        lambda key, geometry: saved.setdefault(key, geometry),
+    )
+    defaults_window = window._defaults_window
+    defaults_window.close()
+    assert saved == {"help": defaults_window.geometry()}
+
+
+# -- Default bindings window search ----------------------------------------
+
+
+def _open_defaults_window_with_text(window, monkeypatch, html: str):
+    monkeypatch.setattr(mw.mappings, "default_bindings_html", lambda directive: html)
+    monkeypatch.setattr(mw.actions, "actions_reference_html", lambda: html)
+    window._show_default_bindings("map")
+    return window._defaults_window
+
+
+def test_search_bar_buttons_use_the_toolbar_icon_size(window, monkeypatch):
+    defaults_window = _open_defaults_window_with_text(
+        window, monkeypatch, "<p>hello world</p>"
+    )
+    expected = defaults_window.style().pixelMetric(
+        mw.QStyle.PixelMetric.PM_ToolBarIconSize
+    )
+    size = mw.QSize(expected, expected)
+    assert defaults_window._search_button.iconSize() == size
+    assert defaults_window._previous_button.iconSize() == size
+    assert defaults_window._next_button.iconSize() == size
+
+
+def test_find_next_selects_the_match(window, monkeypatch):
+    defaults_window = _open_defaults_window_with_text(
+        window, monkeypatch, "<p>hello world</p>"
+    )
+    defaults_window._search_edit.setText("world")
+    defaults_window._find_next()
+    browser = defaults_window._tabs.currentWidget()
+    assert browser.textCursor().selectedText() == "world"
+
+
+def test_find_next_wraps_around_to_the_first_match(window, monkeypatch):
+    defaults_window = _open_defaults_window_with_text(
+        window, monkeypatch, "<p>hello world, hello again</p>"
+    )
+    defaults_window._search_edit.setText("hello")
+    defaults_window._find_next()
+    browser = defaults_window._tabs.currentWidget()
+    first_match = browser.textCursor().selectionStart()
+
+    defaults_window._find_next()
+    second_match = browser.textCursor().selectionStart()
+    assert second_match > first_match
+
+    defaults_window._find_next()  # wraps: back to the first occurrence
+    assert browser.textCursor().selectionStart() == first_match
+
+
+def test_find_previous_wraps_around_to_the_last_match(window, monkeypatch):
+    defaults_window = _open_defaults_window_with_text(
+        window, monkeypatch, "<p>hello world, hello again</p>"
+    )
+    defaults_window._search_edit.setText("hello")
+    # Nothing selected yet: searching backward from the very start has
+    # nothing before it, so it must wrap straight to the last occurrence.
+    defaults_window._find_previous()
+    browser = defaults_window._tabs.currentWidget()
+    assert browser.textCursor().selectedText() == "hello"
+    assert browser.textCursor().selectionStart() > 0
+
+
+def test_find_shows_not_found_style_and_dialog_for_absent_text(window, monkeypatch):
+    defaults_window = _open_defaults_window_with_text(
+        window, monkeypatch, "<p>hello world</p>"
+    )
+    informed = []
+    monkeypatch.setattr(
+        mw.QMessageBox, "information", lambda *a, **k: informed.append(True)
+    )
+    defaults_window._search_edit.setText("notthere")
+    defaults_window._find_next()
+    assert defaults_window._search_edit.styleSheet() == mw._SEARCH_NOT_FOUND_STYLE
+    assert informed == [True]
+
+
+def test_find_not_found_disables_previous_and_next_buttons(window, monkeypatch):
+    defaults_window = _open_defaults_window_with_text(
+        window, monkeypatch, "<p>hello world</p>"
+    )
+    monkeypatch.setattr(mw.QMessageBox, "information", lambda *a, **k: None)
+    defaults_window._search_edit.setText("hello")
+    defaults_window._find_next()
+    assert defaults_window._previous_button.isEnabled()
+    assert defaults_window._next_button.isEnabled()
+
+    defaults_window._search_edit.setText("notthere")
+    defaults_window._find_next()
+    assert not defaults_window._previous_button.isEnabled()
+    assert not defaults_window._next_button.isEnabled()
+
+
+def test_find_clears_not_found_style_once_the_query_changes(window, monkeypatch):
+    defaults_window = _open_defaults_window_with_text(
+        window, monkeypatch, "<p>hello world</p>"
+    )
+    monkeypatch.setattr(mw.QMessageBox, "information", lambda *a, **k: None)
+    defaults_window._search_edit.setText("notthere")
+    defaults_window._find_next()
+    assert defaults_window._search_edit.styleSheet() == mw._SEARCH_NOT_FOUND_STYLE
+
+    defaults_window._search_edit.setText("hello")
+    assert defaults_window._search_edit.styleSheet() == ""
+
+
+def test_previous_and_next_buttons_start_disabled(window, monkeypatch):
+    defaults_window = _open_defaults_window_with_text(
+        window, monkeypatch, "<p>hello world</p>"
+    )
+    assert not defaults_window._previous_button.isEnabled()
+    assert not defaults_window._next_button.isEnabled()
+
+
+def test_typing_a_new_query_disables_previous_and_next_buttons_again(
+    window, monkeypatch
+):
+    defaults_window = _open_defaults_window_with_text(
+        window, monkeypatch, "<p>hello world</p>"
+    )
+    defaults_window._search_edit.setText("hello")
+    defaults_window._find_next()
+    assert defaults_window._previous_button.isEnabled()
+
+    defaults_window._search_edit.setText("hello ")
+    assert not defaults_window._previous_button.isEnabled()
+    assert not defaults_window._next_button.isEnabled()
+
+
+def test_find_next_does_nothing_with_an_empty_query(window, monkeypatch):
+    defaults_window = _open_defaults_window_with_text(
+        window, monkeypatch, "<p>hello world</p>"
+    )
+    browser = defaults_window._tabs.currentWidget()
+    defaults_window._find_next()
+    assert browser.textCursor().selectedText() == ""
+
+
+def test_search_button_and_return_pressed_trigger_find_next(window, monkeypatch):
+    defaults_window = _open_defaults_window_with_text(
+        window, monkeypatch, "<p>hello world</p>"
+    )
+    browser = defaults_window._tabs.currentWidget()
+
+    defaults_window._search_edit.setText("world")
+    defaults_window._search_button.click()
+    assert browser.textCursor().selectedText() == "world"
+
+    browser.setTextCursor(mw.QTextCursor(browser.document()))
+    defaults_window._search_edit.returnPressed.emit()
+    assert browser.textCursor().selectedText() == "world"
+
+
+def test_previous_and_next_buttons_trigger_find(window, monkeypatch):
+    defaults_window = _open_defaults_window_with_text(
+        window, monkeypatch, "<p>hello world, hello again</p>"
+    )
+    browser = defaults_window._tabs.currentWidget()
+
+    defaults_window._search_edit.setText("hello")
+    # The Next/Previous buttons start disabled (nothing to navigate to
+    # until a search finds something) — the search button performs that
+    # first search.
+    defaults_window._search_button.click()
+    first_match = browser.textCursor().selectionStart()
+
+    defaults_window._next_button.click()
+    assert browser.textCursor().selectionStart() > first_match
+
+    defaults_window._previous_button.click()
+    assert browser.textCursor().selectionStart() == first_match

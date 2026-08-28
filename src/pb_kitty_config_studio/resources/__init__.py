@@ -55,6 +55,37 @@ def clear_config_icon_path() -> Path | None:
 
 
 def previous_icon_path() -> Path | None:
-    """Icon for the "revert this setting to its saved value" button."""
+    """Icon for the "revert this setting to its saved value" button, and
+    the "find previous match" button in the Default Bindings window."""
     path = _DIR / "previous.svg"
+    return path if path.is_file() else None
+
+
+def next_icon_path() -> Path | None:
+    """Icon for the "find next match" button in the Default Bindings window."""
+    path = _DIR / "next.svg"
+    return path if path.is_file() else None
+
+
+def search_icon_path() -> Path | None:
+    """Icon for the "search" button in the Default Bindings window."""
+    path = _DIR / "search.svg"
+    return path if path.is_file() else None
+
+
+def preferences_icon_path() -> Path | None:
+    """Icon for the "preferences" menu action."""
+    path = _DIR / "preferences-system.svg"
+    return path if path.is_file() else None
+
+
+def help_documentation_icon_path() -> Path | None:
+    """Icon for the "kitty documentation" menu action."""
+    path = _DIR / "help-user-manual.svg"
+    return path if path.is_file() else None
+
+
+def help_options_icon_path() -> Path | None:
+    """Icon for the "kitty options reference" menu action."""
+    path = _DIR / "help-config-options.svg"
     return path if path.is_file() else None

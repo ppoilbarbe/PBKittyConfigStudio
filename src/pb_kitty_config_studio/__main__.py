@@ -9,6 +9,8 @@ from pathlib import Path
 
 from pb_kitty_config_studio.argparse_qt import add_qt_arguments
 
+_log = logging.getLogger(__name__)
+
 
 def _build_parser() -> argparse.ArgumentParser:
     from pb_kitty_config_studio import __version__
@@ -83,9 +85,9 @@ def _build_parser() -> argparse.ArgumentParser:
 
 def main() -> None:
     logging.basicConfig(
-        format="%(asctime)s %(levelname)-8s %(name)s: %(message)s",
-        datefmt="%H:%M:%S",
-        level=logging.WARNING,
+        format="%(asctime)s %(levelname)s %(message)s",
+        datefmt="%Y-%m-%d %H:%M:%S",
+        level=logging.INFO,
     )
 
     parser = _build_parser()
@@ -97,10 +99,7 @@ def main() -> None:
         from pb_kitty_config_studio.platform.auto_update import perform_auto_update
 
         ok, message = perform_auto_update()
-        if ok:
-            print(message)
-        else:
-            print(message, file=sys.stderr)
+        _log.info(message)
         sys.exit(0 if ok else 1)
 
     if ns.install_desktop_entry or ns.uninstall_desktop_entry:
@@ -114,10 +113,7 @@ def main() -> None:
             )
 
         ok, message = _action()
-        if ok:
-            print(message)
-        else:
-            print(message, file=sys.stderr)
+        _log.info(message)
         sys.exit(0 if ok else 1)
 
     _run_gui(ns)  # pragma: no cover — see _run_gui's docstring/comment
@@ -168,8 +164,15 @@ def _run_gui(ns: argparse.Namespace) -> None:  # pragma: no cover
     from PySide6.QtGui import QIcon
     from PySide6.QtWidgets import QApplication
 
-    from pb_kitty_config_studio import __version__, i18n
+    from pb_kitty_config_studio import __version__, app_settings, i18n
     from pb_kitty_config_studio.resources import icon_path
+
+    # An explicit -d/-v CLI flag (applied above) always wins over the
+    # persisted preference for this run; otherwise the preference — set via
+    # the Preferences dialog, defaulting to INFO — takes over from the
+    # logging.basicConfig() default set at the top of main().
+    if not ns.log_level:
+        logging.getLogger().setLevel(app_settings.get_log_level())
 
     # Only argv[0] plus the explicitly-declared, argparse-validated Qt
     # options (ns.qt_args) are forwarded to Qt — never the raw sys.argv,

@@ -119,8 +119,44 @@ msgid "Actions"
 msgstr "Действия"
 
 # ==AUTO== Automatically translated
+msgid "Search…"
+msgstr "Поиск…"
+
+# ==AUTO== Automatically translated
+msgid "Search"
+msgstr "Поиск"
+
+# ==AUTO== Automatically translated
+msgid "Previous match"
+msgstr "Предыдущее совпадение"
+
+# ==AUTO== Automatically translated
+msgid "Next match"
+msgstr "Следующее совпадение"
+
+# ==AUTO== Automatically translated
+msgid "Not Found"
+msgstr "Не найдено"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "No match found for \"{text}\"."
+msgstr "Совпадений для «{text}» не найдено."
+
+# ==AUTO== Automatically translated
 msgid "PBKittyConfigStudio"
 msgstr "PBKittyConfigStudio"
+
+# ==AUTO== Automatically translated
+msgid "Unsaved changes"
+msgstr "Несохранённые изменения"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "Some settings have been changed but not saved to {path}. Quit anyway?"
+msgstr ""
+"Некоторые настройки были изменены, но не сохранены в {path}. Всё равно "
+"выйти?"
 
 # ==AUTO== Automatically translated
 msgid "Options"
@@ -163,12 +199,12 @@ msgid "Restore &Default Configuration…"
 msgstr "Восстановить конфигурацию по &умолчанию…"
 
 # ==AUTO== Automatically translated
-msgid "&Quit"
-msgstr "&Выход"
+msgid "&Preferences…"
+msgstr "&Настройки…"
 
 # ==AUTO== Automatically translated
-msgid "&Language"
-msgstr "&Язык"
+msgid "&Quit"
+msgstr "&Выход"
 
 # ==AUTO== Automatically translated
 msgid "&Help"
@@ -187,16 +223,12 @@ msgid "&About"
 msgstr "&О программе"
 
 # ==AUTO== Automatically translated
-msgid "Language changed"
-msgstr "Язык изменён"
+msgid "File"
+msgstr "Файл"
 
 # ==AUTO== Automatically translated
-msgid "Restart PBKittyConfigStudio for the new language to take effect."
-msgstr "Перезапустите PBKittyConfigStudio, чтобы новый язык вступил в силу."
-
-# ==AUTO== Automatically translated
-msgid "System default"
-msgstr "Как в системе"
+msgid "Help"
+msgstr "Справка"
 
 # ==AUTO== Automatically translated
 #, python-brace-format
@@ -375,6 +407,30 @@ msgstr "Тип события:"
 # ==AUTO== Automatically translated
 msgid "Modes:"
 msgstr "Режимы:"
+
+# ==AUTO== Automatically translated
+msgid "Preferences"
+msgstr "Настройки"
+
+# ==AUTO== Automatically translated
+msgid "System default"
+msgstr "Как в системе"
+
+# ==AUTO== Automatically translated
+msgid "Language:"
+msgstr "Язык:"
+
+# ==AUTO== Automatically translated
+msgid "Log level:"
+msgstr "Уровень журналирования:"
+
+# ==AUTO== Automatically translated
+msgid "Language changed"
+msgstr "Язык изменён"
+
+# ==AUTO== Automatically translated
+msgid "Restart PBKittyConfigStudio for the new language to take effect."
+msgstr "Перезапустите PBKittyConfigStudio, чтобы новый язык вступил в силу."
 
 # ==AUTO== Automatically translated
 msgid "Enabled"

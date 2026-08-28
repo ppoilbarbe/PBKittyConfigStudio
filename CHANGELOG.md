@@ -5,6 +5,75 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- **Preferences** dialog (`ui/preferences_dialog.py`), opened from a new
+  File > Preferences… menu action (`resources/preferences-system.svg`,
+  copied from PBIcons, bound to `Ctrl+,` — not
+  `QKeySequence.StandardKey.Preferences`, which on a Linux desktop with no
+  window-manager-defined `Ctrl+,` binding falls back to the XF86Settings
+  multimedia key and its oddly-localized display name): language override
+  (replaces the old top-level "&Language" menu) and logging verbosity
+  (`ERROR`/`WARNING`/`INFO`/`DEBUG`, default `INFO`).
+- `MainWindow` and the "Default Bindings…" reference window now remember
+  their position and size across restarts, saved on close and restored on
+  next launch (`app_settings.py`:
+  `save_window_geometry()`/`load_window_geometry()`).
+- `platform/xdg.py`: standard per-platform user config directory
+  (`$XDG_CONFIG_HOME/pbkittyconfigstudio` on Linux, `~/Library/Application
+  Support/PBKittyConfigStudio` on macOS, `%APPDATA%\PBKittyConfigStudio` on
+  Windows), independent of Qt's own org/app-name-based resolution.
+- Icons and F1/F2 keyboard shortcuts on the Help menu's "kitty
+  Documentation" and "kitty Options Reference" actions
+  (`resources/help-user-manual.svg`/`help-config-options.svg`, copied from
+  PBIcons).
+- Two toolbars, sharing their `QAction`s with the menus (`MainWindow.
+  _build_toolbars()`): Quit / Save / Save As… / Reread File / Restore
+  Default Configuration… / Preferences…, and kitty Documentation / kitty
+  Options Reference.
+- Quitting (Quit action, toolbar, or closing the window) with unsaved
+  changes — to either settings or key/mouse mappings — now asks for
+  confirmation instead of silently discarding them
+  (`MainWindow._has_unsaved_changes()`/`closeEvent()`).
+- A search bar in the "Default Bindings…" reference window (search field +
+  Search/Previous/Next toolbuttons, sized from
+  `QStyle.PixelMetric.PM_ToolBarIconSize` like the setting-row revert/reset
+  buttons — `resources/search.svg`/`next.svg`, copied from PBIcons;
+  `previous.svg` reused from the revert button): searches the currently
+  visible tab's text and selects a match, wrapping circularly at the
+  start/end of the document. When nothing matches, reports it in a dialog
+  and disables the Previous/Next buttons until the query changes or a
+  search succeeds.
+
+### Changed
+
+- Application settings (language override, and now window geometry and log
+  level) are stored under the platform's standard config directory instead
+  of `~/.config/cardolan/` on Linux — see `app_settings.py`/`platform/xdg.py`.
+- Log messages now use the `AAAA-MM-JJ HH:MM:SS niveau message` format
+  (previously `HH:MM:SS niveau nom: message`), and default to `INFO`
+  instead of `WARNING` — the CLI's remaining one-shot `print()` calls
+  (`--auto-update`, `--install-desktop-entry`/`--uninstall-desktop-entry`,
+  the schema-not-curated startup error) are now logged at `INFO` instead.
+- A setting row's revert/reset `QToolButton` icons now size themselves from
+  `QStyle.PixelMetric.PM_ToolBarIconSize` (matching the new toolbars, and
+  the current theme/OS) instead of a hardcoded 24x24.
+
+### Fixed
+
+- The Add/Edit Key/Mouse Mapping dialogs no longer block the separate
+  "Default Bindings…" reference window — they were application-modal
+  (`QDialog.exec()`'s default), which also blocked *every* other window in
+  the app, defeating the point of keeping that window open to copy from
+  while filling the dialog in. Switching the dialogs to window-modal alone
+  wasn't enough: Qt's window-modal blocking also covers the whole owned
+  sub-tree of the blocked window, and the reference window was a Qt child
+  of `MainWindow` — it no longer is (`MainWindow` still owns and closes it
+  explicitly, from `closeEvent()`, since Qt won't do that automatically
+  anymore).
+
 ## [0.5.0] - 2026-08-27
 
 ### Added

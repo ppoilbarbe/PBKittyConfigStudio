@@ -11,11 +11,13 @@ from typing import Any
 from PySide6.QtCore import QSize, Qt, QUrl
 from PySide6.QtGui import (
     QAction,
-    QActionGroup,
+    QCloseEvent,
     QDesktopServices,
     QIcon,
     QKeySequence,
     QShowEvent,
+    QTextCursor,
+    QTextDocument,
 )
 from PySide6.QtWidgets import (
     QFileDialog,
@@ -43,24 +45,30 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from pb_kitty_config_studio import i18n
+from pb_kitty_config_studio import app_settings
 from pb_kitty_config_studio.config import SchemaNotCuratedError, load_schema
 from pb_kitty_config_studio.core import actions, kitty_conf, mappings
 from pb_kitty_config_studio.resources import (
     cancel_icon_path,
     clear_config_icon_path,
     help_about_icon_path,
+    help_documentation_icon_path,
+    help_options_icon_path,
+    next_icon_path,
+    preferences_icon_path,
     previous_icon_path,
     quit_icon_path,
     refresh_icon_path,
     save_as_icon_path,
     save_icon_path,
+    search_icon_path,
 )
 from pb_kitty_config_studio.ui.about_dialog import AboutDialog
 from pb_kitty_config_studio.ui.mapping_dialogs import (
     KeyMappingDialog,
     MouseMappingDialog,
 )
+from pb_kitty_config_studio.ui.preferences_dialog import PreferencesDialog
 from pb_kitty_config_studio.ui.widgets import build_setting_widget
 
 _log = logging.getLogger(__name__)
@@ -68,11 +76,20 @@ _log = logging.getLogger(__name__)
 _KITTY_DOCS_URL = "https://sw.kovidgoyal.net/kitty"
 _KITTY_OPTIONS_URL = "https://sw.kovidgoyal.net/kitty/conf"
 
+# Keys the two top-level windows' geometry is saved/restored under (see
+# app_settings.save_window_geometry()/load_window_geometry()).
+_MAIN_WINDOW_GEOMETRY_KEY = "main"
+_HELP_WINDOW_GEOMETRY_KEY = "help"
+
 # Ceiling for the computed minimum window width (see
 # MainWindow._apply_minimum_window_width()), as a fraction of the screen's
 # available width — a translation whose labels run unusually long shouldn't
 # be able to demand a minimum wider than the screen itself.
 _MAX_MINIMUM_WIDTH_SCREEN_FRACTION = 0.75
+
+# Matches mapping_dialogs.py's _INVALID_FIELD_STYLE — same "something's
+# wrong with this field" visual language across the app.
+_SEARCH_NOT_FOUND_STYLE = "border: 1px solid #b45309;"
 
 
 def _has_options(group: dict[str, Any]) -> bool:
@@ -113,10 +130,18 @@ class _SettingRow(QFrame):
         self._status_badge = QLabel()
         self._status_badge.setStyleSheet("font-size: 10px; padding: 1px 6px;")
 
+        # Matches the toolbar icons' size (also theme/OS-driven) rather than
+        # QToolButton's own default (QStyle.PixelMetric.PM_ButtonIconSize,
+        # generally smaller) — these buttons sit right next to a settings
+        # row's text and need to stay easy to hit.
+        toolbar_icon_size = self.style().pixelMetric(
+            QStyle.PixelMetric.PM_ToolBarIconSize
+        )
+
         self._revert_button = QToolButton()
         self._revert_button.setAutoRaise(True)
         self._revert_button.setToolTip(_("Revert to saved value"))
-        self._revert_button.setIconSize(QSize(24, 24))
+        self._revert_button.setIconSize(QSize(toolbar_icon_size, toolbar_icon_size))
         icon_path = previous_icon_path()
         if icon_path is not None:
             self._revert_button.setIcon(QIcon(str(icon_path)))
@@ -126,7 +151,7 @@ class _SettingRow(QFrame):
         self._reset_button = QToolButton()
         self._reset_button.setAutoRaise(True)
         self._reset_button.setToolTip(_("Reset to default"))
-        self._reset_button.setIconSize(QSize(24, 24))
+        self._reset_button.setIconSize(QSize(toolbar_icon_size, toolbar_icon_size))
         icon_path = cancel_icon_path()
         if icon_path is not None:
             self._reset_button.setIcon(QIcon(str(icon_path)))
@@ -176,13 +201,15 @@ class _SettingRow(QFrame):
     def matches_search(self, text: str) -> bool:
         return text in self._search_text
 
+    def is_modified(self) -> bool:
+        """Whether the widget's current value differs from what's on disk."""
+        return not kitty_conf.values_equal(self.widget.value(), self._saved_value)
+
     def _update_status_badge(self) -> None:
         value = self.widget.value()
         is_default = kitty_conf.is_default_value(value, self._setting)
         self._reset_button.setVisible(not is_default)
-        self._revert_button.setVisible(
-            not kitty_conf.values_equal(value, self._saved_value)
-        )
+        self._revert_button.setVisible(self.is_modified())
         if is_default:
             self._status_badge.setText(_("default"))
             self._status_badge.setStyleSheet(
@@ -237,6 +264,7 @@ class _MappingListPage(QWidget):
         self._dialog_cls = dialog_cls
         self._summary = summary
         self._directive = directive
+        self._saved_mappings: list = []
 
         self._list = QListWidget()
         self._list.itemDoubleClicked.connect(lambda _item: self._on_edit())
@@ -273,16 +301,28 @@ class _MappingListPage(QWidget):
         self._remove_button.setEnabled(has_selection)
 
     def set_mappings(self, items: list) -> None:
+        """Populate the list from *items* — the state just read from disk,
+        so it also becomes the new "saved" baseline (see ``is_modified()``).
+        """
         self._list.clear()
         for item in items:
             self._add_item(item)
         self._update_button_states()
+        self._saved_mappings = list(items)
 
     def mappings(self) -> list:
         return [
             self._list.item(i).data(Qt.ItemDataRole.UserRole)
             for i in range(self._list.count())
         ]
+
+    def mark_saved(self) -> None:
+        """Record the page's current mappings as the new on-disk state,
+        after a successful save (the list itself is left untouched)."""
+        self._saved_mappings = self.mappings()
+
+    def is_modified(self) -> bool:
+        return self.mappings() != self._saved_mappings
 
     def _add_item(self, mapping: Any) -> QListWidgetItem:
         list_item = QListWidgetItem(self._summary(mapping))
@@ -336,6 +376,9 @@ class _DefaultBindingsWindow(QWidget):
         super().__init__(parent, Qt.WindowType.Window)
         self.setWindowTitle(_("kitty Default Bindings"))
         self.resize(760, 640)
+        geometry = app_settings.load_window_geometry(_HELP_WINDOW_GEOMETRY_KEY)
+        if geometry is not None:
+            self.setGeometry(geometry)
 
         self._tabs = QTabWidget()
         self._tabs.addTab(self._build_browser("map"), _("Keyboard Shortcuts"))
@@ -343,7 +386,109 @@ class _DefaultBindingsWindow(QWidget):
         self._tabs.addTab(self._build_actions_browser(), _("Actions"))
 
         layout = QVBoxLayout(self)
+        layout.addLayout(self._build_search_bar())
         layout.addWidget(self._tabs)
+
+    def _build_search_bar(self) -> QHBoxLayout:
+        self._search_edit = QLineEdit()
+        self._search_edit.setPlaceholderText(_("Search…"))
+        self._search_edit.textChanged.connect(self._on_search_text_changed)
+        self._search_edit.returnPressed.connect(self._find_next)
+
+        # Matches MainWindow's setting-row revert/reset buttons: size from
+        # the style/theme's own toolbar icon metric rather than whatever a
+        # bare QToolButton defaults to.
+        icon_size = self.style().pixelMetric(QStyle.PixelMetric.PM_ToolBarIconSize)
+
+        self._search_button = self._search_bar_button(
+            search_icon_path(), _("Search"), icon_size, self._find_next
+        )
+        self._previous_button = self._search_bar_button(
+            previous_icon_path(), _("Previous match"), icon_size, self._find_previous
+        )
+        self._next_button = self._search_bar_button(
+            next_icon_path(), _("Next match"), icon_size, self._find_next
+        )
+        # Nothing to navigate to until a search actually finds a match.
+        self._previous_button.setEnabled(False)
+        self._next_button.setEnabled(False)
+
+        bar = QHBoxLayout()
+        bar.addWidget(self._search_edit, 1)
+        bar.addWidget(self._search_button)
+        bar.addWidget(self._previous_button)
+        bar.addWidget(self._next_button)
+        return bar
+
+    @staticmethod
+    def _search_bar_button(
+        icon_path: Path | None,
+        tooltip: str,
+        icon_size: int,
+        slot: Callable[[], None],
+    ) -> QToolButton:
+        button = QToolButton()
+        button.setAutoRaise(True)
+        button.setToolTip(tooltip)
+        button.setIconSize(QSize(icon_size, icon_size))
+        if icon_path is not None:
+            button.setIcon(QIcon(str(icon_path)))
+        button.clicked.connect(slot)
+        return button
+
+    def _on_search_text_changed(self) -> None:
+        self._search_edit.setStyleSheet("")
+        self._previous_button.setEnabled(False)
+        self._next_button.setEnabled(False)
+
+    def _find_next(self) -> None:
+        self._find(backward=False)
+
+    def _find_previous(self) -> None:
+        self._find(backward=True)
+
+    def _find(self, *, backward: bool) -> None:
+        """Select the next/previous occurrence of the search text in the
+        currently visible tab's browser, wrapping circularly to the start
+        (or, searching backward, the end) if none is found from the
+        current cursor position onward. If the text isn't in the document
+        at all, reports it and leaves nothing to navigate to."""
+        text = self._search_edit.text()
+        if not text:
+            return
+        browser: QTextBrowser = self._tabs.currentWidget()
+        flags = (
+            QTextDocument.FindFlag.FindBackward
+            if backward
+            else QTextDocument.FindFlag(0)
+        )
+        found = browser.find(text, flags)
+        if not found:
+            cursor = browser.textCursor()
+            cursor.movePosition(
+                QTextCursor.MoveOperation.End
+                if backward
+                else QTextCursor.MoveOperation.Start
+            )
+            browser.setTextCursor(cursor)
+            found = browser.find(text, flags)
+
+        self._previous_button.setEnabled(found)
+        self._next_button.setEnabled(found)
+        if found:
+            self._search_edit.setStyleSheet("")
+        else:
+            self._search_edit.setStyleSheet(_SEARCH_NOT_FOUND_STYLE)
+            QMessageBox.information(
+                self,
+                _("Not Found"),
+                _('No match found for "{text}".').format(text=text),
+            )
+
+    def closeEvent(self, event: QCloseEvent) -> None:  # noqa: N802 (Qt override)
+        app_settings.save_window_geometry(_HELP_WINDOW_GEOMETRY_KEY, self.geometry())
+        _log.debug("Saved help window geometry: %s", self.geometry())
+        super().closeEvent(event)
 
     @staticmethod
     def _build_browser(directive: str) -> QTextBrowser:
@@ -377,10 +522,49 @@ class MainWindow(QMainWindow):
 
         self.setWindowTitle(_("PBKittyConfigStudio"))
         self.resize(1200, 800)
+        geometry = app_settings.load_window_geometry(_MAIN_WINDOW_GEOMETRY_KEY)
+        if geometry is not None:
+            self.setGeometry(geometry)
 
         self._build_ui()
         self._build_menu()
+        self._build_toolbars()
         self._load_config()
+        _log.debug("Main window initialized (config path: %s)", self._config_path)
+
+    def closeEvent(self, event: QCloseEvent) -> None:  # noqa: N802 (Qt override)
+        if self._has_unsaved_changes():
+            answer = QMessageBox.warning(
+                self,
+                _("Unsaved changes"),
+                _(
+                    "Some settings have been changed but not saved to"
+                    " {path}. Quit anyway?"
+                ).format(path=self._config_path),
+                QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+                QMessageBox.StandardButton.No,
+            )
+            if answer != QMessageBox.StandardButton.Yes:
+                _log.debug("Quit cancelled: unsaved changes")
+                event.ignore()
+                return
+
+        app_settings.save_window_geometry(_MAIN_WINDOW_GEOMETRY_KEY, self.geometry())
+        _log.debug("Saved main window geometry: %s", self.geometry())
+        # Not a Qt child of this window (see _show_default_bindings()), so
+        # it wouldn't be destroyed automatically along with MainWindow —
+        # left open, it would also keep the app running past this point
+        # (QApplication.quitOnLastWindowClosed sees a visible window left).
+        if self._defaults_window is not None:
+            self._defaults_window.close()
+        super().closeEvent(event)
+
+    def _has_unsaved_changes(self) -> bool:
+        return (
+            any(row.is_modified() for row in self._rows.values())
+            or self._key_mapping_page.is_modified()
+            or self._mouse_mapping_page.is_modified()
+        )
 
     def showEvent(self, event: QShowEvent) -> None:  # noqa: N802 (Qt override)
         super().showEvent(event)
@@ -527,7 +711,15 @@ class MainWindow(QMainWindow):
     def _show_default_bindings(self, directive: str) -> None:
         if self._defaults_window is None:
             try:
-                self._defaults_window = _DefaultBindingsWindow(self)
+                # No Qt parent (unlike most of this app's dialogs/windows):
+                # a Window-modal QDialog (see mapping_dialogs.py) blocks not
+                # just its own parent window but that window's entire owned
+                # sub-tree — parenting this window to MainWindow would put
+                # it right back in the blocked set the Add/Edit mapping
+                # dialogs are meant to leave it out of. MainWindow still
+                # keeps it alive via self._defaults_window and closes it
+                # explicitly in closeEvent().
+                self._defaults_window = _DefaultBindingsWindow()
             except (OSError, subprocess.SubprocessError) as exc:
                 _log.exception("Failed to fetch kitty's default bindings")
                 QMessageBox.critical(
@@ -588,73 +780,121 @@ class MainWindow(QMainWindow):
     def _build_menu(self) -> None:
         file_menu = self.menuBar().addMenu(_("&File"))
 
-        save_action = self._add_action(
+        self._save_action = self._add_action(
             file_menu,
             save_icon_path(),
             _("&Save"),
             QKeySequence.StandardKey.Save,
         )
-        save_action.triggered.connect(self._on_save)
+        self._save_action.triggered.connect(self._on_save)
 
-        save_as_action = self._add_action(
+        self._save_as_action = self._add_action(
             file_menu,
             save_as_icon_path(),
             _("Save &As…"),
             QKeySequence.StandardKey.SaveAs,
         )
-        save_as_action.triggered.connect(self._on_save_as)
+        self._save_as_action.triggered.connect(self._on_save_as)
 
         file_menu.addSeparator()
 
-        reload_action = self._add_action(
+        self._reload_action = self._add_action(
             file_menu,
             refresh_icon_path(),
             _("&Reread File"),
             QKeySequence.StandardKey.Refresh,
         )
-        reload_action.triggered.connect(self._load_config)
+        self._reload_action.triggered.connect(self._load_config)
 
         file_menu.addSeparator()
 
-        restore_defaults_action = self._add_action(
+        self._restore_defaults_action = self._add_action(
             file_menu,
             clear_config_icon_path(),
             _("Restore &Default Configuration…"),
         )
-        restore_defaults_action.triggered.connect(self._on_restore_defaults)
+        self._restore_defaults_action.triggered.connect(self._on_restore_defaults)
 
         file_menu.addSeparator()
 
-        quit_action = self._add_action(
+        # Not QKeySequence.StandardKey.Preferences: on a Linux desktop with
+        # no window-manager-defined Ctrl+, binding, Qt falls back to
+        # whatever key that platform *does* define for it — here the
+        # XF86Settings multimedia key, whose localized display name reads
+        # oddly next to the menu text. "Ctrl+," is the de facto
+        # cross-platform convention (Chrome, VS Code, …) and Qt already
+        # maps "Ctrl" to Cmd on macOS.
+        self._preferences_action = self._add_action(
+            file_menu,
+            preferences_icon_path(),
+            _("&Preferences…"),
+            "Ctrl+,",
+        )
+        self._preferences_action.triggered.connect(self._on_preferences)
+
+        file_menu.addSeparator()
+
+        self._quit_action = self._add_action(
             file_menu,
             quit_icon_path(),
             _("&Quit"),
             QKeySequence.StandardKey.Quit,
         )
-        quit_action.triggered.connect(self.close)
-
-        lang_menu = self.menuBar().addMenu(_("&Language"))
-        self._build_language_menu(lang_menu)
+        self._quit_action.triggered.connect(self.close)
 
         help_menu = self.menuBar().addMenu(_("&Help"))
 
-        docs_action = help_menu.addAction(_("kitty &Documentation"))
-        docs_action.triggered.connect(lambda: self._open_url(_KITTY_DOCS_URL))
+        self._docs_action = self._add_action(
+            help_menu,
+            help_documentation_icon_path(),
+            _("kitty &Documentation"),
+            "F1",
+        )
+        self._docs_action.triggered.connect(lambda: self._open_url(_KITTY_DOCS_URL))
 
-        options_action = help_menu.addAction(_("kitty &Options Reference"))
-        options_action.triggered.connect(lambda: self._open_url(_KITTY_OPTIONS_URL))
+        self._options_action = self._add_action(
+            help_menu,
+            help_options_icon_path(),
+            _("kitty &Options Reference"),
+            "F2",
+        )
+        self._options_action.triggered.connect(
+            lambda: self._open_url(_KITTY_OPTIONS_URL)
+        )
 
         help_menu.addSeparator()
 
         about_action = self._add_action(help_menu, help_about_icon_path(), _("&About"))
         about_action.triggered.connect(self._on_about)
 
+    def _build_toolbars(self) -> None:
+        """Two toolbars sharing their QActions with the menus built above —
+        adding the same QAction to a QToolBar keeps it in sync with its
+        QMenu counterpart (enabled state, icon, shortcut) instead of
+        duplicating it."""
+        file_toolbar = self.addToolBar(_("File"))
+        file_toolbar.setObjectName("fileToolBar")
+        file_toolbar.addAction(self._quit_action)
+        file_toolbar.addSeparator()
+        file_toolbar.addAction(self._save_action)
+        file_toolbar.addAction(self._save_as_action)
+        file_toolbar.addSeparator()
+        file_toolbar.addAction(self._reload_action)
+        file_toolbar.addAction(self._restore_defaults_action)
+        file_toolbar.addSeparator()
+        file_toolbar.addAction(self._preferences_action)
+
+        help_toolbar = self.addToolBar(_("Help"))
+        help_toolbar.setObjectName("helpToolBar")
+        help_toolbar.addAction(self._docs_action)
+        help_toolbar.addAction(self._options_action)
+
     def _add_action(
         self,
         menu: QMenu,
         icon_path: Path | None,
         text: str,
-        shortcut: QKeySequence.StandardKey | None = None,
+        shortcut: QKeySequence.StandardKey | str | None = None,
     ) -> QAction:
         action = QAction(QIcon(str(icon_path)) if icon_path else QIcon(), text, self)
         if shortcut is not None:
@@ -662,39 +902,8 @@ class MainWindow(QMainWindow):
         menu.addAction(action)
         return action
 
-    def _build_language_menu(self, menu: QMenu) -> None:
-        current = i18n.get_language_override()
-
-        def make_setter(code: str):
-            def _set() -> None:
-                i18n.set_language_override(code)
-                QMessageBox.information(
-                    self,
-                    _("Language changed"),
-                    _(
-                        "Restart PBKittyConfigStudio for the new language to take"
-                        " effect."
-                    ),
-                )
-
-            return _set
-
-        group = QActionGroup(menu)
-        group.setExclusive(True)
-
-        system_action = menu.addAction(_("System default"))
-        system_action.setCheckable(True)
-        system_action.setChecked(current == "")
-        system_action.triggered.connect(make_setter(""))
-        group.addAction(system_action)
-
-        menu.addSeparator()
-        for code, name in i18n.available_languages():
-            action = menu.addAction(name)
-            action.setCheckable(True)
-            action.setChecked(current == code)
-            action.triggered.connect(make_setter(code))
-            group.addAction(action)
+    def _on_preferences(self) -> None:
+        PreferencesDialog(self).exec()
 
     # -- Search ---------------------------------------------------------------
 
@@ -742,6 +951,7 @@ class MainWindow(QMainWindow):
         )
         self._file_path_label.setText(str(self._config_path))
         self._set_status(_("Ready"))
+        _log.debug("Loaded %d settings from %s", len(self._rows), self._config_path)
 
     def _on_save(self) -> None:
         self._save_to(self._config_path)
@@ -782,7 +992,10 @@ class MainWindow(QMainWindow):
 
         for row in self._rows.values():
             row.mark_saved()
+        self._key_mapping_page.mark_saved()
+        self._mouse_mapping_page.mark_saved()
 
+        _log.info("Saved kitty.conf to %s (reloaded: %s)", path, reloaded)
         self._set_status(
             _("Config saved and reloaded")
             if reloaded
@@ -819,6 +1032,7 @@ class MainWindow(QMainWindow):
 
         self._load_config()
         self._set_status(_("Default configuration restored"))
+        _log.info("Restored default kitty.conf at %s", self._config_path)
 
     @staticmethod
     def _current_value(row: _SettingRow) -> str | list[str]:
@@ -848,8 +1062,6 @@ def try_load_main_window(config_path: Path | None = None) -> MainWindow:
     try:
         return MainWindow(config_path=config_path)
     except SchemaNotCuratedError as exc:
-        import sys
-
-        print(str(exc), file=sys.stderr)
+        _log.info(str(exc))
         QMessageBox.critical(None, _("Schema not curated"), str(exc))
         raise SystemExit(1) from exc

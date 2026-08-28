@@ -94,8 +94,34 @@ msgstr "Mouse"
 msgid "Actions"
 msgstr "Actions"
 
+msgid "Search…"
+msgstr "Search…"
+
+msgid "Search"
+msgstr "Search"
+
+msgid "Previous match"
+msgstr "Previous match"
+
+msgid "Next match"
+msgstr "Next match"
+
+msgid "Not Found"
+msgstr "Not Found"
+
+#, python-brace-format
+msgid "No match found for \"{text}\"."
+msgstr "No match found for \"{text}\"."
+
 msgid "PBKittyConfigStudio"
 msgstr "PBKittyConfigStudio"
+
+msgid "Unsaved changes"
+msgstr "Unsaved changes"
+
+#, python-brace-format
+msgid "Some settings have been changed but not saved to {path}. Quit anyway?"
+msgstr "Some settings have been changed but not saved to {path}. Quit anyway?"
 
 msgid "Options"
 msgstr "Options"
@@ -127,11 +153,11 @@ msgstr "&Reread File"
 msgid "Restore &Default Configuration…"
 msgstr "Restore &Default Configuration…"
 
+msgid "&Preferences…"
+msgstr "&Preferences…"
+
 msgid "&Quit"
 msgstr "&Quit"
-
-msgid "&Language"
-msgstr "&Language"
 
 msgid "&Help"
 msgstr "&Help"
@@ -145,14 +171,11 @@ msgstr "kitty &Options Reference"
 msgid "&About"
 msgstr "&About"
 
-msgid "Language changed"
-msgstr "Language changed"
+msgid "File"
+msgstr "File"
 
-msgid "Restart PBKittyConfigStudio for the new language to take effect."
-msgstr "Restart PBKittyConfigStudio for the new language to take effect."
-
-msgid "System default"
-msgstr "System default"
+msgid "Help"
+msgstr "Help"
 
 #, python-brace-format
 msgid "{count} settings loaded"
@@ -293,6 +316,24 @@ msgstr "Event type:"
 
 msgid "Modes:"
 msgstr "Modes:"
+
+msgid "Preferences"
+msgstr "Preferences"
+
+msgid "System default"
+msgstr "System default"
+
+msgid "Language:"
+msgstr "Language:"
+
+msgid "Log level:"
+msgstr "Log level:"
+
+msgid "Language changed"
+msgstr "Language changed"
+
+msgid "Restart PBKittyConfigStudio for the new language to take effect."
+msgstr "Restart PBKittyConfigStudio for the new language to take effect."
 
 msgid "Enabled"
 msgstr "Enabled"

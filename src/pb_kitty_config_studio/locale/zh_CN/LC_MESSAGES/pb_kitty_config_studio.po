@@ -117,8 +117,42 @@ msgid "Actions"
 msgstr "操作"
 
 # ==AUTO== Automatically translated
+msgid "Search…"
+msgstr "搜索…"
+
+# ==AUTO== Automatically translated
+msgid "Search"
+msgstr "搜索"
+
+# ==AUTO== Automatically translated
+msgid "Previous match"
+msgstr "上一个匹配项"
+
+# ==AUTO== Automatically translated
+msgid "Next match"
+msgstr "下一个匹配项"
+
+# ==AUTO== Automatically translated
+msgid "Not Found"
+msgstr "未找到"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "No match found for \"{text}\"."
+msgstr "未找到与 \"{text}\" 匹配的内容。"
+
+# ==AUTO== Automatically translated
 msgid "PBKittyConfigStudio"
 msgstr "PBKittyConfigStudio"
+
+# ==AUTO== Automatically translated
+msgid "Unsaved changes"
+msgstr "未保存的更改"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "Some settings have been changed but not saved to {path}. Quit anyway?"
+msgstr "部分设置已更改但尚未保存到 {path}。仍要退出吗？"
 
 # ==AUTO== Automatically translated
 msgid "Options"
@@ -161,12 +195,12 @@ msgid "Restore &Default Configuration…"
 msgstr "恢复默认配置(&D)…"
 
 # ==AUTO== Automatically translated
-msgid "&Quit"
-msgstr "退出(&Q)"
+msgid "&Preferences…"
+msgstr "首选项(&P)…"
 
 # ==AUTO== Automatically translated
-msgid "&Language"
-msgstr "语言(&L)"
+msgid "&Quit"
+msgstr "退出(&Q)"
 
 # ==AUTO== Automatically translated
 msgid "&Help"
@@ -185,16 +219,12 @@ msgid "&About"
 msgstr "关于(&A)"
 
 # ==AUTO== Automatically translated
-msgid "Language changed"
-msgstr "语言已更改"
+msgid "File"
+msgstr "文件"
 
 # ==AUTO== Automatically translated
-msgid "Restart PBKittyConfigStudio for the new language to take effect."
-msgstr "请重启 PBKittyConfigStudio 以使新语言生效。"
-
-# ==AUTO== Automatically translated
-msgid "System default"
-msgstr "系统默认"
+msgid "Help"
+msgstr "帮助"
 
 # ==AUTO== Automatically translated
 #, python-brace-format
@@ -359,6 +389,30 @@ msgstr "事件类型："
 # ==AUTO== Automatically translated
 msgid "Modes:"
 msgstr "模式："
+
+# ==AUTO== Automatically translated
+msgid "Preferences"
+msgstr "首选项"
+
+# ==AUTO== Automatically translated
+msgid "System default"
+msgstr "系统默认"
+
+# ==AUTO== Automatically translated
+msgid "Language:"
+msgstr "语言："
+
+# ==AUTO== Automatically translated
+msgid "Log level:"
+msgstr "日志级别："
+
+# ==AUTO== Automatically translated
+msgid "Language changed"
+msgstr "语言已更改"
+
+# ==AUTO== Automatically translated
+msgid "Restart PBKittyConfigStudio for the new language to take effect."
+msgstr "请重启 PBKittyConfigStudio 以使新语言生效。"
 
 # ==AUTO== Automatically translated
 msgid "Enabled"

@@ -389,6 +389,36 @@ icon, `.ico`/`.icns` for the PyInstaller-built Windows executable and macOS
 `PBIcons` checkout sibling to this repo's root if present, else from
 PBIcons' GitHub repository — run it after an icon changes upstream.
 
+## Application settings
+
+`app_settings.py` is the single place that owns the app's persistent
+QSettings instance — window geometry (`MainWindow`, `_DefaultBindingsWindow`)
+and the logging verbosity preference (`ERROR`/`WARNING`/`INFO`/`DEBUG`,
+default `INFO`, exposed via `ui/preferences_dialog.py`'s "Log level" combo).
+The language override (`i18n.get_language_override()`/
+`set_language_override()`) is stored through the same instance, though
+`i18n.py` still owns that key.
+
+The backing file lives under `platform/xdg.py:config_dir()` — the
+platform's standard per-user config directory
+(`$XDG_CONFIG_HOME/pbkittyconfigstudio` on Linux, falling back to
+`~/.config/pbkittyconfigstudio`; `~/Library/Application Support/PBKittyConfigStudio`
+on macOS; `%APPDATA%\PBKittyConfigStudio` on Windows) — rather than
+`QStandardPaths`/`QSettings`' own org+app-name-based location
+(`~/.config/cardolan/PBKittyConfigStudio.conf` on Linux prior to this),
+since that coupling is exactly what `xdg.py` exists to remove: every
+consumer resolves the same path independent of what's registered on the
+running `QApplication`.
+
+`MainWindow`/`_DefaultBindingsWindow` save their geometry (x, y, width,
+height) from `closeEvent()` and restore it in `__init__()`, falling back to
+the hardcoded default size when nothing was saved yet (first run, or an
+older settings file predating this feature). **Tests never exercise the
+real settings file** — `tests/conftest.py`'s autouse `_isolated_app_settings`
+fixture points `app_settings.settings()` at a per-test `tmp_path` INI file,
+since `qtbot.addWidget()` closes every registered window at teardown
+(firing the real `closeEvent`).
+
 ## i18n
 
 Only two kinds of string are translated: an option's `label` and a group's
@@ -468,8 +498,11 @@ src/pb_kitty_config_studio/
 |                            pb_kitty_config_studio` / the packaged
 |                            executable): arg parsing, QApplication bootstrap
 |-- __init__.py             package version
+|-- app_settings.py         persistent QSettings (window geometry, log
+|                            level) backed by platform/xdg.py
 |-- i18n.py                 gettext bootstrap: language detection/override,
-|                            installs `_()`
+|                            installs `_()` — persistence delegated to
+|                            app_settings.py
 |-- argparse_qt.py          argparse helpers for Qt's own CLI flags
 |-- config/
 |   |-- schema.json          settings schema (source of truth,
@@ -495,14 +528,19 @@ src/pb_kitty_config_studio/
 |   |                        release (not meaningful for a source checkout
 |   |                        or pip/PyPI install, updated through their own
 |   |                        channel)
-|   `-- desktop.py           opt-in `.desktop` menu-entry install for a
-|                            pip/PyPI install (Linux/XDG only -- a
-|                            PyInstaller build has no such hook either)
+|   |-- desktop.py           opt-in `.desktop` menu-entry install for a
+|   |                        pip/PyPI install (Linux/XDG only -- a
+|   |                        PyInstaller build has no such hook either)
+|   `-- xdg.py               per-platform standard user config directory
+|                            (XDG on Linux, Application Support/%APPDATA%
+|                            on macOS/Windows) backing app_settings.py
 |-- ui/
 |   |-- widgets.py           one widget class per app_type
 |   |-- mapping_dialogs.py   add/edit dialogs for map/mouse_map
 |   |-- main_window.py       sidebar + search + generated settings form +
 |   |                        Mappings tab
+|   |-- preferences_dialog.py language override + log level, opened from
+|   |                        File > Preferences
 |   `-- about_dialog.py      About box, shows the kitty version settings
 |                            are based on
 |-- locale/                  gettext catalogues (en, fr, ...)

@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from PySide6.QtCore import QUrl
+from PySide6.QtCore import Qt, QUrl
 from PySide6.QtGui import QDesktopServices
 from PySide6.QtWidgets import (
     QCheckBox,
@@ -161,6 +161,11 @@ class KeyMappingDialog(QDialog):
         title = _("Edit Key Mapping") if existing else _("Add Key Mapping")
         self.setWindowTitle(title)
         self.setMinimumWidth(420)
+        # Window-modal, not exec()'s application-modal default: blocks only
+        # the main window this dialog was opened from, so the "Default
+        # Bindings" reference window (a separate top-level window, kept open
+        # precisely to copy from while filling this dialog in) stays usable.
+        self.setWindowModality(Qt.WindowModality.WindowModal)
 
         self._key_edit = QLineEdit(existing.key if existing else "")
         self._key_edit.setPlaceholderText("ctrl+shift+t")
@@ -238,6 +243,9 @@ class MouseMappingDialog(QDialog):
         title = _("Edit Mouse Mapping") if existing else _("Add Mouse Mapping")
         self.setWindowTitle(title)
         self.setMinimumWidth(420)
+        # See KeyMappingDialog's __init__ for why: keeps the "Default
+        # Bindings" reference window usable while this dialog is open.
+        self.setWindowModality(Qt.WindowModality.WindowModal)
 
         self._button_combo = QComboBox()
         self._button_combo.setEditable(True)

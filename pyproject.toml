@@ -80,6 +80,7 @@ extend-select = [
 "src/pb_kitty_config_studio/ui/main_window.py"      = ["F821"]
 "src/pb_kitty_config_studio/ui/mapping_dialogs.py"  = ["F821"]
 "src/pb_kitty_config_studio/ui/widgets.py"          = ["F821"]
+"src/pb_kitty_config_studio/ui/preferences_dialog.py" = ["F821"]
 
 [tool.ruff.format]
 quote-style               = "double"

@@ -94,8 +94,36 @@ msgstr "Souris"
 msgid "Actions"
 msgstr "Actions"
 
+msgid "Search…"
+msgstr "Rechercher…"
+
+msgid "Search"
+msgstr "Rechercher"
+
+msgid "Previous match"
+msgstr "Occurrence précédente"
+
+msgid "Next match"
+msgstr "Occurrence suivante"
+
+msgid "Not Found"
+msgstr "Introuvable"
+
+#, python-brace-format
+msgid "No match found for \"{text}\"."
+msgstr "Aucune occurrence trouvée pour « {text} »."
+
 msgid "PBKittyConfigStudio"
 msgstr "PBKittyConfigStudio"
+
+msgid "Unsaved changes"
+msgstr "Modifications non enregistrées"
+
+#, python-brace-format
+msgid "Some settings have been changed but not saved to {path}. Quit anyway?"
+msgstr ""
+"Des réglages ont été modifiés mais pas enregistrés dans {path}. Quitter "
+"quand même ?"
 
 msgid "Options"
 msgstr "Options"
@@ -127,11 +155,11 @@ msgstr "&Relire le fichier"
 msgid "Restore &Default Configuration…"
 msgstr "Restaurer la configuration par &défaut…"
 
+msgid "&Preferences…"
+msgstr "&Préférences…"
+
 msgid "&Quit"
 msgstr "&Quitter"
-
-msgid "&Language"
-msgstr "&Langue"
 
 msgid "&Help"
 msgstr "&Aide"
@@ -145,16 +173,11 @@ msgstr "Référence des &options kitty"
 msgid "&About"
 msgstr "À &propos"
 
-msgid "Language changed"
-msgstr "Langue modifiée"
+msgid "File"
+msgstr "Fichier"
 
-msgid "Restart PBKittyConfigStudio for the new language to take effect."
-msgstr ""
-"Redémarrez PBKittyConfigStudio pour que la nouvelle langue soit prise en "
-"compte."
-
-msgid "System default"
-msgstr "Langue du système"
+msgid "Help"
+msgstr "Aide"
 
 #, python-brace-format
 msgid "{count} settings loaded"
@@ -300,6 +323,26 @@ msgstr "Type d'événement :"
 
 msgid "Modes:"
 msgstr "Modes :"
+
+msgid "Preferences"
+msgstr "Préférences"
+
+msgid "System default"
+msgstr "Langue du système"
+
+msgid "Language:"
+msgstr "Langue :"
+
+msgid "Log level:"
+msgstr "Niveau de journalisation :"
+
+msgid "Language changed"
+msgstr "Langue modifiée"
+
+msgid "Restart PBKittyConfigStudio for the new language to take effect."
+msgstr ""
+"Redémarrez PBKittyConfigStudio pour que la nouvelle langue soit prise en "
+"compte."
 
 msgid "Enabled"
 msgstr "Activé"

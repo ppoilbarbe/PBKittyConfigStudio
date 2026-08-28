@@ -118,8 +118,44 @@ msgid "Actions"
 msgstr "Acciones"
 
 # ==AUTO== Automatically translated
+msgid "Search…"
+msgstr "Buscar…"
+
+# ==AUTO== Automatically translated
+msgid "Search"
+msgstr "Buscar"
+
+# ==AUTO== Automatically translated
+msgid "Previous match"
+msgstr "Coincidencia anterior"
+
+# ==AUTO== Automatically translated
+msgid "Next match"
+msgstr "Coincidencia siguiente"
+
+# ==AUTO== Automatically translated
+msgid "Not Found"
+msgstr "No encontrado"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "No match found for \"{text}\"."
+msgstr "No se encontraron coincidencias para \"{text}\"."
+
+# ==AUTO== Automatically translated
 msgid "PBKittyConfigStudio"
 msgstr "PBKittyConfigStudio"
+
+# ==AUTO== Automatically translated
+msgid "Unsaved changes"
+msgstr "Cambios sin guardar"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "Some settings have been changed but not saved to {path}. Quit anyway?"
+msgstr ""
+"Se han modificado algunos ajustes que no se han guardado en {path}. "
+"¿Salir de todos modos?"
 
 # ==AUTO== Automatically translated
 msgid "Options"
@@ -162,12 +198,12 @@ msgid "Restore &Default Configuration…"
 msgstr "Restaurar la configuración por &defecto…"
 
 # ==AUTO== Automatically translated
-msgid "&Quit"
-msgstr "&Salir"
+msgid "&Preferences…"
+msgstr "&Preferencias…"
 
 # ==AUTO== Automatically translated
-msgid "&Language"
-msgstr "&Idioma"
+msgid "&Quit"
+msgstr "&Salir"
 
 # ==AUTO== Automatically translated
 msgid "&Help"
@@ -186,16 +222,12 @@ msgid "&About"
 msgstr "Acerca &de"
 
 # ==AUTO== Automatically translated
-msgid "Language changed"
-msgstr "Idioma modificado"
+msgid "File"
+msgstr "Archivo"
 
 # ==AUTO== Automatically translated
-msgid "Restart PBKittyConfigStudio for the new language to take effect."
-msgstr "Reinicie PBKittyConfigStudio para que el nuevo idioma surta efecto."
-
-# ==AUTO== Automatically translated
-msgid "System default"
-msgstr "Idioma del sistema"
+msgid "Help"
+msgstr "Ayuda"
 
 # ==AUTO== Automatically translated
 #, python-brace-format
@@ -373,6 +405,30 @@ msgstr "Tipo de evento:"
 # ==AUTO== Automatically translated
 msgid "Modes:"
 msgstr "Modos:"
+
+# ==AUTO== Automatically translated
+msgid "Preferences"
+msgstr "Preferencias"
+
+# ==AUTO== Automatically translated
+msgid "System default"
+msgstr "Idioma del sistema"
+
+# ==AUTO== Automatically translated
+msgid "Language:"
+msgstr "Idioma:"
+
+# ==AUTO== Automatically translated
+msgid "Log level:"
+msgstr "Nivel de registro:"
+
+# ==AUTO== Automatically translated
+msgid "Language changed"
+msgstr "Idioma modificado"
+
+# ==AUTO== Automatically translated
+msgid "Restart PBKittyConfigStudio for the new language to take effect."
+msgstr "Reinicie PBKittyConfigStudio para que el nuevo idioma surta efecto."
 
 # ==AUTO== Automatically translated
 msgid "Enabled"

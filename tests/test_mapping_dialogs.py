@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QDialog, QDialogButtonBox
 
 from pb_kitty_config_studio.core.mappings import KeyMapping, MouseMapping
@@ -8,6 +9,23 @@ from pb_kitty_config_studio.ui.mapping_dialogs import (
     KeyMappingDialog,
     MouseMappingDialog,
 )
+
+
+def test_key_mapping_dialog_is_window_modal_not_application_modal(qtbot):
+    # Application-modal (exec()'s default with no modality set) would also
+    # block the separate, non-modal "Default Bindings" reference window —
+    # defeating its purpose of staying usable for copy/paste while this
+    # dialog is open. Window-modal blocks only this dialog's own parent
+    # window (the main window), not unrelated top-level windows.
+    dialog = KeyMappingDialog()
+    qtbot.addWidget(dialog)
+    assert dialog.windowModality() == Qt.WindowModality.WindowModal
+
+
+def test_mouse_mapping_dialog_is_window_modal_not_application_modal(qtbot):
+    dialog = MouseMappingDialog()
+    qtbot.addWidget(dialog)
+    assert dialog.windowModality() == Qt.WindowModality.WindowModal
 
 
 def test_key_mapping_dialog_starts_empty_when_adding(qtbot):

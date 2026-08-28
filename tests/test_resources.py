@@ -10,6 +10,11 @@ _GETTERS = [
     resources.help_about_icon_path,
     resources.clear_config_icon_path,
     resources.previous_icon_path,
+    resources.preferences_icon_path,
+    resources.help_documentation_icon_path,
+    resources.help_options_icon_path,
+    resources.next_icon_path,
+    resources.search_icon_path,
 ]
 
 

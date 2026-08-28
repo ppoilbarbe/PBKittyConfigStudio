@@ -65,6 +65,26 @@ def test_parser_forwards_qt_style_option():
 # -- main(): one-shot actions that exit before any QApplication is created ----
 
 
+def test_main_defaults_log_level_to_info(monkeypatch):
+    # Asserting on logging.getLogger().level directly would be unreliable
+    # here: pytest's own log-capturing handler means logging.basicConfig()'s
+    # `level=` argument is only honored on its very first call in the whole
+    # process, so a prior test's basicConfig() call (real usage never makes
+    # more than one) could leave the level unaffected by this one. Asserting
+    # on the call itself sidesteps that.
+    monkeypatch.setattr(sys, "argv", ["PBKittyConfigStudio", "--auto-update"])
+    monkeypatch.setattr(
+        auto_update_module, "perform_auto_update", lambda: (True, "up to date")
+    )
+    calls = []
+    monkeypatch.setattr(logging, "basicConfig", lambda **kwargs: calls.append(kwargs))
+
+    with pytest.raises(SystemExit):
+        main_module.main()
+
+    assert calls[0]["level"] == logging.INFO
+
+
 def test_main_applies_requested_log_level(monkeypatch, capsys):
     monkeypatch.setattr(
         sys, "argv", ["PBKittyConfigStudio", "--debug", "--auto-update"]
@@ -79,46 +99,46 @@ def test_main_applies_requested_log_level(monkeypatch, capsys):
     assert logging.getLogger().level == logging.DEBUG
 
 
-def test_main_runs_auto_update_and_exits(monkeypatch, capsys):
+def test_main_runs_auto_update_and_exits(monkeypatch, caplog):
     monkeypatch.setattr(sys, "argv", ["PBKittyConfigStudio", "--auto-update"])
     monkeypatch.setattr(
         auto_update_module, "perform_auto_update", lambda: (True, "up to date")
     )
 
-    with pytest.raises(SystemExit) as excinfo:
+    with caplog.at_level(logging.INFO), pytest.raises(SystemExit) as excinfo:
         main_module.main()
 
     assert excinfo.value.code == 0
-    assert "up to date" in capsys.readouterr().out
+    assert "up to date" in caplog.text
 
 
-def test_main_reports_auto_update_failure(monkeypatch, capsys):
+def test_main_reports_auto_update_failure(monkeypatch, caplog):
     monkeypatch.setattr(sys, "argv", ["PBKittyConfigStudio", "--auto-update"])
     monkeypatch.setattr(
         auto_update_module, "perform_auto_update", lambda: (False, "boom")
     )
 
-    with pytest.raises(SystemExit) as excinfo:
+    with caplog.at_level(logging.INFO), pytest.raises(SystemExit) as excinfo:
         main_module.main()
 
     assert excinfo.value.code == 1
-    assert "boom" in capsys.readouterr().err
+    assert "boom" in caplog.text
 
 
-def test_main_runs_install_desktop_entry_and_exits(monkeypatch, capsys):
+def test_main_runs_install_desktop_entry_and_exits(monkeypatch, caplog):
     monkeypatch.setattr(sys, "argv", ["PBKittyConfigStudio", "--install-desktop-entry"])
     monkeypatch.setattr(
         desktop_module, "install_desktop_entry", lambda: (True, "installed")
     )
 
-    with pytest.raises(SystemExit) as excinfo:
+    with caplog.at_level(logging.INFO), pytest.raises(SystemExit) as excinfo:
         main_module.main()
 
     assert excinfo.value.code == 0
-    assert "installed" in capsys.readouterr().out
+    assert "installed" in caplog.text
 
 
-def test_main_runs_uninstall_desktop_entry_and_exits(monkeypatch, capsys):
+def test_main_runs_uninstall_desktop_entry_and_exits(monkeypatch, caplog):
     monkeypatch.setattr(
         sys, "argv", ["PBKittyConfigStudio", "--uninstall-desktop-entry"]
     )
@@ -126,21 +146,21 @@ def test_main_runs_uninstall_desktop_entry_and_exits(monkeypatch, capsys):
         desktop_module, "uninstall_desktop_entry", lambda: (True, "removed")
     )
 
-    with pytest.raises(SystemExit) as excinfo:
+    with caplog.at_level(logging.INFO), pytest.raises(SystemExit) as excinfo:
         main_module.main()
 
     assert excinfo.value.code == 0
-    assert "removed" in capsys.readouterr().out
+    assert "removed" in caplog.text
 
 
-def test_main_reports_desktop_entry_failure(monkeypatch, capsys):
+def test_main_reports_desktop_entry_failure(monkeypatch, caplog):
     monkeypatch.setattr(sys, "argv", ["PBKittyConfigStudio", "--install-desktop-entry"])
     monkeypatch.setattr(
         desktop_module, "install_desktop_entry", lambda: (False, "nope")
     )
 
-    with pytest.raises(SystemExit) as excinfo:
+    with caplog.at_level(logging.INFO), pytest.raises(SystemExit) as excinfo:
         main_module.main()
 
     assert excinfo.value.code == 1
-    assert "nope" in capsys.readouterr().err
+    assert "nope" in caplog.text
