@@ -22,8 +22,18 @@ import sys
 
 
 def extract(content: str, version: str) -> str:
-    """Return the body of the changelog section for *version*, or ''."""
-    pattern = rf"(?m)^## \[{re.escape(version)}\][^\n]*\n(.*?)(?=^## \[|\Z)"
+    """Return the body of the changelog section for *version*, or ''.
+
+    A heading is either plain (``## [1.2.3] - ...``) or, since every
+    released version links its number to a GitHub compare view, doubly
+    bracketed with a link destination right after
+    (``## [[1.2.3]](https://.../compare/v1.2.2...v1.2.3) - ...``) — ``\\]+``
+    and the optional ``(...)`` account for both.
+    """
+    pattern = (
+        rf"(?m)^## \[+{re.escape(version)}\]+(?:\([^)\n]*\))?[^\n]*\n"
+        rf"(.*?)(?=^## \[|\Z)"
+    )
     m = re.search(pattern, content, re.DOTALL)
     return m.group(1).strip() if m else ""
 

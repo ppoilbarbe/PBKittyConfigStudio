@@ -5,7 +5,7 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [[0.6.0]](https://github.com/ppoilbarbe/PBKittyConfigStudio/compare/v0.5.0...v0.6.0) - 2026-08-28
 
 ### Added
 
@@ -74,7 +74,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   explicitly, from `closeEvent()`, since Qt won't do that automatically
   anymore).
 
-## [0.5.0] - 2026-08-27
+## [[0.5.0]](https://github.com/ppoilbarbe/PBKittyConfigStudio/compare/v0.4.1...v0.5.0) - 2026-08-27
 
 ### Added
 
@@ -162,7 +162,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `core/kitty_conf.py:kitty_available()` — no longer needed now that
   nothing queries an installed `kitty` at runtime.
 
-## [0.4.1] - 2026-08-26
+## [[0.4.1]](https://github.com/ppoilbarbe/PBKittyConfigStudio/compare/v0.4.0...v0.4.1) - 2026-08-26
 
 ### Changed
 
@@ -191,7 +191,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   forced `FcInit()` re-scan that triggers this, since it's cosmetic and
   can't be fixed without ownership of the directory.
 
-## [0.4.0] - 2026-08-26
+## [[0.4.0]](https://github.com/ppoilbarbe/PBKittyConfigStudio/compare/v0.3.0...v0.4.0) - 2026-08-26
 
 ### Changed
 
@@ -233,7 +233,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   reusing a persisted cache. The generated `fonts.conf` now points
   `<cachedir>` at `$XDG_CACHE_HOME/fontconfig` (or `~/.cache/fontconfig`).
 
-## [0.3.0] - 2026-08-25
+## [[0.3.0]](https://github.com/ppoilbarbe/PBKittyConfigStudio/compare/v0.2.0...v0.3.0) - 2026-08-25
 
 ### Changed
 
@@ -257,7 +257,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   startup so other rendering settings (anti-aliasing, hinting, …) are still
   inherited from the target system.
 
-## [0.2.0] - 2026-08-21
+## [[0.2.0]](https://github.com/ppoilbarbe/PBKittyConfigStudio/compare/v0.1.1...v0.2.0) - 2026-08-21
 
 ### Added
 
@@ -316,7 +316,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   repository instead of this project's (copy-paste leftover) — PyPI showed
   the wrong project link. Added `Repository`/`Issues` alongside it.
 
-## [0.1.1] - 2026-08-21
+## [[0.1.1]](https://github.com/ppoilbarbe/PBKittyConfigStudio/compare/v0.1.0...v0.1.1) - 2026-08-21
 
 ### Fixed
 
