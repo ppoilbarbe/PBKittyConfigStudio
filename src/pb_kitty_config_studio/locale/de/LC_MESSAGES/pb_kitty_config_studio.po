@@ -118,6 +118,10 @@ msgid "Actions"
 msgstr "Aktionen"
 
 # ==AUTO== Automatically translated
+msgid "Key Names"
+msgstr "Tastennamen"
+
+# ==AUTO== Automatically translated
 msgid "Search…"
 msgstr "Suchen…"
 
@@ -132,6 +136,14 @@ msgstr "Vorherige Übereinstimmung"
 # ==AUTO== Automatically translated
 msgid "Next match"
 msgstr "Nächste Übereinstimmung"
+
+# ==AUTO== Automatically translated
+msgid "Expand All"
+msgstr "Alle ausklappen"
+
+# ==AUTO== Automatically translated
+msgid "Collapse All"
+msgstr "Alle einklappen"
 
 # ==AUTO== Automatically translated
 msgid "Not Found"
@@ -705,12 +717,20 @@ msgid "Detect Urls"
 msgstr "URLs erkennen"
 
 # ==AUTO== Automatically translated
+msgid "URL Detection Regex"
+msgstr "Regex zur URL-Erkennung"
+
+# ==AUTO== Automatically translated
 msgid "URL Excluded Characters"
 msgstr "Von URLs ausgeschlossene Zeichen"
 
 # ==AUTO== Automatically translated
 msgid "Show Hyperlink Targets"
 msgstr "Linkziele anzeigen"
+
+# ==AUTO== Automatically translated
+msgid "Hyperlink Target Position"
+msgstr "Position des Linkziels"
 
 # ==AUTO== Automatically translated
 msgid "Underline Hyperlinks"
@@ -777,16 +797,12 @@ msgid "Performance tuning"
 msgstr "Leistungsoptimierung"
 
 # ==AUTO== Automatically translated
-msgid "Repaint Delay"
-msgstr "Verzögerung beim Neuzeichnen"
+msgid "Render Interval"
+msgstr "Render-Intervall"
 
 # ==AUTO== Automatically translated
-msgid "Input Delay"
-msgstr "Eingabeverzögerung"
-
-# ==AUTO== Automatically translated
-msgid "Sync To Monitor"
-msgstr "Mit Monitor synchronisieren"
+msgid "GPU Drivers"
+msgstr "GPU-Treiber"
 
 # ==AUTO== Automatically translated
 msgid "Terminal bell"
@@ -869,6 +885,10 @@ msgid "Draw Minimal Borders"
 msgstr "Minimale Rahmen zeichnen"
 
 # ==AUTO== Automatically translated
+msgid "Border Radius"
+msgstr "Rahmenradius"
+
+# ==AUTO== Automatically translated
 msgid "Draw Window Borders For Single Window"
 msgstr "Rahmen auch bei einzelnem Fenster"
 
@@ -879,6 +899,10 @@ msgstr "Randbreite"
 # ==AUTO== Automatically translated
 msgid "Single Window Margin Width"
 msgstr "Rand bei einzelnem Fenster"
+
+# ==AUTO== Automatically translated
+msgid "Collapse Window Margins"
+msgstr "Fensterränder zusammenfassen"
 
 # ==AUTO== Automatically translated
 msgid "Padding Width"
@@ -1317,6 +1341,10 @@ msgid "Startup Session"
 msgstr "Startsitzung"
 
 # ==AUTO== Automatically translated
+msgid "Restore Session After Logout"
+msgstr "Sitzung nach Abmeldung wiederherstellen"
+
+# ==AUTO== Automatically translated
 msgid "Clipboard Control"
 msgstr "Kontrolle der Zwischenablage"
 
@@ -1431,6 +1459,10 @@ msgstr "Farbraum (macOS)"
 # ==AUTO== Automatically translated
 msgid "Linux Display Server"
 msgstr "Display-Server (Linux)"
+
+# ==AUTO== Automatically translated
+msgid "IME Pre-edit Style"
+msgstr "IME-Vorbearbeitungsstil"
 
 # ==AUTO== Automatically translated
 msgid "Wayland Enable IME"

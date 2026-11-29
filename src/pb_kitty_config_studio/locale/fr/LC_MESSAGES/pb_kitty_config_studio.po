@@ -94,6 +94,9 @@ msgstr "Souris"
 msgid "Actions"
 msgstr "Actions"
 
+msgid "Key Names"
+msgstr "Noms des touches"
+
 msgid "Search…"
 msgstr "Rechercher…"
 
@@ -105,6 +108,12 @@ msgstr "Occurrence précédente"
 
 msgid "Next match"
 msgstr "Occurrence suivante"
+
+msgid "Expand All"
+msgstr "Tout déplier"
+
+msgid "Collapse All"
+msgstr "Tout replier"
 
 msgid "Not Found"
 msgstr "Introuvable"
@@ -550,11 +559,17 @@ msgstr "Préfixes d'URL"
 msgid "Detect Urls"
 msgstr "Détecter les URL"
 
+msgid "URL Detection Regex"
+msgstr "Regex de détection d'URL"
+
 msgid "URL Excluded Characters"
 msgstr "Caractères exclus des URL"
 
 msgid "Show Hyperlink Targets"
 msgstr "Afficher la cible des liens"
+
+msgid "Hyperlink Target Position"
+msgstr "Position de la cible des liens"
 
 msgid "Underline Hyperlinks"
 msgstr "Souligner les liens hypertexte"
@@ -604,14 +619,11 @@ msgstr "Effacer toutes les actions de la souris"
 msgid "Performance tuning"
 msgstr "Optimisation des performances"
 
-msgid "Repaint Delay"
-msgstr "Délai de rafraîchissement"
+msgid "Render Interval"
+msgstr "Intervalle de rendu"
 
-msgid "Input Delay"
-msgstr "Délai de saisie"
-
-msgid "Sync To Monitor"
-msgstr "Synchroniser avec l'écran"
+msgid "GPU Drivers"
+msgstr "Pilotes GPU"
 
 msgid "Terminal bell"
 msgstr "Sonnerie du terminal"
@@ -673,6 +685,9 @@ msgstr "Largeur de bordure"
 msgid "Draw Minimal Borders"
 msgstr "Bordures minimales"
 
+msgid "Border Radius"
+msgstr "Rayon de bordure"
+
 msgid "Draw Window Borders For Single Window"
 msgstr "Bordure même avec une seule fenêtre"
 
@@ -681,6 +696,9 @@ msgstr "Largeur de marge"
 
 msgid "Single Window Margin Width"
 msgstr "Marge avec une seule fenêtre"
+
+msgid "Collapse Window Margins"
+msgstr "Fusionner les marges des fenêtres"
 
 msgid "Padding Width"
 msgstr "Largeur de remplissage"
@@ -1009,6 +1027,9 @@ msgstr "Recharger auto. la configuration"
 msgid "Startup Session"
 msgstr "Session de démarrage"
 
+msgid "Restore Session After Logout"
+msgstr "Restaurer la session après déconnexion"
+
 msgid "Clipboard Control"
 msgstr "Contrôle du presse-papiers"
 
@@ -1095,6 +1116,9 @@ msgstr "Espace colorimétrique (macOS)"
 
 msgid "Linux Display Server"
 msgstr "Serveur d'affichage Linux"
+
+msgid "IME Pre-edit Style"
+msgstr "Style de pré-édition IME"
 
 msgid "Wayland Enable IME"
 msgstr "Activer l'IME (Wayland)"

@@ -88,6 +88,17 @@ def test_key_mapping_dialog_hides_warning_for_valid_key(qtbot):
     assert not dialog._key_warning.isVisible()
 
 
+def test_key_mapping_dialog_never_warns_while_typing_a_valid_key(qtbot):
+    dialog = KeyMappingDialog()
+    qtbot.addWidget(dialog)
+    dialog.show()
+    dialog._key_edit.setFocus()
+    for char in "kitty_mod+shift+)":
+        qtbot.keyClicks(dialog._key_edit, char)
+        assert not dialog._key_warning.isVisible(), dialog._key_edit.text()
+    assert dialog._key_edit.text() == "kitty_mod+shift+)"
+
+
 def test_key_mapping_dialog_shows_no_warning_when_key_field_is_empty(qtbot):
     dialog = KeyMappingDialog()
     qtbot.addWidget(dialog)

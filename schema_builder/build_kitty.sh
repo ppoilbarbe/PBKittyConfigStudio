@@ -35,11 +35,23 @@ else
     git -C "$KITTY_SRC" pull --ff-only
 fi
 
+# The compiled extension must match the Python sources it is imported with:
+# a pull that changes kitty's C code (new constants, functions...) makes an
+# older build unusable. Record the commit each build was made from, and
+# rebuild whenever HEAD no longer matches it.
+BUILD_STAMP="$KITTY_SRC/.fast_data_types.build-commit"
+HEAD_COMMIT=$(git -C "$KITTY_SRC" rev-parse HEAD)
+BUILT_COMMIT=$(cat "$BUILD_STAMP" 2>/dev/null || true)
 ALREADY_BUILT=$(find "$KITTY_SRC/kitty" -maxdepth 1 -name "fast_data_types*.so" 2>/dev/null | head -1)
-if [ -n "$ALREADY_BUILT" ] && [ "${FORCE_REBUILD:-0}" != "1" ]; then
-    echo "kitty.fast_data_types already built ($ALREADY_BUILT) — skipping build."
-    echo "(Set FORCE_REBUILD=1 to rebuild anyway, e.g. after the pull above changed something.)"
+if [ -n "$ALREADY_BUILT" ] && [ "$BUILT_COMMIT" = "$HEAD_COMMIT" ] \
+        && [ "${FORCE_REBUILD:-0}" != "1" ]; then
+    echo "kitty.fast_data_types already built for ${HEAD_COMMIT:0:12} — skipping build."
+    echo "(Set FORCE_REBUILD=1 to rebuild anyway.)"
 else
+    if [ -n "$ALREADY_BUILT" ] && [ "$BUILT_COMMIT" != "$HEAD_COMMIT" ]; then
+        echo "kitty.fast_data_types was built for ${BUILT_COMMIT:-an unknown commit}," \
+             "kitty_source is now at ${HEAD_COMMIT:0:12} — rebuilding."
+    fi
     echo "Building kitty from source (downloads prebuilt dependencies + Go modules on first run, a few minutes)..."
 
     PIXI="$(command -v pixi || echo "$HOME/.pixi/bin/pixi")"
@@ -66,6 +78,7 @@ else
             go run bypy/devenv.go build
         '
     )
+    echo "$HEAD_COMMIT" > "$BUILD_STAMP"
 fi
 
 echo
@@ -75,6 +88,10 @@ python3 "$HERE/build_schema.py" "$@"
 echo
 echo "Extracting the action registry..."
 python3 "$HERE/build_actions.py"
+
+echo
+echo "Extracting the key names..."
+python3 "$HERE/build_key_names.py"
 
 echo
 echo "Extracting the default configuration and kitty version..."

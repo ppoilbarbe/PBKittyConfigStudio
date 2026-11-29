@@ -15,6 +15,8 @@ _GETTERS = [
     resources.help_options_icon_path,
     resources.next_icon_path,
     resources.search_icon_path,
+    resources.expand_all_icon_path,
+    resources.collapse_all_icon_path,
 ]
 
 

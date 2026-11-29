@@ -281,6 +281,6 @@ def generate_default_config() -> str:
     having been captured from different kitty versions. Read once per
     process and cached — shared by both "Restore Default Configuration"
     and the Mappings tab's "Default Bindings…" reference window
-    (``core/mappings.py``'s ``default_bindings_html()``).
+    (``core/mappings.py``'s ``default_bindings_sections()``).
     """
     return load_default_config_text()

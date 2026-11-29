@@ -282,6 +282,16 @@
           "long_help_html": ""
         },
         {
+          "name": "toggle_float_focus",
+          "short_help_html": "<p>Switch the keyboard focus between the floating windows and the other windows in the tab</p>",
+          "long_help_html": "<p>When a floating window has the focus, the focus moves to the window that last had it, otherwise to the topmost visible floating window that can be focused. See floats.</p>"
+        },
+        {
+          "name": "clear_bell_indicators",
+          "short_help_html": "<p>Clear the bell indicators of windows</p>",
+          "long_help_html": "<p>Clears the visual indicators of a rung bell, such as <code>bell_border_color</code> and <code>bell_on_tab</code>, without needing to focus the windows that rang the bell. By default, clears them for all windows. Optionally, specify an expression to only clear them for matching windows. See search_syntax for details on the match expression.</p>\n<p>The system attention request from <code>window_alert_on_bell</code> is dismissed once all bell indicators in its OS window have been cleared. Not supported on Wayland, where such requests cannot be withdrawn.</p>\n<p>For example:</p>\n<pre><code># Clear bell indicators in all windows\nmap f1 clear_bell_indicators\n# Clear bell indicators only in the windows of the currently active tab\nmap f2 clear_bell_indicators state:parent_focused\n# Clear bell indicators only in the windows of the focused OS window\nmap f3 clear_bell_indicators state:focused_os_window</code></pre>"
+        },
+        {
           "name": "close_os_window",
           "short_help_html": "<p>Close the currently active OS Window</p>",
           "long_help_html": ""
@@ -345,6 +355,11 @@
           "name": "start_resizing_window",
           "short_help_html": "<p>Resize the active window interactively</p>",
           "long_help_html": "<p>See window_resizing for details.</p>"
+        },
+        {
+          "name": "toggle_floating_window",
+          "short_help_html": "<p>Hide or show floating windows</p>",
+          "long_help_html": "<p>Hidden floating windows are not shown, but the programs running in them keep running. With no argument, the focused floating window is hidden, or, if no floating window has the focus, the topmost hidden floating window in the current tab is shown. Otherwise, the argument is a match expression selecting floating windows, see search_syntax. If one of them has the focus, they are all hidden. If some of them are shown, but none has the focus, the last shown one is focused. Otherwise, they are all shown and the last one is focused. See floats. For example:</p>\n<pre><code># A scratch pad, created hidden, that is shown and hidden with F12\nmap f12 toggle_floating_window var:scratch\nlaunch --type=float-os-window --float-spec \"size=80%x80% hidden=yes\" --var scratch</code></pre>"
         },
         {
           "name": "toggle_fullscreen",
@@ -693,6 +708,11 @@
           "long_help_html": "<p>For details, see at-set-colors. For example:</p>\n<pre><code>map f5 set_colors --configured /path/to/some/config/file/colors.conf</code></pre>"
         },
         {
+          "name": "shader_event",
+          "short_help_html": "<p>Send an event to the custom shaders</p>",
+          "long_help_html": "<p>Groups in the custom shader pipeline that use the event as <code>user:name</code> in their <code>animation_start</code>, <code>animation_stop</code> or <code>animation_toggle</code> directives respond to it. By default the event is sent only to the active OS window, use <code>all</code> to send it to all OS windows. For example:</p>\n<pre><code># Start the animation of groups that have: animation_start user:find-cursor\nmap f1 shader_event find-cursor\n# Toggle groups that have: animation_toggle user:notch in all OS windows\nmap f2 shader_event notch all</code></pre>"
+        },
+        {
           "name": "show_error",
           "short_help_html": "<p>Show an error message with the specified title and text</p>",
           "long_help_html": ""
@@ -773,6 +793,11 @@
           "name": "save_as_session",
           "short_help_html": "<p>Save the current kitty state as a session file. See save_as_session.</p>",
           "long_help_html": ""
+        },
+        {
+          "name": "set_session",
+          "short_help_html": "<p>Change the session the active window belongs to.</p>",
+          "long_help_html": "<p>Accepts the same arguments as kitten @ set-session, so it can be used for tabs and other windows as well. See moving_to_session for details.</p>\n<p>Examples:</p>\n<pre><code># Move the active window to the session named work\nmap f1 set_session work\n# Move the active tab and all its windows to the session named work\nmap f2 set_session --match-tab=state:active work\n# Remove the active window from its session\nmap f3 set_session !</code></pre>"
         }
       ]
     }

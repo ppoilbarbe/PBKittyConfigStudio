@@ -117,6 +117,10 @@ msgid "Actions"
 msgstr "操作"
 
 # ==AUTO== Automatically translated
+msgid "Key Names"
+msgstr "按键名称"
+
+# ==AUTO== Automatically translated
 msgid "Search…"
 msgstr "搜索…"
 
@@ -131,6 +135,14 @@ msgstr "上一个匹配项"
 # ==AUTO== Automatically translated
 msgid "Next match"
 msgstr "下一个匹配项"
+
+# ==AUTO== Automatically translated
+msgid "Expand All"
+msgstr "全部展开"
+
+# ==AUTO== Automatically translated
+msgid "Collapse All"
+msgstr "全部折叠"
 
 # ==AUTO== Automatically translated
 msgid "Not Found"
@@ -687,12 +699,20 @@ msgid "Detect Urls"
 msgstr "检测 URL"
 
 # ==AUTO== Automatically translated
+msgid "URL Detection Regex"
+msgstr "URL 检测正则表达式"
+
+# ==AUTO== Automatically translated
 msgid "URL Excluded Characters"
 msgstr "URL 排除字符"
 
 # ==AUTO== Automatically translated
 msgid "Show Hyperlink Targets"
 msgstr "显示超链接目标"
+
+# ==AUTO== Automatically translated
+msgid "Hyperlink Target Position"
+msgstr "超链接目标位置"
 
 # ==AUTO== Automatically translated
 msgid "Underline Hyperlinks"
@@ -759,16 +779,12 @@ msgid "Performance tuning"
 msgstr "性能调优"
 
 # ==AUTO== Automatically translated
-msgid "Repaint Delay"
-msgstr "重绘延迟"
+msgid "Render Interval"
+msgstr "渲染间隔"
 
 # ==AUTO== Automatically translated
-msgid "Input Delay"
-msgstr "输入延迟"
-
-# ==AUTO== Automatically translated
-msgid "Sync To Monitor"
-msgstr "与显示器同步"
+msgid "GPU Drivers"
+msgstr "GPU 驱动程序"
 
 # ==AUTO== Automatically translated
 msgid "Terminal bell"
@@ -851,6 +867,10 @@ msgid "Draw Minimal Borders"
 msgstr "绘制最小边框"
 
 # ==AUTO== Automatically translated
+msgid "Border Radius"
+msgstr "边框圆角半径"
+
+# ==AUTO== Automatically translated
 msgid "Draw Window Borders For Single Window"
 msgstr "单窗口时也绘制边框"
 
@@ -861,6 +881,10 @@ msgstr "外边距宽度"
 # ==AUTO== Automatically translated
 msgid "Single Window Margin Width"
 msgstr "单窗口时的外边距"
+
+# ==AUTO== Automatically translated
+msgid "Collapse Window Margins"
+msgstr "合并窗口边距"
 
 # ==AUTO== Automatically translated
 msgid "Padding Width"
@@ -1299,6 +1323,10 @@ msgid "Startup Session"
 msgstr "启动会话"
 
 # ==AUTO== Automatically translated
+msgid "Restore Session After Logout"
+msgstr "注销后恢复会话"
+
+# ==AUTO== Automatically translated
 msgid "Clipboard Control"
 msgstr "剪贴板控制"
 
@@ -1413,6 +1441,10 @@ msgstr "色彩空间（macOS）"
 # ==AUTO== Automatically translated
 msgid "Linux Display Server"
 msgstr "显示服务器（Linux）"
+
+# ==AUTO== Automatically translated
+msgid "IME Pre-edit Style"
+msgstr "输入法预编辑样式"
 
 # ==AUTO== Automatically translated
 msgid "Wayland Enable IME"

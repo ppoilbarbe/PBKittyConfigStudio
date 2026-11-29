@@ -73,6 +73,20 @@ def search_icon_path() -> Path | None:
     return path if path.is_file() else None
 
 
+def expand_all_icon_path() -> Path | None:
+    """Icon for the "expand all sections" button in the Default Bindings
+    window."""
+    path = _DIR / "expand-all.svg"
+    return path if path.is_file() else None
+
+
+def collapse_all_icon_path() -> Path | None:
+    """Icon for the "collapse all sections" button in the Default Bindings
+    window."""
+    path = _DIR / "collapse-all.svg"
+    return path if path.is_file() else None
+
+
 def preferences_icon_path() -> Path | None:
     """Icon for the "preferences" menu action."""
     path = _DIR / "preferences-system.svg"

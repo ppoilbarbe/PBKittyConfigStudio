@@ -860,9 +860,13 @@ def test_show_default_bindings_creates_window_and_selects_matching_tab(
     window, monkeypatch
 ):
     monkeypatch.setattr(
-        mw.mappings, "default_bindings_html", lambda directive: f"<p>{directive}</p>"
+        mw.mappings,
+        "default_bindings_sections",
+        lambda directive: ((directive, f"<p>{directive}</p>"),),
     )
-    monkeypatch.setattr(mw.actions, "actions_reference_html", lambda: "<p>actions</p>")
+    monkeypatch.setattr(
+        mw.actions, "actions_reference_sections", lambda: (("actions", "<p>a</p>"),)
+    )
     window._show_default_bindings("map")
     assert window._defaults_window is not None
 
@@ -873,18 +877,26 @@ def test_default_bindings_window_has_no_qt_parent(window, monkeypatch):
     # parenting this window to MainWindow would put it right back in the
     # blocked set it's meant to stay out of (see mapping_dialogs.py).
     monkeypatch.setattr(
-        mw.mappings, "default_bindings_html", lambda directive: f"<p>{directive}</p>"
+        mw.mappings,
+        "default_bindings_sections",
+        lambda directive: ((directive, f"<p>{directive}</p>"),),
     )
-    monkeypatch.setattr(mw.actions, "actions_reference_html", lambda: "<p>actions</p>")
+    monkeypatch.setattr(
+        mw.actions, "actions_reference_sections", lambda: (("actions", "<p>a</p>"),)
+    )
     window._show_default_bindings("map")
     assert window._defaults_window.parent() is None
 
 
 def test_close_also_closes_the_default_bindings_window(window, monkeypatch):
     monkeypatch.setattr(
-        mw.mappings, "default_bindings_html", lambda directive: f"<p>{directive}</p>"
+        mw.mappings,
+        "default_bindings_sections",
+        lambda directive: ((directive, f"<p>{directive}</p>"),),
     )
-    monkeypatch.setattr(mw.actions, "actions_reference_html", lambda: "<p>actions</p>")
+    monkeypatch.setattr(
+        mw.actions, "actions_reference_sections", lambda: (("actions", "<p>a</p>"),)
+    )
     window._show_default_bindings("map")
     defaults_window = window._defaults_window
     window.close()
@@ -896,9 +908,13 @@ def test_show_default_bindings_reuses_the_same_window_for_the_other_directive(
     window, monkeypatch
 ):
     monkeypatch.setattr(
-        mw.mappings, "default_bindings_html", lambda directive: f"<p>{directive}</p>"
+        mw.mappings,
+        "default_bindings_sections",
+        lambda directive: ((directive, f"<p>{directive}</p>"),),
     )
-    monkeypatch.setattr(mw.actions, "actions_reference_html", lambda: "<p>actions</p>")
+    monkeypatch.setattr(
+        mw.actions, "actions_reference_sections", lambda: (("actions", "<p>a</p>"),)
+    )
     window._show_default_bindings("map")
     first = window._defaults_window
     window._show_default_bindings("mouse_map")
@@ -906,20 +922,26 @@ def test_show_default_bindings_reuses_the_same_window_for_the_other_directive(
     assert window._defaults_window._tabs.currentIndex() == 1
 
 
-def test_default_bindings_window_has_a_third_actions_tab(window, monkeypatch):
+def test_default_bindings_window_has_actions_and_key_names_tabs(window, monkeypatch):
     monkeypatch.setattr(
-        mw.mappings, "default_bindings_html", lambda directive: f"<p>{directive}</p>"
+        mw.mappings,
+        "default_bindings_sections",
+        lambda directive: ((directive, f"<p>{directive}</p>"),),
     )
-    monkeypatch.setattr(mw.actions, "actions_reference_html", lambda: "<p>actions</p>")
+    monkeypatch.setattr(
+        mw.actions, "actions_reference_sections", lambda: (("actions", "<p>a</p>"),)
+    )
     window._show_default_bindings("map")
     tabs = window._defaults_window._tabs
-    assert tabs.count() == 3
-    assert [tabs.tabText(i) for i in range(3)] == [
+    assert tabs.count() == 4
+    assert [tabs.tabText(i) for i in range(4)] == [
         "Keyboard Shortcuts",
         "Mouse",
         "Actions",
+        "Key Names",
     ]
     assert tabs.widget(2).toHtml().find("actions") != -1
+    assert "Modifiers" in tabs.widget(3).toPlainText()
 
 
 def test_show_default_bindings_reports_fetch_failure_and_creates_no_window(
@@ -928,7 +950,7 @@ def test_show_default_bindings_reports_fetch_failure_and_creates_no_window(
     def _raise(directive):
         raise FileNotFoundError("kitty executable not found on PATH")
 
-    monkeypatch.setattr(mw.mappings, "default_bindings_html", _raise)
+    monkeypatch.setattr(mw.mappings, "default_bindings_sections", _raise)
     monkeypatch.setattr(mw.QMessageBox, "critical", lambda *a, **k: None)
 
     window._show_default_bindings("map")
@@ -937,9 +959,13 @@ def test_show_default_bindings_reports_fetch_failure_and_creates_no_window(
 
 def test_default_bindings_button_click_opens_the_window(window, monkeypatch):
     monkeypatch.setattr(
-        mw.mappings, "default_bindings_html", lambda directive: f"<p>{directive}</p>"
+        mw.mappings,
+        "default_bindings_sections",
+        lambda directive: ((directive, f"<p>{directive}</p>"),),
     )
-    monkeypatch.setattr(mw.actions, "actions_reference_html", lambda: "<p>actions</p>")
+    monkeypatch.setattr(
+        mw.actions, "actions_reference_sections", lambda: (("actions", "<p>a</p>"),)
+    )
     # Force-enabled regardless of whether this machine actually has kitty on
     # PATH — only the click-wiring is under test here, not the enabled gate
     # (covered separately above).
@@ -950,9 +976,13 @@ def test_default_bindings_button_click_opens_the_window(window, monkeypatch):
 
 def test_default_bindings_window_restores_saved_geometry(window, monkeypatch):
     monkeypatch.setattr(
-        mw.mappings, "default_bindings_html", lambda directive: f"<p>{directive}</p>"
+        mw.mappings,
+        "default_bindings_sections",
+        lambda directive: ((directive, f"<p>{directive}</p>"),),
     )
-    monkeypatch.setattr(mw.actions, "actions_reference_html", lambda: "<p>actions</p>")
+    monkeypatch.setattr(
+        mw.actions, "actions_reference_sections", lambda: (("actions", "<p>a</p>"),)
+    )
     geometry = QRect(5, 6, 500, 400)
     monkeypatch.setattr(
         mw.app_settings,
@@ -965,9 +995,13 @@ def test_default_bindings_window_restores_saved_geometry(window, monkeypatch):
 
 def test_default_bindings_window_close_saves_geometry(window, monkeypatch):
     monkeypatch.setattr(
-        mw.mappings, "default_bindings_html", lambda directive: f"<p>{directive}</p>"
+        mw.mappings,
+        "default_bindings_sections",
+        lambda directive: ((directive, f"<p>{directive}</p>"),),
     )
-    monkeypatch.setattr(mw.actions, "actions_reference_html", lambda: "<p>actions</p>")
+    monkeypatch.setattr(
+        mw.actions, "actions_reference_sections", lambda: (("actions", "<p>a</p>"),)
+    )
     window._show_default_bindings("map")
     saved = {}
     monkeypatch.setattr(
@@ -984,8 +1018,11 @@ def test_default_bindings_window_close_saves_geometry(window, monkeypatch):
 
 
 def _open_defaults_window_with_text(window, monkeypatch, html: str):
-    monkeypatch.setattr(mw.mappings, "default_bindings_html", lambda directive: html)
-    monkeypatch.setattr(mw.actions, "actions_reference_html", lambda: html)
+    sections = (("Section", html),)
+    monkeypatch.setattr(
+        mw.mappings, "default_bindings_sections", lambda directive: sections
+    )
+    monkeypatch.setattr(mw.actions, "actions_reference_sections", lambda: sections)
     window._show_default_bindings("map")
     return window._defaults_window
 
@@ -1001,6 +1038,18 @@ def test_search_bar_buttons_use_the_toolbar_icon_size(window, monkeypatch):
     assert defaults_window._search_button.iconSize() == size
     assert defaults_window._previous_button.iconSize() == size
     assert defaults_window._next_button.iconSize() == size
+    assert defaults_window._expand_all_button.iconSize() == size
+    assert defaults_window._collapse_all_button.iconSize() == size
+
+
+def test_expand_and_collapse_all_buttons_use_their_icons(window, monkeypatch):
+    defaults_window = _open_defaults_window_with_text(
+        window, monkeypatch, "<p>hello world</p>"
+    )
+    assert not defaults_window._expand_all_button.icon().isNull()
+    assert not defaults_window._collapse_all_button.icon().isNull()
+    assert defaults_window._expand_all_button.toolTip() == "Expand All"
+    assert defaults_window._collapse_all_button.toolTip() == "Collapse All"
 
 
 def test_find_next_selects_the_match(window, monkeypatch):
@@ -1151,3 +1200,148 @@ def test_previous_and_next_buttons_trigger_find(window, monkeypatch):
 
     defaults_window._previous_button.click()
     assert browser.textCursor().selectionStart() == first_match
+
+
+# -- Default bindings window collapsible sections ----------------------------
+
+_TWO_SECTIONS = (
+    ("Clipboard", "<p>copy_to_clipboard body</p>"),
+    ("Scrolling", "<p>scroll_line_up body</p>"),
+)
+
+
+def _sections_browser(qtbot, sections=_TWO_SECTIONS):
+    browser = mw._CollapsibleSectionsBrowser(sections)
+    qtbot.addWidget(browser)
+    return browser
+
+
+def test_sections_start_collapsed_showing_only_their_titles(qtbot):
+    browser = _sections_browser(qtbot)
+    text = browser.toPlainText()
+    assert "Clipboard" in text and "Scrolling" in text
+    assert "copy_to_clipboard" not in text
+    assert "scroll_line_up" not in text
+    assert not browser.is_expanded(0)
+
+
+def test_clicking_a_section_heading_toggles_only_that_section(qtbot):
+    browser = _sections_browser(qtbot)
+    browser.anchorClicked.emit(mw.QUrl("section:1"))
+    assert browser.is_expanded(1)
+    assert "scroll_line_up" in browser.toPlainText()
+    assert "copy_to_clipboard" not in browser.toPlainText()
+
+    browser.anchorClicked.emit(mw.QUrl("section:1"))
+    assert not browser.is_expanded(1)
+    assert "scroll_line_up" not in browser.toPlainText()
+
+
+def test_heading_marker_reflects_the_section_state(qtbot):
+    browser = _sections_browser(qtbot)
+    assert "▸ Clipboard" in browser.toPlainText()
+    browser.toggle_section(0)
+    assert "▾ Clipboard" in browser.toPlainText()
+
+
+def test_toggling_a_section_keeps_the_scroll_position(qtbot):
+    sections = tuple(
+        (f"Section {i}", "<p>" + "line<br>" * 40 + "</p>") for i in range(30)
+    )
+    browser = _sections_browser(qtbot, sections)
+    browser.resize(400, 300)
+    browser.show()
+    browser.expand_all()
+    browser.verticalScrollBar().setValue(500)
+    browser.toggle_section(29)  # far below the viewport
+    assert browser.verticalScrollBar().value() == 500
+
+
+def test_a_non_section_link_opens_externally(qtbot, monkeypatch):
+    opened = []
+    monkeypatch.setattr(mw.QDesktopServices, "openUrl", opened.append)
+    browser = _sections_browser(qtbot)
+    url = mw.QUrl("https://example.org")
+    browser.anchorClicked.emit(url)
+    assert opened == [url]
+    assert not browser.is_expanded(0) and not browser.is_expanded(1)
+
+
+def test_expand_all_and_collapse_all(qtbot):
+    browser = _sections_browser(qtbot)
+    browser.expand_all()
+    assert browser.is_expanded(0) and browser.is_expanded(1)
+    browser.collapse_all()
+    assert not browser.is_expanded(0) and not browser.is_expanded(1)
+
+
+def test_expand_matching_expands_only_sections_containing_the_text(qtbot):
+    browser = _sections_browser(qtbot)
+    browser.expand_matching("SCROLL_LINE")  # case-insensitive, like find()
+    assert browser.is_expanded(1)
+    assert not browser.is_expanded(0)
+
+
+def test_expand_matching_leaves_the_cursor_alone_when_nothing_new_expands(qtbot):
+    browser = _sections_browser(qtbot)
+    browser.toggle_section(1)
+    assert browser.find("scroll_line_up")
+    selection = browser.textCursor().selectionStart()
+    browser.expand_matching("scroll_line_up")
+    assert browser.textCursor().selectionStart() == selection
+
+
+def test_window_expand_and_collapse_all_buttons_act_on_the_current_tab(
+    window, monkeypatch
+):
+    monkeypatch.setattr(
+        mw.mappings, "default_bindings_sections", lambda directive: _TWO_SECTIONS
+    )
+    monkeypatch.setattr(mw.actions, "actions_reference_sections", lambda: _TWO_SECTIONS)
+    window._show_default_bindings("map")
+    defaults_window = window._defaults_window
+    current = defaults_window._current_browser()
+    other = defaults_window._tabs.widget(1)
+
+    defaults_window._expand_all_button.click()
+    assert current.is_expanded(0) and current.is_expanded(1)
+    assert not other.is_expanded(0)
+
+    defaults_window._collapse_all_button.click()
+    assert not current.is_expanded(0) and not current.is_expanded(1)
+
+
+def test_search_expands_the_collapsed_section_holding_the_match(window, monkeypatch):
+    monkeypatch.setattr(
+        mw.mappings, "default_bindings_sections", lambda directive: _TWO_SECTIONS
+    )
+    monkeypatch.setattr(mw.actions, "actions_reference_sections", lambda: _TWO_SECTIONS)
+    window._show_default_bindings("map")
+    defaults_window = window._defaults_window
+    defaults_window._search_edit.setText("scroll_line_up")
+    defaults_window._find_next()
+    browser = defaults_window._current_browser()
+    assert browser.textCursor().selectedText() == "scroll_line_up"
+    assert browser.is_expanded(1)
+    assert not browser.is_expanded(0)
+
+
+def test_sections_browser_styles_tables_with_alternating_rows(qtbot):
+    table = (
+        "<table class='grid'><tr><th>H</th></tr>"
+        "<tr class='odd'><td>first</td></tr>"
+        "<tr class='even'><td>second</td></tr></table>"
+    )
+    browser = _sections_browser(qtbot, (("Table", table),))
+    browser.expand_all()
+    style_sheet = browser.document().defaultStyleSheet()
+    assert "tr.odd td { background-color: #ffffff; }" in style_sheet
+    assert "tr.even td { background-color: #ececec; }" in style_sheet
+
+    def cell_background(text):
+        cursor = browser.document().find(text)
+        cell = cursor.currentTable().cellAt(cursor)
+        return cell.format().background().color().name()
+
+    assert cell_background("first") == "#ffffff"
+    assert cell_background("second") == "#ececec"

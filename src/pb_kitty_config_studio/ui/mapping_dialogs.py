@@ -20,6 +20,7 @@ from PySide6.QtWidgets import (
 from pb_kitty_config_studio.core.mappings import (
     KeyMapping,
     MouseMapping,
+    looks_like_incomplete_key_spec,
     looks_like_key_spec,
 )
 
@@ -212,7 +213,11 @@ class KeyMappingDialog(QDialog):
 
     def _update_key_hint(self, text: str) -> None:
         stripped = text.strip()
-        invalid = bool(stripped) and not looks_like_key_spec(stripped)
+        invalid = (
+            bool(stripped)
+            and not looks_like_key_spec(stripped)
+            and not looks_like_incomplete_key_spec(stripped)
+        )
         self._key_warning.setVisible(invalid)
         self._key_edit.setStyleSheet(_INVALID_FIELD_STYLE if invalid else "")
 

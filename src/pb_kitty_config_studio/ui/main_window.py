@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import html
 import logging
 import subprocess
 from collections.abc import Callable
@@ -15,9 +16,11 @@ from PySide6.QtGui import (
     QDesktopServices,
     QIcon,
     QKeySequence,
+    QPalette,
     QShowEvent,
     QTextCursor,
     QTextDocument,
+    QTextDocumentFragment,
 )
 from PySide6.QtWidgets import (
     QFileDialog,
@@ -47,10 +50,12 @@ from PySide6.QtWidgets import (
 
 from pb_kitty_config_studio import app_settings
 from pb_kitty_config_studio.config import SchemaNotCuratedError, load_schema
-from pb_kitty_config_studio.core import actions, kitty_conf, mappings
+from pb_kitty_config_studio.core import actions, key_names, kitty_conf, mappings
 from pb_kitty_config_studio.resources import (
     cancel_icon_path,
     clear_config_icon_path,
+    collapse_all_icon_path,
+    expand_all_icon_path,
     help_about_icon_path,
     help_documentation_icon_path,
     help_options_icon_path,
@@ -363,11 +368,128 @@ def _mouse_mapping_summary(mapping: mappings.MouseMapping) -> str:
     return f"{mapping.button} {mapping.event} {mapping.modes}  →  {action}"
 
 
+# Scheme of the links _CollapsibleSectionsBrowser puts on its section
+# headings ("section:<index>") to toggle them, as opposed to a real link
+# inside a section's own content.
+_SECTION_URL_SCHEME = "section"
+
+
+# Style sheet of _CollapsibleSectionsBrowser's documents: the look of the
+# tables its sections may contain (class names from core.key_names) — grid
+# lines around every cell, header row in a darker gray, odd data rows white
+# and even ones light gray. Qt's rich-text CSS is only a subset of CSS 2.1:
+# - no :nth-child(), so the content marks rows "odd"/"even" itself (a
+#   tr:nth-child() rule isn't rejected either: Qt drops the pseudo-class
+#   and applies the rule to every row);
+# - backgrounds go on the cells, not the row: a <tr> background hides the
+#   horizontal grid lines.
+# Fixed colors rather than the palette's, so the text color is forced too:
+# with a dark theme's light text, a white row would be unreadable.
+_SECTIONS_STYLE_SHEET = f"""
+table.{key_names.TABLE_CLASS} {{ border-collapse: collapse; }}
+table.{key_names.TABLE_CLASS} th, table.{key_names.TABLE_CLASS} td {{
+    border: 1px solid #a0a0a0;
+    padding: 4px;
+    color: #000000;
+    text-align: left;
+}}
+table.{key_names.TABLE_CLASS} th {{ background-color: #d4d4d4; }}
+table.{key_names.TABLE_CLASS} tr.odd td {{ background-color: #ffffff; }}
+table.{key_names.TABLE_CLASS} tr.even td {{ background-color: #ececec; }}
+"""
+
+
+class _CollapsibleSectionsBrowser(QTextBrowser):
+    """Read-only HTML reference split into sections, each one collapsible
+    by clicking its heading — collapsed by default, so the whole list of
+    sections fits at a glance.
+
+    Qt's rich-text engine has no ``<details>``/``<summary>``: the document
+    is simply re-rendered with only the expanded sections' bodies whenever
+    one is toggled. Collapsed sections' text isn't in the document at all,
+    so searching it relies on ``expand_matching()`` first.
+    """
+
+    def __init__(
+        self, sections: tuple[tuple[str, str], ...], parent: QWidget | None = None
+    ) -> None:
+        super().__init__(parent)
+        # Handle every click ourselves: left to QTextBrowser, a click on a
+        # heading's "section:N" link would try to navigate to it.
+        self.setOpenLinks(False)
+        self.anchorClicked.connect(self._on_anchor_clicked)
+        self._sections = sections
+        # Lower-cased like QTextDocument.find()'s default (case-insensitive)
+        # matching, so expand_matching() agrees with what find() will find.
+        self._search_texts = [
+            f"{title}\n{QTextDocumentFragment.fromHtml(body).toPlainText()}".lower()
+            for title, body in sections
+        ]
+        self._expanded: set[int] = set()
+        self.document().setDefaultStyleSheet(_SECTIONS_STYLE_SHEET)
+        self._render()
+
+    def is_expanded(self, index: int) -> bool:
+        return index in self._expanded
+
+    def toggle_section(self, index: int) -> None:
+        self._expanded ^= {index}
+        # Only the clicked section's own body changes, below its heading:
+        # keeping the scroll position keeps that heading where it was.
+        self._render(keep_scroll=True)
+
+    def expand_all(self) -> None:
+        self._expanded = set(range(len(self._sections)))
+        self._render()
+
+    def collapse_all(self) -> None:
+        self._expanded = set()
+        self._render()
+
+    def expand_matching(self, text: str) -> None:
+        """Expand every collapsed section containing *text*, so find() can
+        reach it. Re-renders (moving the cursor back to the start) only if
+        that actually expands something."""
+        needle = text.lower()
+        matching = {i for i, t in enumerate(self._search_texts) if needle in t}
+        if not matching <= self._expanded:
+            self._expanded |= matching
+            self._render()
+
+    def _render(self, *, keep_scroll: bool = False) -> None:
+        scroll = self.verticalScrollBar().value()
+        # A link's default blue/underline would make every heading look
+        # like a hyperlink rather than a heading.
+        color = self.palette().color(QPalette.ColorRole.Text).name()
+        parts: list[str] = []
+        for index, (title, body) in enumerate(self._sections):
+            expanded = index in self._expanded
+            marker = "▾" if expanded else "▸"
+            parts.append(
+                f'<h2><a href="{_SECTION_URL_SCHEME}:{index}"'
+                f' style="color: {color}; text-decoration: none">'
+                f"{marker} {html.escape(title)}</a></h2>"
+            )
+            if expanded:
+                parts.append(body)
+        self.setHtml("\n".join(parts))
+        if keep_scroll:
+            self.verticalScrollBar().setValue(scroll)
+
+    def _on_anchor_clicked(self, url: QUrl) -> None:
+        if url.scheme() == _SECTION_URL_SCHEME:
+            self.toggle_section(int(url.path()))
+        else:
+            QDesktopServices.openUrl(url)
+
+
 class _DefaultBindingsWindow(QWidget):
     """Non-modal, singleton reference window: kitty's compiled-in default
     ``map``/``mouse_map`` bindings (real, copy-pasteable examples — see
-    ``mappings.default_bindings_html()``) plus a full action reference (see
-    ``core.actions.actions_reference_html()``) — the first two tabs use the
+    ``mappings.default_bindings_sections()``) plus a full action reference
+    (see ``core.actions.actions_reference_sections()``) and the names kitty
+    accepts for keys and modifiers (see ``core.key_names``), each one a
+    ``_CollapsibleSectionsBrowser`` — the first two tabs use the
     same labels as the Mappings tab's own sub-tabs so the two stay
     recognizable as showing the same two categories.
     """
@@ -384,6 +506,10 @@ class _DefaultBindingsWindow(QWidget):
         self._tabs.addTab(self._build_browser("map"), _("Keyboard Shortcuts"))
         self._tabs.addTab(self._build_browser("mouse_map"), _("Mouse"))
         self._tabs.addTab(self._build_actions_browser(), _("Actions"))
+        self._tabs.addTab(
+            _CollapsibleSectionsBrowser(key_names.key_names_sections()),
+            _("Key Names"),
+        )
 
         layout = QVBoxLayout(self)
         layout.addLayout(self._build_search_bar())
@@ -413,12 +539,30 @@ class _DefaultBindingsWindow(QWidget):
         self._previous_button.setEnabled(False)
         self._next_button.setEnabled(False)
 
+        self._expand_all_button = self._search_bar_button(
+            expand_all_icon_path(),
+            _("Expand All"),
+            icon_size,
+            lambda: self._current_browser().expand_all(),
+        )
+        self._collapse_all_button = self._search_bar_button(
+            collapse_all_icon_path(),
+            _("Collapse All"),
+            icon_size,
+            lambda: self._current_browser().collapse_all(),
+        )
+
         bar = QHBoxLayout()
         bar.addWidget(self._search_edit, 1)
         bar.addWidget(self._search_button)
         bar.addWidget(self._previous_button)
         bar.addWidget(self._next_button)
+        bar.addWidget(self._expand_all_button)
+        bar.addWidget(self._collapse_all_button)
         return bar
+
+    def _current_browser(self) -> _CollapsibleSectionsBrowser:
+        return self._tabs.currentWidget()
 
     @staticmethod
     def _search_bar_button(
@@ -451,12 +595,15 @@ class _DefaultBindingsWindow(QWidget):
         """Select the next/previous occurrence of the search text in the
         currently visible tab's browser, wrapping circularly to the start
         (or, searching backward, the end) if none is found from the
-        current cursor position onward. If the text isn't in the document
-        at all, reports it and leaves nothing to navigate to."""
+        current cursor position onward. Collapsed sections containing the
+        text are expanded first, so a match is never hidden in one. If the
+        text isn't in the document at all, reports it and leaves nothing
+        to navigate to."""
         text = self._search_edit.text()
         if not text:
             return
-        browser: QTextBrowser = self._tabs.currentWidget()
+        browser = self._current_browser()
+        browser.expand_matching(text)
         flags = (
             QTextDocument.FindFlag.FindBackward
             if backward
@@ -491,18 +638,14 @@ class _DefaultBindingsWindow(QWidget):
         super().closeEvent(event)
 
     @staticmethod
-    def _build_browser(directive: str) -> QTextBrowser:
-        browser = QTextBrowser()
-        browser.setOpenExternalLinks(False)
-        browser.setHtml(mappings.default_bindings_html(directive))
-        return browser
+    def _build_browser(directive: str) -> _CollapsibleSectionsBrowser:
+        return _CollapsibleSectionsBrowser(
+            mappings.default_bindings_sections(directive)
+        )
 
     @staticmethod
-    def _build_actions_browser() -> QTextBrowser:
-        browser = QTextBrowser()
-        browser.setOpenExternalLinks(False)
-        browser.setHtml(actions.actions_reference_html())
-        return browser
+    def _build_actions_browser() -> _CollapsibleSectionsBrowser:
+        return _CollapsibleSectionsBrowser(actions.actions_reference_sections())
 
     def show_directive(self, directive: str) -> None:
         self._tabs.setCurrentIndex(0 if directive == "map" else 1)

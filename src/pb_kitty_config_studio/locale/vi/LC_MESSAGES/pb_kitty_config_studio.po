@@ -118,6 +118,10 @@ msgid "Actions"
 msgstr "Hành động"
 
 # ==AUTO== Automatically translated
+msgid "Key Names"
+msgstr "Tên phím"
+
+# ==AUTO== Automatically translated
 msgid "Search…"
 msgstr "Tìm kiếm…"
 
@@ -132,6 +136,14 @@ msgstr "Kết quả trước"
 # ==AUTO== Automatically translated
 msgid "Next match"
 msgstr "Kết quả tiếp theo"
+
+# ==AUTO== Automatically translated
+msgid "Expand All"
+msgstr "Mở rộng tất cả"
+
+# ==AUTO== Automatically translated
+msgid "Collapse All"
+msgstr "Thu gọn tất cả"
 
 # ==AUTO== Automatically translated
 msgid "Not Found"
@@ -702,12 +714,20 @@ msgid "Detect Urls"
 msgstr "Phát hiện URL"
 
 # ==AUTO== Automatically translated
+msgid "URL Detection Regex"
+msgstr "Biểu thức chính quy phát hiện URL"
+
+# ==AUTO== Automatically translated
 msgid "URL Excluded Characters"
 msgstr "Ký tự loại trừ khỏi URL"
 
 # ==AUTO== Automatically translated
 msgid "Show Hyperlink Targets"
 msgstr "Hiển thị đích của liên kết"
+
+# ==AUTO== Automatically translated
+msgid "Hyperlink Target Position"
+msgstr "Vị trí đích liên kết"
 
 # ==AUTO== Automatically translated
 msgid "Underline Hyperlinks"
@@ -774,16 +794,12 @@ msgid "Performance tuning"
 msgstr "Tinh chỉnh hiệu năng"
 
 # ==AUTO== Automatically translated
-msgid "Repaint Delay"
-msgstr "Độ trễ vẽ lại"
+msgid "Render Interval"
+msgstr "Khoảng thời gian kết xuất"
 
 # ==AUTO== Automatically translated
-msgid "Input Delay"
-msgstr "Độ trễ nhập liệu"
-
-# ==AUTO== Automatically translated
-msgid "Sync To Monitor"
-msgstr "Đồng bộ với màn hình"
+msgid "GPU Drivers"
+msgstr "Trình điều khiển GPU"
 
 # ==AUTO== Automatically translated
 msgid "Terminal bell"
@@ -866,6 +882,10 @@ msgid "Draw Minimal Borders"
 msgstr "Viền tối giản"
 
 # ==AUTO== Automatically translated
+msgid "Border Radius"
+msgstr "Bán kính viền"
+
+# ==AUTO== Automatically translated
 msgid "Draw Window Borders For Single Window"
 msgstr "Vẽ viền ngay cả với một cửa sổ"
 
@@ -876,6 +896,10 @@ msgstr "Độ rộng lề"
 # ==AUTO== Automatically translated
 msgid "Single Window Margin Width"
 msgstr "Lề khi chỉ có một cửa sổ"
+
+# ==AUTO== Automatically translated
+msgid "Collapse Window Margins"
+msgstr "Gộp lề cửa sổ"
 
 # ==AUTO== Automatically translated
 msgid "Padding Width"
@@ -1314,6 +1338,10 @@ msgid "Startup Session"
 msgstr "Phiên khởi động"
 
 # ==AUTO== Automatically translated
+msgid "Restore Session After Logout"
+msgstr "Khôi phục phiên sau khi đăng xuất"
+
+# ==AUTO== Automatically translated
 msgid "Clipboard Control"
 msgstr "Kiểm soát bảng nhớ tạm"
 
@@ -1428,6 +1456,10 @@ msgstr "Không gian màu (macOS)"
 # ==AUTO== Automatically translated
 msgid "Linux Display Server"
 msgstr "Máy chủ hiển thị (Linux)"
+
+# ==AUTO== Automatically translated
+msgid "IME Pre-edit Style"
+msgstr "Kiểu soạn thảo trước IME"
 
 # ==AUTO== Automatically translated
 msgid "Wayland Enable IME"

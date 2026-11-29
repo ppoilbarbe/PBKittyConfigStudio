@@ -119,6 +119,10 @@ msgid "Actions"
 msgstr "Действия"
 
 # ==AUTO== Automatically translated
+msgid "Key Names"
+msgstr "Названия клавиш"
+
+# ==AUTO== Automatically translated
 msgid "Search…"
 msgstr "Поиск…"
 
@@ -133,6 +137,14 @@ msgstr "Предыдущее совпадение"
 # ==AUTO== Automatically translated
 msgid "Next match"
 msgstr "Следующее совпадение"
+
+# ==AUTO== Automatically translated
+msgid "Expand All"
+msgstr "Развернуть все"
+
+# ==AUTO== Automatically translated
+msgid "Collapse All"
+msgstr "Свернуть все"
 
 # ==AUTO== Automatically translated
 msgid "Not Found"
@@ -705,12 +717,20 @@ msgid "Detect Urls"
 msgstr "Определять URL"
 
 # ==AUTO== Automatically translated
+msgid "URL Detection Regex"
+msgstr "Регулярное выражение для поиска URL"
+
+# ==AUTO== Automatically translated
 msgid "URL Excluded Characters"
 msgstr "Символы, исключённые из URL"
 
 # ==AUTO== Automatically translated
 msgid "Show Hyperlink Targets"
 msgstr "Показывать цель ссылок"
+
+# ==AUTO== Automatically translated
+msgid "Hyperlink Target Position"
+msgstr "Положение цели ссылки"
 
 # ==AUTO== Automatically translated
 msgid "Underline Hyperlinks"
@@ -777,16 +797,12 @@ msgid "Performance tuning"
 msgstr "Настройка производительности"
 
 # ==AUTO== Automatically translated
-msgid "Repaint Delay"
-msgstr "Задержка перерисовки"
+msgid "Render Interval"
+msgstr "Интервал отрисовки"
 
 # ==AUTO== Automatically translated
-msgid "Input Delay"
-msgstr "Задержка ввода"
-
-# ==AUTO== Automatically translated
-msgid "Sync To Monitor"
-msgstr "Синхронизация с монитором"
+msgid "GPU Drivers"
+msgstr "Драйверы GPU"
 
 # ==AUTO== Automatically translated
 msgid "Terminal bell"
@@ -869,6 +885,10 @@ msgid "Draw Minimal Borders"
 msgstr "Минимальные рамки"
 
 # ==AUTO== Automatically translated
+msgid "Border Radius"
+msgstr "Радиус скругления рамки"
+
+# ==AUTO== Automatically translated
 msgid "Draw Window Borders For Single Window"
 msgstr "Рамка даже для одного окна"
 
@@ -879,6 +899,10 @@ msgstr "Ширина отступа"
 # ==AUTO== Automatically translated
 msgid "Single Window Margin Width"
 msgstr "Отступ для одного окна"
+
+# ==AUTO== Automatically translated
+msgid "Collapse Window Margins"
+msgstr "Объединять поля окон"
 
 # ==AUTO== Automatically translated
 msgid "Padding Width"
@@ -1317,6 +1341,10 @@ msgid "Startup Session"
 msgstr "Сеанс запуска"
 
 # ==AUTO== Automatically translated
+msgid "Restore Session After Logout"
+msgstr "Восстанавливать сеанс после выхода"
+
+# ==AUTO== Automatically translated
 msgid "Clipboard Control"
 msgstr "Управление буфером обмена"
 
@@ -1431,6 +1459,10 @@ msgstr "Цветовое пространство (macOS)"
 # ==AUTO== Automatically translated
 msgid "Linux Display Server"
 msgstr "Дисплейный сервер (Linux)"
+
+# ==AUTO== Automatically translated
+msgid "IME Pre-edit Style"
+msgstr "Стиль предварительного ввода IME"
 
 # ==AUTO== Automatically translated
 msgid "Wayland Enable IME"

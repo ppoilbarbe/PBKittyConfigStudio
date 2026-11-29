@@ -94,6 +94,9 @@ msgstr "Mouse"
 msgid "Actions"
 msgstr "Actions"
 
+msgid "Key Names"
+msgstr "Key Names"
+
 msgid "Search…"
 msgstr "Search…"
 
@@ -105,6 +108,12 @@ msgstr "Previous match"
 
 msgid "Next match"
 msgstr "Next match"
+
+msgid "Expand All"
+msgstr "Expand All"
+
+msgid "Collapse All"
+msgstr "Collapse All"
 
 msgid "Not Found"
 msgstr "Not Found"
@@ -539,11 +548,17 @@ msgstr "URL Prefixes"
 msgid "Detect Urls"
 msgstr "Detect Urls"
 
+msgid "URL Detection Regex"
+msgstr "URL Detection Regex"
+
 msgid "URL Excluded Characters"
 msgstr "URL Excluded Characters"
 
 msgid "Show Hyperlink Targets"
 msgstr "Show Hyperlink Targets"
+
+msgid "Hyperlink Target Position"
+msgstr "Hyperlink Target Position"
 
 msgid "Underline Hyperlinks"
 msgstr "Underline Hyperlinks"
@@ -593,14 +608,11 @@ msgstr "Clear All Mouse Actions"
 msgid "Performance tuning"
 msgstr "Performance tuning"
 
-msgid "Repaint Delay"
-msgstr "Repaint Delay"
+msgid "Render Interval"
+msgstr "Render Interval"
 
-msgid "Input Delay"
-msgstr "Input Delay"
-
-msgid "Sync To Monitor"
-msgstr "Sync To Monitor"
+msgid "GPU Drivers"
+msgstr "GPU Drivers"
 
 msgid "Terminal bell"
 msgstr "Terminal bell"
@@ -662,6 +674,9 @@ msgstr "Border Width"
 msgid "Draw Minimal Borders"
 msgstr "Draw Minimal Borders"
 
+msgid "Border Radius"
+msgstr "Border Radius"
+
 msgid "Draw Window Borders For Single Window"
 msgstr "Draw Window Borders For Single Window"
 
@@ -670,6 +685,9 @@ msgstr "Margin Width"
 
 msgid "Single Window Margin Width"
 msgstr "Single Window Margin Width"
+
+msgid "Collapse Window Margins"
+msgstr "Collapse Window Margins"
 
 msgid "Padding Width"
 msgstr "Padding Width"
@@ -998,6 +1016,9 @@ msgstr "Auto Reload Config"
 msgid "Startup Session"
 msgstr "Startup Session"
 
+msgid "Restore Session After Logout"
+msgstr "Restore Session After Logout"
+
 msgid "Clipboard Control"
 msgstr "Clipboard Control"
 
@@ -1084,6 +1105,9 @@ msgstr "Macos Colorspace"
 
 msgid "Linux Display Server"
 msgstr "Linux Display Server"
+
+msgid "IME Pre-edit Style"
+msgstr "IME Pre-edit Style"
 
 msgid "Wayland Enable IME"
 msgstr "Wayland Enable IME"

@@ -5,6 +5,67 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [[Unreleased]](https://github.com/ppoilbarbe/PBKittyConfigStudio/compare/v0.6.0...HEAD)
+
+### Added
+
+- Settings for the 8 options introduced by kitty 0.51.1:
+  `detect_url_regex` (URL Detection Regex), `hyperlink_target_position`
+  (Hyperlink Target Position), `render_interval` (Render Interval),
+  `gpu_driver` (GPU Drivers), `window_border_radius` (Border Radius),
+  `collapse_window_margins` (Collapse Window Margins),
+  `restore_session_after_logout` (Restore Session After Logout) and
+  `ime_preedit_style` (IME Pre-edit Style).
+- "Default Bindings…" window: every tab is now split into collapsible
+  sections (one per kitty group, e.g. "Clipboard", "Scrolling"), collapsed
+  by default; clicking a section heading expands or collapses it
+  (`ui/main_window.py:_CollapsibleSectionsBrowser`). New "Expand All" /
+  "Collapse All" buttons in the search bar act on the current tab
+  (`resources/expand-all.svg`/`collapse-all.svg`, copied from PBIcons). A
+  search first expands the sections containing the searched text.
+- "Default Bindings…" window: new "Key Names" tab, in English only, listing
+  every name kitty accepts in a mapping: modifiers and their aliases
+  (including `kitty_mod`, with the `kitty_mod` option's default), functional
+  keys grouped by family (navigation, function, keypad, media, modifier
+  keys pressed alone such as `left_super`), named characters (`plus`,
+  `space`…) and the other ways to name a key (plain characters, XKB names,
+  raw `0x` codes, `>` sequences). Its data, `config/key_names.json`, is
+  generated from kitty's own key-name tables by
+  `schema_builder/build_key_names.py` (`extract_key_names.py`), in the same
+  `make kitty-schema-skeleton` run as the other generated files.
+
+### Changed
+
+- Generated data refreshed from kitty 0.51.1 (`84a6e2096`, previously
+  0.48.2): `schema.json`, `actions.json` (new actions
+  `clear_bell_indicators`, `set_session`, `shader_event`,
+  `toggle_float_focus`, `toggle_floating_window`), `kitty_default.conf`
+  and `kitty_version.json`. The `repaint_delay`, `input_delay` and
+  `sync_to_monitor` settings are gone, removed by kitty
+  (`render_interval` replaces `repaint_delay` and `sync_to_monitor`).
+- `core/mappings.py:default_bindings_html()` and
+  `core/actions.py:actions_reference_html()` are replaced by
+  `default_bindings_sections()`/`actions_reference_sections()`, returning
+  one `(title, body HTML)` pair per section instead of a single page.
+- Links inside the "Default Bindings…" window's content now open in the
+  external browser.
+- `schema_builder`: Go 1.27 (required by kitty's `go.mod`) and `fribidi`
+  (new kitty build dependency) in its pixi environment.
+
+### Fixed
+
+- `make kitty-schema-skeleton` failed with `AttributeError: module
+  'kitty.fast_data_types' has no attribute 'MOUSE_WHEEL_UP'` after kitty's
+  source was updated: `build_kitty.sh` reused any previously built
+  `fast_data_types` extension, even one compiled from older sources. It now
+  records the kitty commit each build was made from
+  (`kitty_source/.fast_data_types.build-commit`) and rebuilds when
+  `kitty_source` has moved to another commit.
+- The Add/Edit Key Mapping dialog flagged any key combination ending with
+  a punctuation key (`ctrl+shift+)`, `kitty_mod+/`, `ctrl++`…) as invalid,
+  although kitty accepts any single character as a key. It also no longer
+  warns while a combination is still being typed (`kitty_mod+`, `ctrl+x>`).
+
 ## [[0.6.0]](https://github.com/ppoilbarbe/PBKittyConfigStudio/compare/v0.5.0...v0.6.0) - 2026-08-28
 
 ### Added

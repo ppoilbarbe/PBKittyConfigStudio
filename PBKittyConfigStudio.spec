@@ -66,8 +66,8 @@ _datas = [
 ]
 
 # The bundled app icon, plus the schema_builder-generated data files
-# (config/schema.json, config/actions.json, config/kitty_default.conf,
-# config/kitty_version.json), not part of the package's code, so they need
+# (config/schema.json, config/actions.json, config/key_names.json,
+# config/kitty_default.conf, config/kitty_version.json), not part of the package's code, so they need
 # explicit data entries.
 _datas += [
     ("src/pb_kitty_config_studio/resources", "pb_kitty_config_studio/resources"),
@@ -77,6 +77,10 @@ _datas += [
     ),
     (
         "src/pb_kitty_config_studio/config/actions.json",
+        "pb_kitty_config_studio/config",
+    ),
+    (
+        "src/pb_kitty_config_studio/config/key_names.json",
         "pb_kitty_config_studio/config",
     ),
     (

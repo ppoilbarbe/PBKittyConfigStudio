@@ -37,7 +37,12 @@ _MOUSE_MAP_LINE_RE = re.compile(r"^[ \t]*mouse_map[ \t]+(.*)$", re.MULTILINE)
 _LEADING_OPTS_RE = re.compile(r"^(?:--\S+[ \t]+)*")
 _NEXT_TOKEN_RE = re.compile(r"^(\S+)[ \t]*")
 
-_KEY_SPEC_RE = re.compile(r"^(?:--\S+[ \t]+)*[\w+]+(?:>[\w+]+)*$")
+# One key: optional ``mod+`` prefixes, then either a key name (``f2``,
+# ``equal``...) or any single character -- kitty accepts punctuation keys
+# as-is (``kitty_mod+/``, ``ctrl+shift+)``, ``ctrl++``...). Keys of a
+# multi-key sequence are joined by ``>``.
+_SINGLE_KEY = r"(?:\w+\+)*(?:\w+|[^\s>])"
+_KEY_SPEC_RE = re.compile(rf"^(?:--\S+[ \t]+)*{_SINGLE_KEY}(?:>{_SINGLE_KEY})*$")
 
 
 @dataclass
@@ -81,6 +86,18 @@ def looks_like_key_spec(text: str) -> bool:
     value the user wants to save.
     """
     return bool(_KEY_SPEC_RE.match(text.strip()))
+
+
+def looks_like_incomplete_key_spec(text: str) -> bool:
+    """Whether *text* is a key spec still being typed: it ends right after a
+    modifier's ``+`` or a sequence's ``>`` (``kitty_mod+``, ``ctrl+x>``)
+    and would be valid once a key is added.
+
+    Lets a live hint stay quiet while the user is mid-way through typing a
+    combination, instead of flashing a warning at every ``+``.
+    """
+    stripped = text.strip()
+    return stripped.endswith(("+", ">")) and looks_like_key_spec(stripped + "a")
 
 
 def _split_key_and_action(content: str) -> tuple[str, str] | None:
@@ -310,13 +327,14 @@ def _split_long_text_blocks(raw_lines: list[str]) -> list[tuple[str, str]]:
     return blocks
 
 
-def _render_default_bindings_html(entries: list[_DefaultEntry]) -> str:
-    parts: list[str] = []
-    current_group: str | None = None
+def _render_default_bindings_sections(
+    entries: list[_DefaultEntry],
+) -> tuple[tuple[str, str], ...]:
+    sections: list[tuple[str, list[str]]] = []
     for group, short_text, mapping_lines, long_lines in entries:
-        if group != current_group:
-            parts.append(f"<h2>{html.escape(group)}</h2>")
-            current_group = group
+        if not sections or sections[-1][0] != group:
+            sections.append((group, []))
+        parts = sections[-1][1]
         if short_text:
             parts.append(f"<h3>{html.escape(short_text)}</h3>")
         code = "\n".join(html.escape(line) for line in mapping_lines)
@@ -324,19 +342,21 @@ def _render_default_bindings_html(entries: list[_DefaultEntry]) -> str:
         for kind, content in _split_long_text_blocks(long_lines):
             tag = "pre" if kind == "pre" else "p"
             parts.append(f"<{tag}>{html.escape(content)}</{tag}>")
-    return "\n".join(parts)
+    return tuple((title, "\n".join(parts)) for title, parts in sections)
 
 
 @functools.lru_cache(maxsize=2)
-def default_bindings_html(directive: str) -> str:
-    """HTML reference of kitty's compiled-in default ``map``/``mouse_map``
+def default_bindings_sections(directive: str) -> tuple[tuple[str, str], ...]:
+    """Reference of kitty's compiled-in default ``map``/``mouse_map``
     bindings (*directive* is ``"map"`` or ``"mouse_map"``) — real,
-    copy-pasteable examples, grouped the same way kitty's own example
-    config is. Built from ``kitty_conf.generate_default_config()`` (itself
-    cached: asking for both directives in one session still triggers only
-    one subprocess call) and cached again here per directive, so repeated
-    clicks on the Mappings tab's "Default Bindings…" button never re-parse.
+    copy-pasteable examples, as ``(section title, section body HTML)``
+    pairs grouped the same way kitty's own example config is (the title is
+    plain text, the body ready-to-display HTML). Built from
+    ``kitty_conf.generate_default_config()`` (itself cached: asking for
+    both directives in one session still triggers only one subprocess
+    call) and cached again here per directive, so repeated clicks on the
+    Mappings tab's "Default Bindings…" button never re-parse.
     """
     raw = kitty_conf.generate_default_config()
     entries = _parse_default_entries(raw, directive)
-    return _render_default_bindings_html(entries)
+    return _render_default_bindings_sections(entries)

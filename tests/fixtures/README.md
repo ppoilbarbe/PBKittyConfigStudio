@@ -18,7 +18,7 @@ Captured from kitty 0.32.2. Used by:
   line to rewrite required at least one value after the key, so it never
   matched a bare marker and the new value was appended at the end of the
   file instead of replacing it in place.
-- `test_mappings.py`, to exercise `default_bindings_html()`'s parsing of
+- `test_mappings.py`, to exercise `default_bindings_sections()`'s parsing of
   the `# map ...`/`# mouse_map ...` comment blocks documenting kitty's
   compiled-in default bindings.
 

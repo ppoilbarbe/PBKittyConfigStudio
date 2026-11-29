@@ -38,7 +38,14 @@ re-parsing it, so it stays correct across kitty's own DSL changes.
    `config/actions.json` (`extract_actions.py`) — the data behind the
    Mappings tab's "Default Bindings…" window's "Actions" tab. No merge, no
    backup: every field comes straight from kitty, nothing to curate.
-5. Run `build_default_config.py`, which imports the real
+5. Run `build_key_names.py`, which imports kitty's key-name tables
+   (`GLFW_MOD_*` modifier bits, `kitty.options.utils.mod_map`,
+   `gen/key_constants.py`'s functional key names, `kitty.key_names`'
+   aliases, the `kitty_mod` option's default), turning them into
+   `config/key_names.json` (`extract_key_names.py`) — the data behind the
+   "Default Bindings…" window's "Key Names" tab. Same no-merge, no-backup
+   deal as `actions.json`.
+6. Run `build_default_config.py`, which imports the real
    `kitty.config.commented_out_default_config()` and
    `kitty.constants.str_version`, writing `config/kitty_default.conf`
    (kitty's pristine example config — used by "Restore Default

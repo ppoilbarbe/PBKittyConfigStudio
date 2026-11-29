@@ -11,14 +11,14 @@ _DEFAULT_CONFIG = (_FIXTURES_DIR / "kitty_default.conf").read_text(encoding="utf
 
 @pytest.fixture(autouse=True)
 def _clear_default_bindings_caches():
-    """Both ``generate_default_config()`` and ``default_bindings_html()``
+    """Both ``generate_default_config()`` and ``default_bindings_sections()``
     are process-wide cached — clear them around every test in this module
     so one test's monkeypatched fetch can never leak into another."""
     kitty_conf.generate_default_config.cache_clear()
-    mappings.default_bindings_html.cache_clear()
+    mappings.default_bindings_sections.cache_clear()
     yield
     kitty_conf.generate_default_config.cache_clear()
-    mappings.default_bindings_html.cache_clear()
+    mappings.default_bindings_sections.cache_clear()
 
 
 def test_looks_like_key_spec_accepts_simple_combo():
@@ -31,6 +31,28 @@ def test_looks_like_key_spec_accepts_multi_key_sequence():
 
 def test_looks_like_key_spec_accepts_leading_options():
     assert mappings.looks_like_key_spec("--new-mode=x kitty_mod+f2")
+
+
+@pytest.mark.parametrize(
+    "spec", ["ctrl+shift+)", "kitty_mod+/", "kitty_mod+]", "cmd+shift+`", "ctrl++"]
+)
+def test_looks_like_key_spec_accepts_punctuation_keys(spec):
+    assert mappings.looks_like_key_spec(spec)
+
+
+def test_looks_like_key_spec_accepts_punctuation_in_sequence():
+    assert mappings.looks_like_key_spec("ctrl+x>ctrl+)")
+
+
+@pytest.mark.parametrize("spec", ["kitty_mod+", "ctrl+shift+", "ctrl+x>"])
+def test_looks_like_incomplete_key_spec_accepts_spec_being_typed(spec):
+    assert not mappings.looks_like_key_spec(spec)
+    assert mappings.looks_like_incomplete_key_spec(spec)
+
+
+@pytest.mark.parametrize("spec", ["kitty_mod+t", "not a key+", "ctrl+x"])
+def test_looks_like_incomplete_key_spec_rejects_others(spec):
+    assert not mappings.looks_like_incomplete_key_spec(spec)
 
 
 def test_looks_like_key_spec_rejects_garbage():
@@ -232,21 +254,32 @@ def test_split_long_text_blocks_returns_nothing_for_no_description():
     assert mappings._split_long_text_blocks([""]) == []
 
 
-def test_default_bindings_html_separates_map_from_mouse_map(monkeypatch):
+def test_default_bindings_sections_separates_map_from_mouse_map(monkeypatch):
     monkeypatch.setattr(kitty_conf, "load_default_config_text", lambda: _DEFAULT_CONFIG)
 
-    html_map = mappings.default_bindings_html("map")
-    html_mouse = mappings.default_bindings_html("mouse_map")
+    sections_map = mappings.default_bindings_sections("map")
+    sections_mouse = mappings.default_bindings_sections("mouse_map")
+    body_map = "".join(body for _title, body in sections_map)
+    body_mouse = "".join(body for _title, body in sections_mouse)
 
-    assert "copy_to_clipboard" in html_map
-    assert "copy_to_clipboard" not in html_mouse
-    assert "mouse_handle_click" in html_mouse
-    assert "mouse_handle_click" not in html_map
-    assert "<h2>Clipboard</h2>" in html_map
-    assert "<h2>Mouse actions</h2>" in html_mouse
+    assert "copy_to_clipboard" in body_map
+    assert "copy_to_clipboard" not in body_mouse
+    assert "mouse_handle_click" in body_mouse
+    assert "mouse_handle_click" not in body_map
+    assert "Clipboard" in [title for title, _body in sections_map]
+    assert "Mouse actions" in [title for title, _body in sections_mouse]
 
 
-def test_default_bindings_html_shares_a_single_fetch_across_directives(monkeypatch):
+def test_default_bindings_sections_has_one_section_per_group(monkeypatch):
+    monkeypatch.setattr(kitty_conf, "load_default_config_text", lambda: _DEFAULT_CONFIG)
+    titles = [title for title, _body in mappings.default_bindings_sections("map")]
+    assert len(titles) == len(set(titles))
+    # The section title is the section's own heading, not repeated in its body.
+    for title, body in mappings.default_bindings_sections("map"):
+        assert "<h2>" not in body
+
+
+def test_default_bindings_sections_shares_a_single_fetch_across_directives(monkeypatch):
     calls = []
 
     def _fake_load():
@@ -255,8 +288,8 @@ def test_default_bindings_html_shares_a_single_fetch_across_directives(monkeypat
 
     monkeypatch.setattr(kitty_conf, "load_default_config_text", _fake_load)
 
-    mappings.default_bindings_html("map")
-    mappings.default_bindings_html("mouse_map")
-    mappings.default_bindings_html("map")
+    mappings.default_bindings_sections("map")
+    mappings.default_bindings_sections("mouse_map")
+    mappings.default_bindings_sections("map")
 
     assert len(calls) == 1
