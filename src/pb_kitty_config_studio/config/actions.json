@@ -127,32 +127,32 @@
         },
         {
           "name": "search_scrollback",
-          "short_help_html": "<p>Search scrollback in a pager like less. If there is selected text, it is automatically searched for.</p>",
-          "long_help_html": "<p>Note that this assumes that pressing the / key triggers search mode in the page configured as the scrollback pager.</p>"
+          "short_help_html": "<p>Search scrollback in a pager. If there is selected text, it is automatically searched for.</p>",
+          "long_help_html": "<p>Note that this assumes that pressing the / key triggers search mode in the pager configured as the scrollback pager, if it is not the pager kitten.</p>"
         },
         {
           "name": "show_first_command_output_on_screen",
-          "short_help_html": "<p>Show output from the first shell command on screen in a pager like less</p>",
+          "short_help_html": "<p>Show output from the first shell command on screen in a pager</p>",
           "long_help_html": "<p>Requires shell_integration to work</p>"
         },
         {
           "name": "show_last_command_output",
-          "short_help_html": "<p>Show output from the last shell command in a pager like less</p>",
+          "short_help_html": "<p>Show output from the last shell command in a pager</p>",
           "long_help_html": "<p>Requires shell_integration to work</p>"
         },
         {
           "name": "show_last_non_empty_command_output",
-          "short_help_html": "<p>Show the last non-empty output from a shell command in a pager like less</p>",
+          "short_help_html": "<p>Show the last non-empty output from a shell command in a pager</p>",
           "long_help_html": "<p>Requires shell_integration to work</p>"
         },
         {
           "name": "show_last_visited_command_output",
           "short_help_html": "<p>Show the first command output below the last scrolled position via scroll_to_prompt</p>",
-          "long_help_html": "<p>or the last mouse clicked command output in a pager like less</p>\n<p>Requires shell_integration to work</p>"
+          "long_help_html": "<p>or the last mouse clicked command output in a pager</p>\n<p>Requires shell_integration to work</p>"
         },
         {
           "name": "show_scrollback",
-          "short_help_html": "<p>Show scrollback in a pager like less</p>",
+          "short_help_html": "<p>Show scrollback in a pager</p>",
           "long_help_html": ""
         }
       ]
@@ -189,7 +189,7 @@
         {
           "name": "focus_visible_window",
           "short_help_html": "<p>Focus a visible window by pressing the number of the window. Window numbers are displayed</p>",
-          "long_help_html": "<p>over the windows for easy selection in this mode. See <code>visual_window_select_characters</code>.</p>"
+          "long_help_html": "<p>over the windows for easy selection in this mode. When a number would be covered by a floating window, or a window would have no number, the window is chosen from a list of window titles instead. See <code>visual_window_select_characters</code>.</p>"
         },
         {
           "name": "fourth_window",
@@ -222,6 +222,11 @@
           "long_help_html": "<p>For example:</p>\n<pre><code>map ctrl+left neighboring_window left\nmap ctrl+down neighboring_window bottom</code></pre>"
         },
         {
+          "name": "next_float",
+          "short_help_html": "<p>Focus the next floating window in the tab</p>",
+          "long_help_html": "<p>Cycles through the visible floating windows that can be focused, in the order they were added to the tab, raising each one. When no floating window has the focus, focuses the first one. See floats.</p>"
+        },
+        {
           "name": "next_window",
           "short_help_html": "<p>Focus the next window in the current tab. Does not traverse overlay windows.</p>",
           "long_help_html": ""
@@ -240,6 +245,11 @@
           "name": "previous_window",
           "short_help_html": "<p>Focus the previous window in the current tab. Does not traverse overlay windows.</p>",
           "long_help_html": ""
+        },
+        {
+          "name": "previous_float",
+          "short_help_html": "<p>Focus the previous floating window in the tab</p>",
+          "long_help_html": "<p>Cycles through the visible floating windows that can be focused, in the reverse of the order they were added to the tab, raising each one. When no floating window has the focus, focuses the last one. See floats.</p>"
         },
         {
           "name": "reset_window_sizes",
@@ -359,7 +369,7 @@
         {
           "name": "toggle_floating_window",
           "short_help_html": "<p>Hide or show floating windows</p>",
-          "long_help_html": "<p>Hidden floating windows are not shown, but the programs running in them keep running. With no argument, the focused floating window is hidden, or, if no floating window has the focus, the topmost hidden floating window in the current tab is shown. Otherwise, the argument is a match expression selecting floating windows, see search_syntax. If one of them has the focus, they are all hidden. If some of them are shown, but none has the focus, the last shown one is focused. Otherwise, they are all shown and the last one is focused. See floats. For example:</p>\n<pre><code># A scratch pad, created hidden, that is shown and hidden with F12\nmap f12 toggle_floating_window var:scratch\nlaunch --type=float-os-window --float-spec \"size=80%x80% hidden=yes\" --var scratch</code></pre>"
+          "long_help_html": "<p>Hidden floating windows are not shown, but the programs running in them keep running. With no argument, the focused floating window is hidden, or, if no floating window has the focus, the topmost hidden floating window in the current tab is shown. Otherwise, the argument is a match expression selecting floating windows, see search_syntax. If one of them has the focus, they are all hidden. If some of them are shown, but none has the focus, the last shown one is focused. Otherwise, they are all shown and the last one is focused. See floats. For example:</p>\n<pre><code># Show or hide floating windows with the user variable scratch\nmap f12 toggle_floating_window var:scratch</code></pre>\n<p>See floats for how to use the same key to also create a scratch pad the first time it is pressed.</p>"
         },
         {
           "name": "toggle_fullscreen",
@@ -491,7 +501,7 @@
         },
         {
           "name": "mouse_show_command_output",
-          "short_help_html": "<p>Show clicked command output in a pager like less</p>",
+          "short_help_html": "<p>Show clicked command output in a pager</p>",
           "long_help_html": "<p>Requires shell_integration to work</p>"
         },
         {
@@ -599,8 +609,8 @@
         },
         {
           "name": "command_palette",
-          "short_help_html": "<p>Browse and trigger keyboard shortcuts and actions in a searchable overlay (/kittens/command-palette)</p>",
-          "long_help_html": ""
+          "short_help_html": "<p>Browse and trigger keyboard shortcuts and actions in a searchable popup (/kittens/command-palette)</p>",
+          "long_help_html": "<p>The popup floats over the current tab. Its placement and appearance can be changed with <code>--float-spec</code> options, which take the same settings as <code>launch --float-spec</code>, for example:</p>\n<pre><code>map f1 command_palette --float-spec \"size=60%x60% anchor=top offset=0,2\"</code></pre>\n<p>Use <code>--overlay</code> to show it in an overlay window covering the current window instead:</p>\n<pre><code>map f1 command_palette --overlay</code></pre>"
         },
         {
           "name": "disable_ligatures_in",
@@ -640,7 +650,7 @@
         {
           "name": "kitten",
           "short_help_html": "<p>Run the specified kitten. See /kittens/custom for details</p>",
-          "long_help_html": ""
+          "long_help_html": "<p>The kitten is shown in an overlay window covering the current window. To show it in a modal popup floating over the current window instead, use <code>--float-spec</code> options before the name of the kitten. They take the same settings as <code>launch --float-spec</code>, an empty value gives a popup with the default placement and appearance. For example:</p>\n<pre><code>map f1 kitten --float-spec \"\" unicode_input\nmap f2 kitten --float-spec \"size=60%x60% anchor=right\" themes</code></pre>\n<p>Kittens that work with the contents of the current window, such as /kittens/hints, should not be run in popups, as the popup does not show the window's contents where they are on screen.</p>"
         },
         {
           "name": "kitty_shell",

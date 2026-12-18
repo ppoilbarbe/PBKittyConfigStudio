@@ -5,6 +5,23 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- Setting for the `confirm_quit_on_logout` option (Confirm Quit On Logout,
+  macOS only) introduced by kitty after 0.51.1.
+
+### Changed
+
+- Generated data refreshed from kitty master `4d9046fe6` (0.51.1+974,
+  previously `84a6e2096`, 0.51.1+278; kitty still reports itself as 0.51.1
+  until its next release): `schema.json` (`scrollback_pager` now defaults to
+  `kitten pager`, help text fixes), `actions.json` (new actions
+  `next_float` and `previous_float`, extended help for `command_palette`,
+  `kitten` and `toggle_floating_window`), `kitty_default.conf` and
+  `kitty_version.json`.
+
 ## [[0.7.0]](https://github.com/ppoilbarbe/PBKittyConfigStudio/compare/v0.6.0...v0.7.0) - 2026-11-29
 
 ### Added

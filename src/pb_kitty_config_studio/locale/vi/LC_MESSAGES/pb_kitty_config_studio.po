@@ -970,6 +970,10 @@ msgid "Confirm Close"
 msgstr "Xác nhận khi đóng"
 
 # ==AUTO== Automatically translated
+msgid "Confirm Quit On Logout"
+msgstr "Xác nhận thoát khi đăng xuất"
+
+# ==AUTO== Automatically translated
 msgid "Window Drag Tolerance"
 msgstr "Ngưỡng kéo cửa sổ"
 

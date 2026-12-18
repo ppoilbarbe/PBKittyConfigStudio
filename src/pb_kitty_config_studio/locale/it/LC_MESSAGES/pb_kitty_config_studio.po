@@ -975,6 +975,10 @@ msgid "Confirm Close"
 msgstr "Conferma chiusura"
 
 # ==AUTO== Automatically translated
+msgid "Confirm Quit On Logout"
+msgstr "Conferma l'uscita al logout"
+
+# ==AUTO== Automatically translated
 msgid "Window Drag Tolerance"
 msgstr "Tolleranza di trascinamento della finestra"
 

@@ -740,6 +740,9 @@ msgstr "Visual Window Select Characters"
 msgid "Confirm Close"
 msgstr "Confirm Close"
 
+msgid "Confirm Quit On Logout"
+msgstr "Confirm Quit On Logout"
+
 msgid "Window Drag Tolerance"
 msgstr "Window Drag Tolerance"
 

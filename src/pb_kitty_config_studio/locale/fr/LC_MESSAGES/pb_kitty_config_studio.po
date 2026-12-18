@@ -751,6 +751,9 @@ msgstr "Caractères de sélection visuelle de fenêtre"
 msgid "Confirm Close"
 msgstr "Confirmer la fermeture"
 
+msgid "Confirm Quit On Logout"
+msgstr "Confirmer la fermeture à la déconnexion"
+
 msgid "Window Drag Tolerance"
 msgstr "Tolérance de glisser de fenêtre"
 
