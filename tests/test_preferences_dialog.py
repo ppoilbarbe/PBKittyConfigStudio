@@ -41,7 +41,7 @@ def test_dialog_preselects_current_language_override(qtbot, monkeypatch):
 def test_dialog_preselects_current_log_level(qtbot, monkeypatch):
     monkeypatch.setattr(
         "pb_kitty_config_studio.ui.preferences_dialog.i18n.available_languages",
-        lambda: [],
+        list,
     )
     monkeypatch.setattr(
         "pb_kitty_config_studio.ui.preferences_dialog.app_settings.get_log_level",
@@ -57,7 +57,7 @@ def test_accept_persists_log_level_and_applies_it_immediately(qtbot, monkeypatch
 
     monkeypatch.setattr(
         "pb_kitty_config_studio.ui.preferences_dialog.i18n.available_languages",
-        lambda: [],
+        list,
     )
     monkeypatch.setattr(
         "pb_kitty_config_studio.ui.preferences_dialog.app_settings.get_log_level",

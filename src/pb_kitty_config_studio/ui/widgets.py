@@ -181,7 +181,7 @@ class SelectSettingWidget(QWidget):
     def set_value(self, value: str) -> None:
         self._combo.blockSignals(True)
         idx = self._combo.findText(value)
-        self._combo.setCurrentIndex(idx if idx >= 0 else 0)
+        self._combo.setCurrentIndex(max(idx, 0))
         self._combo.blockSignals(False)
 
     def value(self) -> str:

@@ -60,15 +60,15 @@ target-version = "py312"
 src            = ["src"]
 
 [tool.ruff.lint]
-select = [
+# extend-select (not select): keep ruff's default rule set, which grows with
+# new ruff releases (notably 0.16), and add the families below on top of it.
+extend-select = [
     "E",   # pycodestyle       — style errors (indentation, whitespace…)
     "F",   # pyflakes          — undefined names, unused imports…
     "W",   # pycodestyle       — style warnings
     "I",   # isort             — import ordering
     "N",   # pep8-naming       — naming conventions
     "UP",  # pyupgrade         — modernise syntax to target Python version
-]
-extend-select = [
     "PGH", # pygrep-hooks      — grep-based checks (no bare `type: ignore`, deprecated calls…)
     "BLE", # flake8-blind-except — forbid bare `except Exception` without re-raise
 ]

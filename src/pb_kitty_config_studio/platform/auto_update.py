@@ -217,9 +217,7 @@ def _fetch_latest_tag() -> str:
     release page itself.
     """
     req = urllib.request.Request(_RELEASES_LATEST_URL, method="HEAD")
-    with urllib.request.urlopen(  # noqa: S310
-        req, timeout=_TIMEOUT, context=_ssl_context()
-    ) as resp:
+    with urllib.request.urlopen(req, timeout=_TIMEOUT, context=_ssl_context()) as resp:
         final_url = resp.geturl()
     return final_url.rstrip("/").rsplit("/", 1)[-1]
 
@@ -247,9 +245,7 @@ def _release_asset_url(tag: str, suffix: str) -> str | None:
         url = f"https://github.com/{_REPO}/releases/download/{tag}/{name}"
         req = urllib.request.Request(url, method="HEAD")
         try:
-            with urllib.request.urlopen(  # noqa: S310
-                req, timeout=_TIMEOUT, context=_ssl_context()
-            ):
+            with urllib.request.urlopen(req, timeout=_TIMEOUT, context=_ssl_context()):
                 return url
         except urllib.error.HTTPError as exc:
             if exc.code != 404:
@@ -260,9 +256,7 @@ def _release_asset_url(tag: str, suffix: str) -> str | None:
 def _download(url: str, dest: Path) -> None:
     req = urllib.request.Request(url, headers={"Accept": "application/octet-stream"})
     with (
-        urllib.request.urlopen(  # noqa: S310
-            req, timeout=_TIMEOUT, context=_ssl_context()
-        ) as resp,
+        urllib.request.urlopen(req, timeout=_TIMEOUT, context=_ssl_context()) as resp,
         open(dest, "wb") as f,
     ):
         shutil.copyfileobj(resp, f)

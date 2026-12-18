@@ -85,7 +85,7 @@ class _GettextTranslator(QTranslator):
         super().__init__(parent)
         self._t = translation
 
-    def translate(self, context, source_text, disambiguation=None, n=-1) -> str:  # noqa: ANN001
+    def translate(self, context, source_text, disambiguation=None, n=-1) -> str:
         return self._t.gettext(source_text)
 
 

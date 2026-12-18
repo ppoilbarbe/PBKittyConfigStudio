@@ -42,7 +42,7 @@ def _backup(path: Path) -> Path | None:
     """
     if not path.is_file():
         return None
-    stamp = datetime.now().strftime("%Y-%m-%dT%H-%M-%S")
+    stamp = datetime.now().astimezone().strftime("%Y-%m-%dT%H-%M-%S")
     backup_path = path.with_name(f"{path.name}.bak_{stamp}")
     backup_path.write_bytes(path.read_bytes())
     return backup_path

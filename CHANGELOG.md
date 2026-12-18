@@ -21,6 +21,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `next_float` and `previous_float`, extended help for `command_palette`,
   `kitten` and `toggle_floating_window`), `kitty_default.conf` and
   `kitty_version.json`.
+- Lint: ruff's rule families are now added with `extend-select` on top of
+  ruff's own default set instead of replacing it with `select`, and the
+  pre-commit hooks are bumped (ruff 0.17.8, markdownlint-cli2 0.25.0, now
+  run on the Node.js LTS release). The
+  issues the extra rules raised are fixed: helper scripts with a shebang
+  are now executable, backup timestamps use a timezone-aware local time,
+  and stale `# noqa` comments are gone.
 
 ## [[0.7.0]](https://github.com/ppoilbarbe/PBKittyConfigStudio/compare/v0.6.0...v0.7.0) - 2026-11-29
 
