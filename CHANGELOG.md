@@ -11,6 +11,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Setting for the `confirm_quit_on_logout` option (Confirm Quit On Logout,
   macOS only) introduced by kitty after 0.51.1.
+- **CI**: failed jobs are re-run automatically when GitHub had no runner
+  available (frequent with macOS arm64), up to 10 attempts in total.
 
 ### Changed
 
